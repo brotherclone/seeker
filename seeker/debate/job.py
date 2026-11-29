@@ -37,7 +37,8 @@ class DebateJob:
         self.source = GenerationInput.read(generation_path, config.root).require_finished()
         self.roles = DebateRoles.load(config.paths.prompts, config.prices)
         self.seed = seed if seed is not None else self.source.generation.draw_batch.seed
-        self.carried = CarriedDebates.for_generation(self.source.generation, config.root)
+        searches = self.roles.role(RoleName.PROSECUTOR).role.max_searches > 0
+        self.carried = CarriedDebates.for_generation(self.source.generation, config.root, recheck_prior_art=searches)
 
     def works(self) -> WorkNotes:
         """The vault's works catalog; raises VaultNotConfigured when there is no vault."""

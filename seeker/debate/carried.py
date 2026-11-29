@@ -31,15 +31,24 @@ class ParentRunOutsideRoot(CarryError):
 
 
 class CarriedDebates(SeekerModel):
-    """The parent's debates, renumbered to the positions their ideas hold in the mutated generation."""
+    """The parent's debates, renumbered to the positions their ideas hold in the mutated generation.
+
+    A carried idea whose parent debate has unchecked prior art is not copied when prior art is
+    rechecked: its position is listed in ``rechecked`` and the run debates it afresh."""
 
     model_config = ConfigDict(title="CarriedDebates")
 
     debates: tuple[Debate, ...] = Field(default=(), description="In position order, each with carried_from set.")
+    rechecked: tuple[int, ...] = Field(
+        default=(),
+        description="Positions of carried ideas debated afresh because the parent's prior art was unchecked.",
+    )
 
     @classmethod
-    def for_generation(cls, generation: Generation, root: Path) -> CarriedDebates:
-        """Nothing for a drawn generation; for a mutated one, the parent's debates, checked against its digest."""
+    def for_generation(cls, generation: Generation, root: Path, recheck_prior_art: bool = False) -> CarriedDebates:
+        """Nothing for a drawn generation; for a mutated one, the parent's debates, checked against its digest.
+        With ``recheck_prior_art``, a parent debate whose prior art is unchecked is left out and its
+        position listed in ``rechecked``, so the run debates that idea again."""
         origin = generation.mutation
         carried = [i for i in generation.ideas if i.lineage is not None and i.lineage.mutation_kind is MutationKind.CARRIED]
         if origin is None or not carried:
@@ -49,6 +58,7 @@ class CarriedDebates(SeekerModel):
             raise ParentRunChanged(origin.parent_run_path)
         parent = DebateRun.model_validate(yaml.safe_load(data.decode("utf-8")))
         debates = []
+        rechecked = []
         for idea in carried:
             source = parent.debate_at(idea.lineage.parent_position)
             if source is None:
@@ -56,10 +66,13 @@ class CarriedDebates(SeekerModel):
                     f"cannot carry idea {idea.position}: the parent run has no debate at position "
                     f"{idea.lineage.parent_position}"
                 )
+            if recheck_prior_art and source.prior_art_unchecked:
+                rechecked.append(idea.position)
+                continue
             debates.append(
                 source.model_copy(update={"position": idea.position, "carried_from": idea.lineage.parent_position})
             )
-        return cls(debates=tuple(debates))
+        return cls(debates=tuple(debates), rechecked=tuple(rechecked))
 
     @staticmethod
     def parent_path(origin: MutationOrigin, root: Path) -> Path:

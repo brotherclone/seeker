@@ -31,7 +31,7 @@ For each survivor, in survivor order:
 | 1-2 | `reworking` | The parent's own three cards. The mutator reads the parent's final statement, its critiques and the advocate's replies, and writes a *different* idea that answers the strongest objection. The second reworking is shown the first and must go elsewhere. |
 | 3-4 | `card_swap` | One non-constraint card is replaced by a seeded card from the same deck, once per non-constraint axis. The draw keeps its shape and home field; if the replaced card was the only one listing the home field, the replacement lists it too. No swapped-in card is one already in round 1 or the plan. |
 
-With three survivors that is 12 children. Then the three survivors are **carried** (positions 13-15): copied with a `carried` lineage and no model call. `seeker-debate` copies their debates from the parent run instead of debating them again, so round 2 ranks 15 entrants and shows whether any child beat its parent.
+With three survivors that is 12 children. Then the three survivors are **carried** (positions 13-15): copied with a `carried` lineage and no model call. `seeker-debate` copies their debates from the parent run instead of debating them again, so round 2 ranks 15 entrants and shows whether any child beat its parent. The exception is a carried idea whose prior art was never checked: its prosecution has no search report (every record before round 3), a search error, or a none-found from searches that returned nothing. `seeker-debate` debates that idea again, once, so a stale "no prior art found" cannot carry it through later rounds. The dry run names it, and the report marks it `carried #N, debated again`.
 
 `mutation.reworkings` in `seeker.yaml` sets how many reworkings each parent gets (default 2).
 
@@ -44,7 +44,7 @@ With three survivors that is 12 children. Then the three survivors are **carried
 - Every child `Idea` carries a `Lineage`: its parent's position in the parent run, its `MutationKind`, and for a swap the axis and the replaced card.
 - The mutated `Generation` carries a `MutationOrigin`: the parent run's path and SHA-256, the mutation seed (default: the parent run's tournament seed; set it with `--seed`) and the round number.
 - The draws are a pure function of the parent run, the seed and the decks. A resume with a different parent file, seed, mutator file, model or deck set is refused, naming what changed. A resume retries failed children and skips the rest.
-- `seeker-debate` checks the parent run against the pinned digest before copying carried debates. Carried debates are not charged to the new run.
+- `seeker-debate` checks the parent run against the pinned digest before copying carried debates. Carried debates are not charged to the new run. A carried idea debated again is charged, like a child.
 
 ## Cost
 

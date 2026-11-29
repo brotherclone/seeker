@@ -120,6 +120,25 @@ def test_a_tie_with_the_parent_is_neither_up_nor_down(tmp_path: Path) -> None:
     assert report.lineage_tag(13) == "carried #10"
 
 
+# --- recheck-carried-prior-art: a carried idea debated again is marked -----------------
+
+
+def test_carried_idea_debated_again_is_marked(tmp_path: Path) -> None:
+    from tests.mutation_fixtures import mutated_generation
+
+    generation = Generation.model_validate(yaml.safe_load(mutated_generation(tmp_path / "r2.yaml").read_text()))
+    parent = DebateRun.model_validate(yaml.safe_load(RUN.read_text()))
+    debates = []
+    for idea in generation.ideas:
+        source = parent.debate_at(idea.lineage.parent_position)
+        kept = idea.lineage.mutation_kind is MutationKind.CARRIED and idea.position != 13
+        carried = idea.lineage.parent_position if kept else None
+        debates.append(source.model_copy(update={"position": idea.position, "carried_from": carried}))
+    report = SurvivorReport(parent.model_copy(update={"debates": tuple(debates)}), generation, DECKS, CONFIG.prices)
+    assert report.lineage_tag(13) == "carried #10, debated again"
+    assert report.lineage_tag(14) == "carried #6"
+
+
 # --- fix-prior-art-search 4.1: search health -----------------------------------------
 
 

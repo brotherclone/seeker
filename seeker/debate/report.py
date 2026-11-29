@@ -141,7 +141,9 @@ class SurvivorReport:
             return []
         lines = ["## Lineage", ""]
         for parent_position, here in self.carried.items():
-            lines.append(f"**#{here} (was #{parent_position}):** {self.run.debate_at(here).final_statement}")
+            debate = self.run.debate_at(here)
+            statement = debate.final_statement if debate is not None else f"{self.ideas[here].statement} (not debated)"
+            lines.append(f"**#{here} (was #{parent_position}):** {statement}")
             lines.append(f"- promise {self._promise_text(here)}")
             children = [
                 idea.position
@@ -252,7 +254,9 @@ class SurvivorReport:
         if lineage is None:
             return None
         if lineage.mutation_kind is MutationKind.CARRIED:
-            return f"carried #{lineage.parent_position}"
+            debate = self.run.debate_at(position)
+            again = ", debated again" if debate is not None and debate.carried_from is None else ""
+            return f"carried #{lineage.parent_position}{again}"
         kind = "reworking" if lineage.mutation_kind is MutationKind.REWORKING else f"card swap ({lineage.swapped_axis})"
         mine, theirs = self._promise(position), self._promise(self.carried.get(lineage.parent_position, 0))
         arrow = "" if mine is None or theirs is None else (" ↑" if mine > theirs else " ↓" if mine < theirs else " =")

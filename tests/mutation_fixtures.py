@@ -3,13 +3,14 @@
 from pathlib import Path
 
 from seeker.config import SeekerConfig
+from seeker.debate.record import DebateFile
 from seeker.debate.runner import GenerationInput
 from seeker.decks import DeckDirectory
 from seeker.generate import GenerationFile, LoadedRole
 from seeker.models import ScriptedModel
 from seeker.mutate.mutator import IdeaMutator
 from seeker.mutate.plan import MutationPlan, RunInput
-from seeker.ontology import Reading
+from seeker.ontology import Reading, RoleName, SearchError, SearchReport
 from tests.test_generator import answer
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,3 +30,23 @@ def mutated_generation(out: Path, run_path: Path = ROUND_ONE_RUN, root: Path = R
     mutator = IdeaMutator(LoadedRole.load(ROOT / "prompts" / "mutator.yaml"), ScriptedModel(replies), decks, config.prices)
     mutator.mutate(plan, Reading.LITERAL, sink=GenerationFile(out))
     return out
+
+
+CHECKED = SearchReport(results_returned=9)
+
+
+def searched_parent_run(out: Path, report: SearchReport = CHECKED) -> Path:
+    """Write the round-1 run to ``out`` with ``report`` on every prosecutor critique, as if its
+    searches had been recorded, and return it."""
+    parent = DebateFile(ROUND_ONE_RUN).read()
+    debates = []
+    for debate in parent.debates:
+        critiques = tuple(
+            c.model_copy(update={"search": report}) if c.role_name is RoleName.PROSECUTOR else c for c in debate.critiques
+        )
+        debates.append(debate.model_copy(update={"critiques": critiques}))
+    DebateFile(out).save(parent.model_copy(update={"debates": tuple(debates)}))
+    return out
+
+
+LIMIT = SearchError(error_code="max_uses_exceeded", error_message="max_uses_exceeded")

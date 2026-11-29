@@ -124,6 +124,13 @@ class DebateCommand:
         draws = {draw.position: draw for draw in source.generation.draw_batch.draws}
         for debate in carried.debates:
             print(f"\n=== idea {debate.position}: carried from parent position {debate.carried_from}; no calls ===")
+        ideas = {idea.position: idea for idea in source.generation.ideas}
+        for position in carried.rechecked:
+            parent_position = ideas[position].lineage.parent_position
+            print(
+                f"\n=== idea {position}: carried from parent position {parent_position}; "
+                "debated again, its prior-art search was unchecked ==="
+            )
         for idea in source.generation.ideas:
             if idea.position in carried.positions:
                 continue
@@ -138,8 +145,9 @@ class DebateCommand:
             Schedule.build(positions, seed, config.tournament.max_comparisons, config.tournament.both_orders)
         )
         searches = debates * roles.role(RoleName.PROSECUTOR).role.max_searches
+        again = f"{len(carried.rechecked)} carried debated again, " if carried.rechecked else ""
         print(
-            f"\ndry run: {debates} debates, {len(carried.debates)} carried, "
+            f"\ndry run: {debates} debates, {len(carried.debates)} carried, {again}"
             f"{debates * CALLS_PER_DEBATE} debate calls (up to {searches} searches), "
             f"up to {comparisons} comparisons among {len(positions)} entrants if none is withdrawn; no API calls"
         )

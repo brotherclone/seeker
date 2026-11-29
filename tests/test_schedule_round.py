@@ -41,7 +41,8 @@ def children(config: SeekerConfig, start: int = 0) -> tuple:
 
 
 def whole_round(config: SeekerConfig) -> ScriptedModel:
-    return ScriptedModel(children(config) + one_round() * 12 + tuple(judgment() for _ in range(JUDGMENTS)))
+    # 12 children plus round 3's carried Kriegsspiel requiem, whose round-2 prior art was never checked.
+    return ScriptedModel(children(config) + one_round() * 13 + tuple(judgment() for _ in range(JUDGMENTS)))
 
 
 def test_a_full_round_writes_three_files(tmp_path: Path) -> None:
@@ -108,7 +109,7 @@ def test_cap_reached_during_mutation(tmp_path: Path) -> None:
     assert len(model.requests) == 4
     assert GenerationFile(result.generation).read().stop_reason is StopReason.BUDGET
 
-    resumed = ScriptedModel(children(config, start=4) + one_round() * 12 + tuple(judgment() for _ in range(JUDGMENTS)))
+    resumed = ScriptedModel(children(config, start=4) + one_round() * 13 + tuple(judgment() for _ in range(JUDGMENTS)))
     again = RoundRunner(config, resumed, TODAY).advance(LineageRecords(config).state(), 5.0)
     assert again.outcome is ScheduleOutcome.ADVANCED
     assert GenerationFile(again.generation).read().stop_reason is None

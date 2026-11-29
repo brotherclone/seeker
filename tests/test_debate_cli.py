@@ -131,13 +131,14 @@ def test_report_from_a_finished_run(config, generation, tmp_path, capsys) -> Non
 
 
 def test_dry_run_on_mutated_generation_skips_carried(config, tmp_path, capsys) -> None:
-    import shutil
-
-    from tests.mutation_fixtures import ROUND_ONE_RUN, mutated_generation
+    from tests.mutation_fixtures import (
+        ROUND_ONE_RUN,
+        mutated_generation,
+        searched_parent_run,
+    )
 
     (tmp_path / "debates").mkdir()
-    parent = tmp_path / "debates" / ROUND_ONE_RUN.name
-    shutil.copy(ROUND_ONE_RUN, parent)
+    parent = searched_parent_run(tmp_path / "debates" / ROUND_ONE_RUN.name)
     path = mutated_generation(tmp_path / "generations" / "round-2.yaml", parent, tmp_path)
     model = ScriptedModel(())
     assert DebateCommand(model).run([str(path), "--dry-run", "--config", str(config)]) == 0
@@ -148,6 +149,31 @@ def test_dry_run_on_mutated_generation_skips_carried(config, tmp_path, capsys) -
         assert f"=== idea {position}: carried from parent position {parent_position}; no calls ===" in out
         assert f"=== idea {position}: prosecutor ===" not in out
     assert out.count(": prosecutor ===") == 12 and model.requests == []
+
+
+# --- recheck-carried-prior-art: dry run debates unchecked carried ideas again --------
+
+
+def test_dry_run_debates_carried_ideas_with_unchecked_prior_art(config, tmp_path, capsys) -> None:
+    import shutil
+
+    from tests.mutation_fixtures import ROUND_ONE_RUN, mutated_generation
+
+    (tmp_path / "debates").mkdir()
+    parent = tmp_path / "debates" / ROUND_ONE_RUN.name
+    shutil.copy(ROUND_ONE_RUN, parent)  # predates search outcomes, so every carried debate is unchecked
+    path = mutated_generation(tmp_path / "generations" / "round-2.yaml", parent, tmp_path)
+    model = ScriptedModel(())
+    assert DebateCommand(model).run([str(path), "--dry-run", "--config", str(config)]) == 0
+    out = capsys.readouterr().out
+    assert "15 debates, 0 carried, 3 carried debated again, 60 debate calls (up to 45 searches)" in out
+    for position, parent_position in ((13, 10), (14, 6), (15, 3)):
+        assert (
+            f"=== idea {position}: carried from parent position {parent_position}; "
+            "debated again, its prior-art search was unchecked ==="
+        ) in out
+        assert f"=== idea {position}: prosecutor ===" in out
+    assert model.requests == []
 
 
 # --- fix-prior-art-search 3.2: search health in the summary --------------------------
