@@ -120,7 +120,7 @@
 ## 10. Decision, notes and integration
 
 - [x] 10.1 Write the vault Decision `Decisions/2026-11-27 Round viewer stack and export.md`. It covers the context, the decision (a Python exporter with a Next.js renderer), the alternatives (TypeScript derivation, an HTTP API, writing during the run), and links to the new concepts and the `round-viewer` change. Update `Notes/Round Viewer UI.md` and the `Seeker.md` hub. Verify that each note links back to `[[Seeker]]`.
-- [ ] 10.2 Run `make lint`, `make schema` (no diff), `make test`, and `npm test` plus `npx playwright test` in `viewer/`, and check that all pass. Then, with Gabe's go-ahead, export the workspace's real rounds and open the viewer against them. Verify that `/`, `/round/4` and `/review` match the canvas artboards at 1440 px.
+- [x] 10.2 Run `make lint`, `make schema` (no diff), `make test`, and `npm test` plus `npx playwright test` in `viewer/`, and check that all pass. Then, with Gabe's go-ahead, export the workspace's real rounds and open the viewer against them. Verify that `/`, `/round/4` and `/review` match the canvas artboards at 1440 px.
 
 ## Workflow follow-up
 
