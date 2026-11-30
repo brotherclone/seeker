@@ -1,6 +1,7 @@
 """``seeker-schedule`` commands and the LaunchAgent plist (scheduled-run 5.1, 5.2)."""
 
 import hashlib
+import json
 import plistlib
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -12,7 +13,9 @@ from seeker.models import ScriptedModel
 from seeker.ontology import ReviewSignOff, ScheduledRun
 from seeker.schedule.cli import ScheduleCommand
 from seeker.schedule.launchd import LABEL, Launchctl, LaunchctlResult
+from seeker.schedule.lineage import UnreadableRecord
 from seeker.schedule.log import RunLog
+from seeker.view.exporter import ExportWritten, LineageExporter
 from tests.schedule_fixtures import workspace
 
 ROUND_3 = "debates/2026-11-23-round-3-literal.yaml"
@@ -164,10 +167,31 @@ def test_approve_writes_a_sign_off_for_the_head(config: Path, tmp_path: Path, ca
     assert "gate: round 3 signed off" in capsys.readouterr().out
 
 
+def test_approve_refreshes_the_viewer_export(config: Path, tmp_path: Path, capsys) -> None:
+    assert command(tmp_path).run(["--config", str(config), "approve", ROUND_3]) == 0
+    index = json.loads((tmp_path / "views" / "lineage.json").read_text())
+    assert index["schedule_snapshot"]["review_pending"] is False
+    assert "viewer export refreshed: rounds 1, 2, 3 in views" in capsys.readouterr().out
+
+
+def test_a_failed_export_keeps_the_sign_off(
+    config: Path, tmp_path: Path, capsys, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def unreadable(self: LineageExporter, now: datetime | None = None) -> ExportWritten:
+        raise UnreadableRecord(tmp_path / ROUND_3, "1 validation errors as a DebateRun")
+
+    monkeypatch.setattr(LineageExporter, "export", unreadable)
+    assert command(tmp_path).run(["--config", str(config), "approve", ROUND_3]) == 0
+    assert (tmp_path / "reviews" / "2026-11-23-round-3-literal.yaml").is_file()
+    err = capsys.readouterr().err
+    assert "viewer export failed: UnreadableRecord:" in err and "uv run seeker-view export" in err
+    assert not (tmp_path / "views").exists()
+
+
 def test_approve_refuses_a_run_that_is_not_the_head(config: Path, tmp_path: Path, capsys) -> None:
     status = command(tmp_path).run(["--config", str(config), "approve", "debates/2026-11-16-round-2-literal.yaml"])
     assert status == 1 and "is not the lineage head" in capsys.readouterr().err
-    assert not (tmp_path / "reviews").exists()
+    assert not (tmp_path / "reviews").exists() and not (tmp_path / "views").exists()
 
 
 def test_approve_refuses_an_unfinished_run(config: Path, tmp_path: Path, capsys) -> None:

@@ -23,6 +23,7 @@ from seeker.schedule.lineage import LineageError, LineageRecords
 from seeker.schedule.log import RunLog
 from seeker.schedule.trigger import Scheduler
 from seeker.schedule.workspace import Git, ScheduleWorkspace, UvSync
+from seeker.view.exporter import LineageExporter
 
 EXIT_STATUS = {
     ScheduleOutcome.ADVANCED: 0,
@@ -227,7 +228,21 @@ class ScheduleCommand:
         out = config.paths.reviews / f"{head.path.stem}.yaml"
         out.write_text(yaml.safe_dump(signed.model_dump(mode="json", exclude_none=True), sort_keys=False))
         print(f"signed off {head.label} (round {head.round}); wrote {records.label(out)}")
+        self._refresh_export(config, records)
         return 0
+
+    @staticmethod
+    def _refresh_export(config: SeekerConfig, records: LineageRecords) -> None:
+        """Refresh the round viewer's export so it shows the sign-off. A failure is reported,
+        never raised: the sign-off is already written and the export can be rebuilt."""
+        try:
+            written = LineageExporter(config).export()
+        except Exception as error:  # noqa: BLE001 - a failed export must not undo or fail the sign-off
+            print(f"viewer export failed: {type(error).__name__}: {error}", file=sys.stderr)
+            print("  retry with: uv run seeker-view export", file=sys.stderr)
+            return
+        numbers = ", ".join(str(n) for n in written.round_numbers)
+        print(f"viewer export refreshed: rounds {numbers} in {records.label(written.folder)}")
 
     # -- discard ---------------------------------------------------------------------
 

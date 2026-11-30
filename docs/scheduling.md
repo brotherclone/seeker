@@ -65,6 +65,8 @@ Any error is recorded as `failed` with its message, the vault note says why, and
 
 The sign-off in `reviews/` names the run's SHA-256, so editing the run afterwards closes the gate again. A sign-off clears only that review point.
 
+`approve` then refreshes the round viewer's export (see `docs/viewing.md`), so the viewer shows the sign-off on its next page load. If the export fails, the sign-off still stands: `approve` exits zero and prints the error and `uv run seeker-view export` to retry.
+
 ## Where things go
 
 All of these come from `seeker.yaml`, so moving a run is a config change.

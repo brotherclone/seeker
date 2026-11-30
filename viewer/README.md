@@ -26,7 +26,7 @@ uv run seeker-view export     # from the repo root
 npm run dev                   # http://localhost:3000
 ```
 
-Pages read the export when they're served, so reload after a new export. The scheduled job refreshes the export after every round.
+Pages read the export when they're served, so reload after a new export. The scheduled job refreshes the export after every round, and `seeker-schedule approve` refreshes it after a sign-off.
 
 If `SEEKER_VIEW_DATA` is unset or has no `lineage.json`, every route shows one message saying what to do. If a round file fails the schema, that round's pages name the file and the first error, and the other rounds still render.
 
