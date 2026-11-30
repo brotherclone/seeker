@@ -12,6 +12,8 @@ It prints the rounds it wrote and where:
 exported rounds 1, 2, 3, 4 to /Users/you/Sites/seeker-schedule/views
 ```
 
+You rarely need to run it by hand. A trigger that writes round outputs refreshes the export, and so does `seeker-schedule approve`.
+
 ## What it reads
 
 The export follows the lineage that ends at the head `seeker-schedule status` reports. It walks back through each generation's parent run to round 1, then adds any round in progress. Other readings' generations and scratch records are never read.
