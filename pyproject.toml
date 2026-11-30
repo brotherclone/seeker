@@ -32,6 +32,7 @@ seeker-draw = "seeker.draw.cli:main"
 seeker-generate = "seeker.generate.cli:main"
 seeker-mutate = "seeker.mutate.cli:main"
 seeker-schedule = "seeker.schedule.cli:main"
+seeker-view = "seeker.view.cli:main"
 seeker-works = "seeker.works.cli:main"
 
 [tool.hatch.build.targets.wheel]

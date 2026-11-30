@@ -329,6 +329,21 @@ enums:
         description: Another scheduled run held the lock; nothing ran.
       failed:
         description: The trigger stopped on an error, which it records.
+  RoundStatus:
+    description: >-
+      Where one round of a lineage stands, as read from its records. Inferred,
+      never stored by the engine.
+    permissible_values:
+      complete:
+        description: The round's debate run finished and its tournament was not skipped.
+      running:
+        description: >-
+          The round has a generation but its debate run has not finished, or
+          has not started.
+      stopped_at_cap:
+        description: >-
+          The round's debate run stopped at its spend cap; it resumes at the
+          next trigger.
 
 slots:
   id:
@@ -1179,6 +1194,459 @@ slots:
     examples:
       - value: keep the obscura line
 
+  # -- judge health (round report and round export) --------------------------------
+  a_wins:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:aWins
+    description: Comparisons won by the idea shown first, as A.
+    examples:
+      - value: "73"
+  judged:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:judged
+    description: Comparisons with a verdict on this axis.
+    examples:
+      - value: "126"
+  splits:
+    range: integer
+    minimum_value: 0
+    slot_uri: seeker:splits
+    description: >-
+      Pairs whose two orders named different winners. Absent when each pair
+      was judged once.
+    examples:
+      - value: "12"
+  pairs:
+    range: integer
+    minimum_value: 0
+    slot_uri: seeker:pairs
+    description: >-
+      Pairs judged in both orders. Absent when each pair was judged once.
+    examples:
+      - value: "63"
+  critic:
+    range: RoleName
+    required: true
+    slot_uri: seeker:critic
+    description: The critic role these critiques came from.
+    examples:
+      - value: skeptic
+  count:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:count
+    description: How many there were.
+    examples:
+      - value: "9"
+  prosecutions:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:prosecutions
+    description: Prosecutor critiques in the run's own debates.
+    examples:
+      - value: "11"
+  with_results:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:withResults
+    description: Prosecutions whose searches returned at least one result.
+    examples:
+      - value: "10"
+  with_errors:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:withErrors
+    description: Prosecutions that recorded at least one search error.
+    examples:
+      - value: "0"
+  citation_count:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:citationCount
+    description: URL citations across the run's own prosecutions.
+    examples:
+      - value: "23"
+  axis_biases:
+    range: AxisBias
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:axisBiases
+    description: Position bias on each score axis, in axis order.
+  severity_counts:
+    range: SeverityCount
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:severityCounts
+    description: >-
+      Each critic's count at each severity, in prosecutor, skeptic, taste
+      critic order. Carried debates are left out.
+  outcome_counts:
+    range: OutcomeCount
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:outcomeCounts
+    description: How many of the run's own debates ended with each defense outcome.
+  search_health:
+    range: SearchHealth
+    inlined: true
+    slot_uri: seeker:searchHealth
+    description: >-
+      How the run's own prosecutions fared at web search. Absent when no
+      prosecution recorded a search report, as in runs written before search
+      outcomes were recorded.
+
+  # -- round export (seeker-view) -----------------------------------------------------
+  round_number:
+    range: integer
+    required: true
+    minimum_value: 1
+    slot_uri: seeker:roundNumber
+    description: The round of the lineage, starting at 1 for the unmutated generation.
+    examples:
+      - value: "4"
+  round_status:
+    range: RoundStatus
+    required: true
+    slot_uri: seeker:roundStatus
+    description: Where the round stands, inferred from its records.
+    examples:
+      - value: complete
+  rank:
+    range: integer
+    required: true
+    minimum_value: 1
+    slot_uri: seeker:rank
+    description: The idea's 1-based place on this axis among the round's rated ideas.
+    examples:
+      - value: "7"
+  rated_count:
+    range: integer
+    required: true
+    minimum_value: 1
+    slot_uri: seeker:ratedCount
+    description: How many of the round's ideas were rated on this axis.
+    examples:
+      - value: "14"
+  parent_round:
+    range: integer
+    required: true
+    minimum_value: 1
+    slot_uri: seeker:parentRound
+    description: The round the parent idea competed in.
+    examples:
+      - value: "3"
+  card_name:
+    range: string
+    required: true
+    slot_uri: seeker:cardName
+    description: The card's display name.
+    examples:
+      - value: Kriegsspiel
+  card_axis:
+    range: AxisId
+    required: true
+    slot_uri: seeker:cardAxis
+    description: The axis, and so the deck, the card was drawn from.
+    examples:
+      - value: historical-artifact
+  idea_cards:
+    range: DrawnCard
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:ideaCards
+    description: The idea's three cards, constraint first, each with its reading.
+  idea_record:
+    range: Idea
+    inlined: true
+    required: true
+    slot_uri: seeker:ideaRecord
+    description: The idea as the generation recorded it.
+  idea_debate:
+    range: Debate
+    inlined: true
+    slot_uri: seeker:ideaDebate
+    description: >-
+      The idea's debate as the debate run recorded it. Absent while the round's
+      debate has not reached it.
+  lineage_link:
+    range: LineageLink
+    inlined: true
+    slot_uri: seeker:lineageLink
+    description: Where the idea came from in the previous round. Absent in round 1.
+  axis_ranks:
+    range: AxisRank
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:axisRanks
+    description: >-
+      The idea's place on each score axis, separately. Empty when the idea
+      was not rated.
+  survivor_rank:
+    range: integer
+    minimum_value: 1
+    maximum_value: 3
+    slot_uri: seeker:survivorRank
+    description: The idea's place among the round's survivors, when it survived.
+    examples:
+      - value: "1"
+  missing_roles:
+    range: RoleName
+    multivalued: true
+    slot_uri: seeker:missingRoles
+    description: The critics that gave no valid critique of this idea.
+    examples:
+      - value: taste_critic
+  comparison_indexes:
+    range: integer
+    multivalued: true
+    slot_uri: seeker:comparisonIndexes
+    description: The 0-based indexes of the round's comparisons this idea took part in.
+    examples:
+      - value: "0"
+  root_ancestor:
+    range: RoundPosition
+    inlined: true
+    slot_uri: seeker:rootAncestor
+    description: The round-1 idea this idea descends from.
+  held_since:
+    range: RoundPosition
+    inlined: true
+    slot_uri: seeker:heldSince
+    description: >-
+      For a carried idea, the earliest round of its carried chain: where it
+      last competed as something new.
+  children:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:children
+    description: The parent's non-carried children in this round.
+    examples:
+      - value: "4"
+  beat_parent:
+    range: integer
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:beatParent
+    description: >-
+      How many of those children have a higher promise rating than the parent
+      in this same round. Ladders reset each round, so this never compares
+      across rounds.
+    examples:
+      - value: "3"
+  record_path:
+    range: string
+    required: true
+    slot_uri: seeker:recordPath
+    description: A source record's path, relative to the configuration root.
+    examples:
+      - value: debates/2026-11-24-round-4-literal.yaml
+  record_digest:
+    range: Sha256Digest
+    required: true
+    slot_uri: seeker:recordDigest
+    description: SHA-256 of the source record's bytes when it was exported.
+  debated_at:
+    range: datetime
+    slot_uri: seeker:debatedAt
+    description: When the round's debate run started. Absent before it has.
+  generation_cost_usd:
+    range: float
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:generationCostUsd
+    description: The generation's estimated cost, mutation included, in US dollars.
+    examples:
+      - value: "0.880372"
+  debate_cost_usd:
+    range: float
+    minimum_value: 0
+    slot_uri: seeker:debateCostUsd
+    description: The debate run's estimated cost, tournament included, in US dollars.
+    examples:
+      - value: "3.755016"
+  debate_budget_usd:
+    range: float
+    minimum_value: 0
+    slot_uri: seeker:debateBudgetUsd
+    description: >-
+      The budget the debate run was given, which is what was left of the cap
+      after the generation, in US dollars. Not the cap.
+    examples:
+      - value: "4.119628"
+  cap_usd:
+    range: float
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:capUsd
+    description: The configured spend cap a round is held to, in US dollars.
+    examples:
+      - value: "5.0"
+  round_ideas:
+    range: IdeaEntry
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:roundIdeas
+    description: Every idea of the round, in position order.
+  round_failures:
+    range: FailureEntry
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:roundFailures
+    description: The round's generation failures, in position order.
+  child_yields:
+    range: ChildYield
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:childYields
+    description: For each carried parent, how its children did. Empty in round 1.
+  review_point:
+    range: boolean
+    required: true
+    slot_uri: seeker:reviewPoint
+    description: >-
+      True when the round is a multiple of the schedule's review_every, so the
+      lineage pauses after it for a review sign-off.
+    examples:
+      - value: "true"
+  signed_off:
+    range: boolean
+    required: true
+    slot_uri: seeker:signedOff
+    description: >-
+      True when a review sign-off approves this round's debate run with its
+      current bytes.
+    examples:
+      - value: "false"
+  round_cost_usd:
+    range: float
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:roundCostUsd
+    description: >-
+      What the round cost so far: its generation's estimated cost plus its
+      debate run's, in US dollars, held against cap_usd.
+    examples:
+      - value: "4.640311"
+  children_bred:
+    range: integer
+    minimum_value: 0
+    slot_uri: seeker:childrenBred
+    description: >-
+      The non-carried children of the round's carried parents, summed over
+      its child yields. Absent in round 1 and in a round that is not complete.
+    examples:
+      - value: "11"
+  children_beating:
+    range: integer
+    minimum_value: 0
+    slot_uri: seeker:childrenBeating
+    description: >-
+      Of those children, how many have a higher promise rating than their
+      parent in the same round. Absent in round 1 and in a round that is not
+      complete.
+    examples:
+      - value: "0"
+  survivor_turnover:
+    range: integer
+    minimum_value: 0
+    slot_uri: seeker:survivorTurnover
+    description: >-
+      The survivors that were not carried, so are new this round. Absent in
+      round 1 and in a round that is not complete.
+    examples:
+      - value: "2"
+  source_records:
+    range: SourceRecord
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:sourceRecords
+    description: Every record the round was exported from, with its digest.
+  judge_health:
+    range: JudgeHealth
+    inlined: true
+    slot_uri: seeker:judgeHealth
+    description: The round's judge health. Absent when it has no tournament yet.
+  last_run:
+    range: ScheduledRun
+    inlined: true
+    slot_uri: seeker:lastRun
+    description: The most recent scheduled trigger. Absent when none is recorded.
+  next_due_at:
+    range: datetime
+    slot_uri: seeker:nextDueAt
+    description: >-
+      The earliest time the cadence allows the next round. Absent when the
+      next trigger is due.
+  review_pending:
+    range: boolean
+    required: true
+    slot_uri: seeker:reviewPending
+    description: >-
+      True when the head is at a review point and no review sign-off approves
+      it, so the schedule waits for Gabe.
+    examples:
+      - value: "false"
+  next_review_round:
+    range: integer
+    required: true
+    minimum_value: 1
+    slot_uri: seeker:nextReviewRound
+    description: The next round at which the schedule pauses for a review.
+    examples:
+      - value: "6"
+  total_spent_usd:
+    range: float
+    required: true
+    minimum_value: 0
+    slot_uri: seeker:totalSpentUsd
+    description: >-
+      The estimated spend of every scheduled trigger that is not discarded,
+      in US dollars.
+    examples:
+      - value: "13.27"
+  round_numbers:
+    range: integer
+    multivalued: true
+    slot_uri: seeker:roundNumbers
+    description: The lineage's exported rounds, oldest first.
+    examples:
+      - value: "1"
+  schedule_snapshot:
+    range: ScheduleSnapshot
+    inlined: true
+    required: true
+    slot_uri: seeker:scheduleSnapshot
+    description: Where the scheduled run stands.
+  approve_path:
+    range: string
+    required: true
+    slot_uri: seeker:approvePath
+    description: >-
+      The head's debate run path, as seeker-schedule approve takes it.
+    examples:
+      - value: debates/2026-11-24-round-4-literal.yaml
+  last_review_note:
+    range: string
+    slot_uri: seeker:lastReviewNote
+    description: The note of the most recent review sign-off, when there is one.
+    examples:
+      - value: keep the obscura line
+  exported_at:
+    range: datetime
+    required: true
+    slot_uri: seeker:exportedAt
+    description: When the export was written.
+
 classes:
   Card:
     class_uri: seeker:Card
@@ -1569,3 +2037,187 @@ classes:
       - reviewed_run_digest
       - signed_at
       - review_note
+  AxisBias:
+    class_uri: seeker:AxisBias
+    description: >-
+      On one axis: how often the idea shown as A won, and how often a pair's
+      two orders disagreed.
+    slots:
+      - axis_name
+      - a_wins
+      - judged
+      - splits
+      - pairs
+  SeverityCount:
+    class_uri: seeker:SeverityCount
+    description: How many critiques one critic gave at one severity.
+    slots:
+      - critic
+      - severity
+      - count
+  OutcomeCount:
+    class_uri: seeker:OutcomeCount
+    description: How many debates ended with one defense outcome.
+    slots:
+      - outcome
+      - count
+  SearchHealth:
+    class_uri: seeker:SearchHealth
+    description: >-
+      How the run's own prosecutions fared at web search: how many got
+      results, how many hit errors, and how many URLs they cited.
+    slots:
+      - prosecutions
+      - with_results
+      - with_errors
+      - citation_count
+  JudgeHealth:
+    class_uri: seeker:JudgeHealth
+    description: >-
+      A run's position bias per axis, plus the spread of its critics'
+      severities and the advocate's outcomes.
+    slots:
+      - both_orders
+      - axis_biases
+      - severity_counts
+      - outcome_counts
+      - search_health
+  RoundPosition:
+    class_uri: seeker:RoundPosition
+    description: One idea's address in a lineage, written III#13 for round 3 position 13.
+    slots:
+      - round_number
+      - position
+  DrawnCard:
+    class_uri: seeker:DrawnCard
+    description: One of an idea's cards, with the deck it came from and how it was read.
+    slots:
+      - card
+      - card_name
+      - card_axis
+      - interpretation
+  AxisRank:
+    class_uri: seeker:AxisRank
+    description: >-
+      An idea's place on one score axis among its round's rated ideas. Ranks
+      are never combined across axes or compared across rounds.
+    slots:
+      - axis_name
+      - rank
+      - rated_count
+  LineageLink:
+    class_uri: seeker:LineageLink
+    description: An idea's parent in the previous round, and how it was made from it.
+    slots:
+      - parent_round
+      - parent_position
+      - mutation_kind
+      - swapped_axis
+      - replaced_card
+  IdeaEntry:
+    class_uri: seeker:IdeaEntry
+    description: >-
+      One idea of a round as the viewer shows it: the generation's and the
+      debate's records, plus its lineage, ranks and survival.
+    slots:
+      - position
+      - idea_record
+      - idea_debate
+      - idea_cards
+      - home_field
+      - lineage_link
+      - ratings
+      - axis_ranks
+      - survivor_rank
+      - missing_roles
+      - comparison_indexes
+      - root_ancestor
+      - held_since
+    slot_usage:
+      ratings:
+        description: >-
+          The idea's rating on each score axis, kept separate. Empty when the
+          idea was not rated.
+  FailureEntry:
+    class_uri: seeker:FailureEntry
+    description: >-
+      A position that produced no idea, with the reason and the lineage it
+      would have had.
+    slots:
+      - position
+      - reason
+      - lineage_link
+  ChildYield:
+    class_uri: seeker:ChildYield
+    description: >-
+      How one carried parent's children did against it within one round.
+    slots:
+      - parent_position
+      - children
+      - beat_parent
+  SourceRecord:
+    class_uri: seeker:SourceRecord
+    description: One record an export was made from, pinned by its digest.
+    slots:
+      - record_path
+      - record_digest
+  RoundExport:
+    class_uri: seeker:RoundExport
+    description: >-
+      One round of a lineage, exported for the round viewer with every value
+      it shows already derived.
+    slots:
+      - round_number
+      - reading
+      - round_status
+      - generated_at
+      - debated_at
+      - generation_cost_usd
+      - debate_cost_usd
+      - debate_budget_usd
+      - cap_usd
+      - round_cost_usd
+      - round_ideas
+      - round_failures
+      - debate_failures
+      - comparisons
+      - both_orders
+      - survivors
+      - child_yields
+      - children_bred
+      - children_beating
+      - survivor_turnover
+      - review_point
+      - signed_off
+      - judge_health
+      - source_records
+  ScheduleSnapshot:
+    class_uri: seeker:ScheduleSnapshot
+    description: >-
+      Where the scheduled run stands when the export is made: the last
+      trigger, when the next round is due, and whether a review waits.
+    slots:
+      - last_run
+      - next_due_at
+      - review_pending
+      - next_review_round
+      - total_spent_usd
+  LineageExport:
+    class_uri: seeker:LineageExport
+    description: >-
+      The index of a lineage's export: its rounds, the schedule's state, and
+      what a review would sign off.
+    slots:
+      - head_round
+      - reading
+      - round_numbers
+      - schedule_snapshot
+      - approve_path
+      - last_review_note
+      - git_commit
+      - exported_at
+    slot_usage:
+      git_commit:
+        description: The repository commit the export ran from, when known.
+      head_round:
+        description: The round of the lineage head the export starts from.

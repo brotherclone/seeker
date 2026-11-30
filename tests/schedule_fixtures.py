@@ -1,4 +1,4 @@
-"""A throwaway Seeker workspace holding copies of the committed round 1-3 literal records."""
+"""A throwaway Seeker workspace holding copies of the committed round 1-4 literal records."""
 
 import shutil
 from pathlib import Path
@@ -8,6 +8,7 @@ ROUNDS = (
     ("2026-11-04-round-1-literal", "2026-11-14-round-1-literal"),
     ("2026-11-16-round-2-literal", "2026-11-16-round-2-literal"),
     ("2026-11-23-round-3-literal", "2026-11-23-round-3-literal"),
+    ("2026-11-24-round-4-literal", "2026-11-24-round-4-literal"),
 )
 
 

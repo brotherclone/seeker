@@ -25,6 +25,7 @@ from seeker.ontology.deck import Deck
 from seeker.ontology.deck_set import DeckSet, SharedCardId
 from seeker.ontology.draw import Draw, DrawBatch
 from seeker.ontology.fields import CreativeField
+from seeker.ontology.health import AxisBias, JudgeHealth, OutcomeCount, SearchHealth, SeverityCount
 from seeker.ontology.generation import CardReading, Generation, GenerationFailure, Idea, Usage
 from seeker.ontology.mutation import Lineage, MutationKind, MutationOrigin
 from seeker.ontology.reading import Effort, Reading, RoleName
@@ -34,15 +35,32 @@ from seeker.ontology.schedule import ReviewSignOff, ScheduledRun, ScheduleOutcom
 from seeker.ontology.stop import StopReason
 from seeker.ontology.tournament import AxisVerdict, Comparison, Rating, ScoreAxis, Tournament
 from seeker.ontology.types import AxisId, CardId, GitCommit, ModelId, Sha256Digest, Synonym, Tag, Url, WorkId
+from seeker.ontology.view import (
+    AxisRank,
+    ChildYield,
+    DrawnCard,
+    FailureEntry,
+    IdeaEntry,
+    LineageExport,
+    LineageLink,
+    RoundExport,
+    RoundPosition,
+    RoundStatus,
+    ScheduleSnapshot,
+    SourceRecord,
+)
 from seeker.ontology.work import CaptureSource, Work, WorkKind
 
 __all__ = [
+    "AxisBias",
     "AxisId",
+    "AxisRank",
     "AxisVerdict",
     "CaptureSource",
     "Card",
     "CardId",
     "CardReading",
+    "ChildYield",
     "Citation",
     "Comparison",
     "CreativeField",
@@ -59,17 +77,24 @@ __all__ = [
     "DescribedStrEnum",
     "Draw",
     "DrawBatch",
+    "DrawnCard",
     "Effort",
+    "FailureEntry",
     "Generation",
     "GenerationFailure",
     "GitCommit",
     "Idea",
+    "IdeaEntry",
     "IdeaRevision",
+    "JudgeHealth",
     "Lineage",
+    "LineageExport",
+    "LineageLink",
     "LinkMLString",
     "ModelId",
     "MutationKind",
     "MutationOrigin",
+    "OutcomeCount",
     "Rating",
     "Reading",
     "ReadingGuidance",
@@ -78,16 +103,23 @@ __all__ = [
     "Role",
     "RoleDigest",
     "RoleName",
+    "RoundExport",
+    "RoundPosition",
+    "RoundStatus",
     "ScheduleOutcome",
+    "ScheduleSnapshot",
     "ScheduledRun",
     "ScoreAxis",
     "SearchError",
+    "SearchHealth",
     "SearchReport",
     "SearchTool",
     "SeekerModel",
     "Severity",
+    "SeverityCount",
     "Sha256Digest",
     "SharedCardId",
+    "SourceRecord",
     "StopReason",
     "Synonym",
     "Tag",

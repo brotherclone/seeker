@@ -38,7 +38,7 @@ def round_one() -> tuple[DebateRun, Generation]:
 def test_round_one_position_bias(round_one) -> None:
     run, _ = round_one
     health = JudgeHealth.of(run)
-    shares = {a.axis: (a.a_wins, a.judged, a.splits) for a in health.axes}
+    shares = {a.axis_name: (a.a_wins, a.judged, a.splits) for a in health.axis_biases}
     assert shares == {
         ScoreAxis.NOVELTY: (44, 66, None),
         ScoreAxis.FEASIBILITY: (29, 66, None),
@@ -167,8 +167,8 @@ def test_search_health_is_counted_and_shown(round_one) -> None:
     run, generation = round_one
     searched = with_search(run, failing=10)  # survivor 1, so its critiques are shown
     urls = sum(1 for d in run.debates for c in d.critiques for x in c.citations if x.url is not None)
-    health = JudgeHealth.of(searched).search
-    assert (health.prosecutions, health.with_results, health.with_errors, health.citations) == (12, 11, 1, urls)
+    health = JudgeHealth.of(searched).search_health
+    assert (health.prosecutions, health.with_results, health.with_errors, health.citation_count) == (12, 11, 1, urls)
     text = SurvivorReport(searched, generation, DECKS, CONFIG.prices).render()
     assert f"Prior-art search: 11 of 12 prosecutions with results, 1 with errors, {urls} citations" in text
     assert "*Search: 9 results*" in text
@@ -180,7 +180,7 @@ def test_round_two_says_search_was_not_recorded() -> None:
         yaml.safe_load((ROOT / "debates" / "2026-11-16-round-2-literal.yaml").read_text())
     )
     generation = Generation.model_validate(yaml.safe_load((ROOT / run.generation_path).read_text()))
-    assert JudgeHealth.of(run).search is None
+    assert JudgeHealth.of(run).search_health is None
     text = SurvivorReport(run, generation, DECKS, CONFIG.prices).render()
     assert "Prior-art search: search outcomes were not recorded for this run." in text
     assert "*Search:" not in text

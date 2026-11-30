@@ -1,0 +1,22 @@
+.question { font-size: 36px; line-height: 1.2; margin: 8px 0 8px; max-width: 32ch; }
+.section { font-size: 22px; margin: 28px 0 12px; }
+.survivors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.trends { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.trend { margin: 0; border-top: 1px solid var(--ink); padding-top: 10px; min-width: 0; }
+.trend figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.trendTitle { font-family: var(--face-serif); font-weight: 600; font-size: 17px; }
+.trend ol { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; }
+.trend li { display: grid; grid-template-columns: 5ch minmax(0, 1fr) 13ch; gap: 8px; align-items: center; padding: 3px 0; }
+.track { height: 6px; background: var(--track); position: relative; display: block; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink-2); }
+.note { color: var(--ink-3); font-size: 13px; }
+.args { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.args ul { margin: 0; padding-left: 18px; font-family: var(--face-serif); font-size: 16px; line-height: 1.55; }
+.lastNote { margin-top: 12px; font-family: var(--face-serif); font-size: 16px; }
+@media (max-width: 1100px) {
+  .survivors, .trends { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .question { font-size: 26px; }
+  .args { grid-template-columns: minmax(0, 1fr); }
+}

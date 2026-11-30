@@ -1,0 +1,2 @@
+.panel { max-width: 72ch; margin: 64px auto; padding: 24px; border: 1px dashed var(--seal); background: var(--sheet); }
+.message { font-family: var(--face-serif); font-size: 18px; line-height: 1.5; margin: 8px 0 0; overflow-wrap: anywhere; }

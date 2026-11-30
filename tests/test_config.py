@@ -254,6 +254,14 @@ def test_schedule_defaults(tmp_path: Path) -> None:
     assert config.paths.logs == tmp_path / "logs"
 
 
+def test_views_path_defaults_and_overrides(tmp_path: Path) -> None:
+    """round-viewer 5.1: the export folder is configured like every other output."""
+    assert SeekerConfig.load(write(tmp_path)).paths.views == tmp_path / "views"
+    moved = MINIMAL.replace("vault: ~/vault}", "vault: ~/vault, views: ~/seeker-views}")
+    assert SeekerConfig.load(write(tmp_path, moved)).paths.views == Path("~/seeker-views").expanduser()
+    assert SeekerConfig.load(ROOT / "seeker.yaml").paths.views == ROOT / "views"
+
+
 def test_schedule_overrides(tmp_path: Path) -> None:
     text = MINIMAL + "schedule: {cadence_days: 1, review_every: 5, hour: 23}\n"
     text = text.replace("vault: ~/vault}", "vault: ~/vault, logs: ~/seeker-logs}")

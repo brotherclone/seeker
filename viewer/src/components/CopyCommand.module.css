@@ -1,0 +1,11 @@
+.box { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--ink); background: var(--sheet); flex-wrap: wrap; }
+.command {
+  flex: 1 1 320px; padding: 12px 14px; font-family: var(--face-mono); font-size: 13.5px;
+  overflow-wrap: anywhere; user-select: all; min-width: 0;
+}
+.button {
+  min-height: var(--touch); min-width: 88px; border: none; border-left: 1px solid var(--ink);
+  background: var(--ink); color: var(--paper); font-family: var(--face-mono); font-size: 12px;
+  letter-spacing: var(--track-caps); text-transform: uppercase; cursor: pointer; padding: 0 14px;
+}
+@media (max-width: 720px) { .button { border-left: none; border-top: 1px solid var(--ink); width: 100%; } }

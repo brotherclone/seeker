@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shared marks > axis, lineage, outcome, move and schedule tags 1`] = `"<span class="_axis_f73070 _axH_f73070" title="historical-artifact">[H]</span>"`;
+
+exports[`shared marks > axis, lineage, outcome, move and schedule tags 2`] = `"<span class="_lineage_f73070 _carried_f73070" data-kind="carried">carried ← III#13</span>"`;
+
+exports[`shared marks > axis, lineage, outcome, move and schedule tags 3`] = `"<span class="_outcome_f73070 _struck_f73070">withdrawn</span>"`;
+
+exports[`shared marks > axis, lineage, outcome, move and schedule tags 4`] = `
+[
+  "<span class="_state_f73070 _stAdvanced_f73070" data-outcome="advanced">advanced</span>",
+  "<span class="_state_f73070 _stTooSoon_f73070" data-outcome="too_soon">too_soon</span>",
+  "<span class="_state_f73070 _stAwaiting_f73070" data-outcome="awaiting_review">awaiting_review</span>",
+  "<span class="_state_f73070 _stBudget_f73070" data-outcome="budget">budget</span>",
+  "<span class="_state_f73070 _stFailed_f73070" data-outcome="failed">failed</span>",
+]
+`;
+
+exports[`shared marks > rating gauge diverges from 1500 1`] = `"<span class="_rating_f73070" data-testid="rating-promise" title="promise 1687"><span class="caps">P</span><span class="_value_f73070 _strong_f73070">1687</span><svg class="_gauge_f73070" viewBox="0 0 60 8" width="60" height="8" aria-hidden="true"><line x1="0" x2="60" y1="4" y2="4" class="_gaugeTrack_f73070"></line><rect x="30" y="1.5" width="22.44" height="5" class="_gaugeBar_f73070"></rect><line x1="30" x2="30" y1="0" y2="8" class="_gaugeTick_f73070"></line></svg></span>"`;
+
+exports[`shared marks > rating gauge diverges from 1500 2`] = `"<span class="_rating_f73070" data-testid="rating-novelty" title="novelty 1300"><span class="caps">N</span><span class="_value_f73070 ">1300</span><svg class="_gauge_f73070" viewBox="0 0 60 8" width="60" height="8" aria-hidden="true"><line x1="0" x2="60" y1="4" y2="4" class="_gaugeTrack_f73070"></line><rect x="6" y="1.5" width="24" height="5" class="_gaugeBar_f73070"></rect><line x1="30" x2="30" y1="0" y2="8" class="_gaugeTick_f73070"></line></svg></span>"`;
+
+exports[`shared marks > severity glyphs differ by fill, and a missing critic is a dash 1`] = `
+[
+  "<svg class="_glyph_f73070" viewBox="0 0 11 11" width="11" height="11" role="img" aria-label="minor" data-severity="minor"><rect x="0.5" y="0.5" width="10" height="10" class="_outline_f73070"></rect></svg>",
+  "<svg class="_glyph_f73070" viewBox="0 0 11 11" width="11" height="11" role="img" aria-label="serious" data-severity="serious"><rect x="0.5" y="5.5" width="10" height="5" class="_fill_f73070"></rect><rect x="0.5" y="0.5" width="10" height="10" class="_outline_f73070"></rect></svg>",
+  "<svg class="_glyph_f73070" viewBox="0 0 11 11" width="11" height="11" role="img" aria-label="fatal" data-severity="fatal"><rect x="0.5" y="0.5" width="10" height="10" class="_fatal_f73070"></rect></svg>",
+]
+`;

@@ -49,6 +49,8 @@ Each trigger works through these checks in order, and stops at the first that ap
 
 Any error is recorded as `failed` with its message, the vault note says why, and the command exits 1.
 
+**The viewer export.** After an `advanced` or `budget` trigger writes its record, it runs `seeker-view export` into `paths.views` (see `docs/viewing.md`). The record is written first, so the export's schedule snapshot includes this trigger. The vault note then says "Viewer export refreshed", or "Viewer export failed: …" with the error. A failed export never changes the outcome, the record or the exit status, so the viewer simply shows the previous export until the next one succeeds. Triggers that write no round files run no export.
+
 **The head** is the finished debate run with the highest round. Files under `scratch/` don't count. If two finished runs share the highest round, the trigger fails and names both. The scheduler advances one lineage at a time.
 
 **The cadence.** With `cadence_days: 2`, a round is due 36 hours after the last advanced round ended. The 12 hours of slack keep a round that finished at 03:10 from pushing the next one back a day. launchd still fires every night, and half the nights end `too_soon`. If the Mac is asleep at 2am, launchd runs the missed trigger once on wake.
@@ -73,6 +75,7 @@ All of these come from `seeker.yaml`, so moving a run is a config change.
 | One `ScheduledRun` record per trigger | `paths.runs` | `runs/` | no, ignored |
 | Sign-offs | `paths.reviews` | `reviews/` | yes |
 | launchd stdout and stderr | `paths.logs` | `logs/seeker-schedule.{out,err}.log` | no, ignored |
+| The round viewer's JSON export | `paths.views` | `views/` | no, ignored; rebuilt after each round |
 | Vault notes | `vault_folders.runs` | `<vault>/Runs/` | — |
 | Cadence, gate, hour | `schedule.cadence_days`, `schedule.review_every`, `schedule.hour` | 2, 3, 2 | — |
 | The schedule workspace | `SEEKER_SCHEDULE_WORKSPACE` in `.env`, else `schedule.workspace` | unset (the repo root) | — |

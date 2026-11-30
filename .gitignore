@@ -12,3 +12,6 @@ generations/scratch/
 debates/scratch/
 runs/
 logs/
+views/
+.views-export-*/
+viewer/fixtures/
