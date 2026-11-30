@@ -60,20 +60,21 @@ def test_mutate_debate_report(config: Path, tmp_path: Path) -> None:
     assert GenerationFile(generation).read().round == 2
 
     out = tmp_path / "debates" / "round-2.yaml"
-    model = ScriptedModel(one_round() * 12 + tuple(judgment() for _ in range(120)))
+    # Round 1's prosecutions predate search reports, so its three carried ideas are debated again.
+    model = ScriptedModel(one_round() * 15 + tuple(judgment() for _ in range(120)))
     assert DebateCommand(model).run(["run", str(generation), "--out", str(out), "--config", str(config)]) == 0
     assert model.remaining == 0
     run = DebateFile(out).read()
     assert run.stop_reason is StopReason.FINISHED
     assert run.tournament.both_orders and len(run.tournament.entrants) == 15
-    assert [d.carried_from for d in run.debates[12:]] == [10, 6, 3]
+    assert [d.carried_from for d in run.debates[12:]] == [None, None, None]
 
     assert DebateCommand(ScriptedModel(())).run(["report", str(out), "--config", str(config)]) == 0
     report = (tmp_path / "reports" / "round-2.md").read_text()
     survivors = report.count("\n### ")
     rows = report.split("## The rest, by promise", 1)[1].split("\n## ", 1)[0].count("\n| ") - 1
     assert survivors + rows == 15
-    assert "## Lineage" in report and "**#13 (was #10):**" in report
+    assert "## Lineage" in report and "**#13 (was #10):**" in report and "carried #10, debated again" in report
     assert "## Judge health" in report and "pairs split between the two orders" in report
 
     schema_check(generation, "Generation")

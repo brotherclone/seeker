@@ -214,7 +214,8 @@ def test_a_discarded_record_is_not_guarded(config: SeekerConfig) -> None:
 def test_a_due_signed_off_round_advances_and_leaves_a_note(config: SeekerConfig) -> None:
     sign_off(config)
     advanced_at(config, NOW - timedelta(hours=46, minutes=50))
-    model = ScriptedModel(children(config) + one_round() * 12 + tuple(judgment() for _ in range(JUDGMENTS)))
+    # 12 children plus round 3's carried Kriegsspiel requiem, debated again (unchecked prior art).
+    model = ScriptedModel(children(config) + one_round() * 13 + tuple(judgment() for _ in range(JUDGMENTS)))
     record = Scheduler(config, model).trigger(NOW)
     assert record.schedule_outcome is ScheduleOutcome.ADVANCED, record.failure_message
     assert record.written_paths == (
@@ -228,7 +229,7 @@ def test_a_due_signed_off_round_advances_and_leaves_a_note(config: SeekerConfig)
     assert note.name == "2026-11-25 0200 round-4 advanced.md"
     assert "Round 4 finished." in text and f"${record.estimated_cost_usd:.2f} of $5.00" in text
     assert text.count("**#") == 3 and "(promise " in text
-    assert "prior-art search: 12 of 12 with results" in text
+    assert "prior-art search: 13 of 13 with results" in text
     assert "Report: `reports/2026-11-25-round-4-literal.md`" in text and "[[Seeker]]" in text
 
     # The next night is too soon, and the lineage now sits at round 4.

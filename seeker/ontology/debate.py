@@ -462,6 +462,17 @@ class Debate(SeekerModel):
     def critique_by(self, role: RoleName) -> Critique | None:
         return next((critique for critique in self.critiques if critique.role_name is role), None)
 
+    @property
+    def prior_art_unchecked(self) -> bool:
+        """True when nothing shows the prosecutor's search worked: the debate has no prosecutor
+        critique, the critique predates search outcomes being recorded, a search failed, or it
+        declared no prior art from searches that returned nothing."""
+        prosecution = self.critique_by(RoleName.PROSECUTOR)
+        if prosecution is None or prosecution.search is None:
+            return True
+        search = prosecution.search
+        return bool(search.search_errors) or (prosecution.none_found and search.results_returned == 0)
+
 
 class DebateFailure(SeekerModel):
     """A debate role that produced no valid answer for one idea, even after a

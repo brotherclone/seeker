@@ -208,3 +208,80 @@ def test_escaping_parent_path_is_refused_before_reading(tmp_path: Path) -> None:
     tampered = generation.model_copy(update={"mutation": origin})
     with pytest.raises(ParentRunOutsideRoot):
         CarriedDebates.for_generation(tampered, ROOT)
+
+
+# --- recheck-carried-prior-art: carried debates with unchecked prior art ----------------
+
+
+def _carried(tmp_path: Path, report=None, recheck: bool = True):
+    from seeker.debate.carried import CarriedDebates
+    from tests.mutation_fixtures import (
+        ROUND_ONE_RUN,
+        mutated_generation,
+        searched_parent_run,
+    )
+
+    (tmp_path / "debates").mkdir(exist_ok=True)
+    parent = tmp_path / "debates" / ROUND_ONE_RUN.name
+    if report is None:
+        shutil.copy(ROUND_ONE_RUN, parent)
+    else:
+        searched_parent_run(parent, report)
+    mutated = GenerationInput.read(mutated_generation(tmp_path / "round-2.yaml", parent, tmp_path), tmp_path)
+    return mutated, CarriedDebates.for_generation(mutated.generation, tmp_path, recheck_prior_art=recheck)
+
+
+def test_unrecorded_parent_search_is_debated_again(tmp_path: Path) -> None:
+    # The round-1 record predates search outcomes, like round 2's Kriegsspiel requiem.
+    _, carried = _carried(tmp_path)
+    assert carried.debates == () and carried.rechecked == (13, 14, 15)
+
+
+def test_without_recheck_unrecorded_parent_is_still_copied(tmp_path: Path) -> None:
+    _, carried = _carried(tmp_path, recheck=False)
+    assert sorted(carried.positions) == [13, 14, 15] and carried.rechecked == ()
+
+
+def test_parent_search_with_results_is_copied(tmp_path: Path) -> None:
+    from seeker.ontology import SearchReport
+
+    _, carried = _carried(tmp_path, SearchReport(results_returned=9))
+    assert sorted(carried.positions) == [13, 14, 15] and carried.rechecked == ()
+
+
+def test_parent_search_that_failed_is_debated_again(tmp_path: Path) -> None:
+    from seeker.ontology import SearchReport
+    from tests.mutation_fixtures import LIMIT
+
+    _, carried = _carried(tmp_path, SearchReport(results_returned=9, search_errors=(LIMIT,)))
+    assert carried.debates == () and carried.rechecked == (13, 14, 15)
+
+
+def test_none_found_from_empty_search_is_unchecked(tmp_path: Path) -> None:
+    from seeker.ontology import SearchReport
+    from tests.mutation_fixtures import searched_parent_run
+
+    parent = DebateFile(searched_parent_run(tmp_path / "run.yaml", SearchReport(results_returned=0))).read()
+    for debate in parent.debates:
+        prosecution = debate.critique_by(RoleName.PROSECUTOR)
+        assert debate.prior_art_unchecked is prosecution.none_found
+
+
+def test_rechecked_idea_is_debated_and_charged(tmp_path: Path) -> None:
+    from seeker.ontology import SearchReport
+
+    report = SearchReport(results_returned=9)
+    mutated, carried = _carried(tmp_path, report)
+    # Make only parent 10 (carried to position 13) unchecked.
+    stale = carried.model_copy(
+        update={"debates": tuple(d for d in carried.debates if d.position != 13), "rechecked": (13,)}
+    )
+    model = ScriptedModel(one_round() * 13)
+    run = runner(model, tmp_path / "vault").debate_all(mutated, 7, carried=stale).run
+    assert len(model.requests) == 52 and model.remaining == 0
+    fresh = run.debate_at(13)
+    assert fresh.carried_from is None
+    assert fresh.critique_by(RoleName.PROSECUTOR).search.results_returned == 1
+    assert run.debate_at(14).carried_from == 6 and run.debate_at(15).carried_from == 3
+    own = run.model_copy(update={"debates": tuple(d for d in run.debates if d.carried_from is None)})
+    assert run.usage == RunCost.of(own).usage
