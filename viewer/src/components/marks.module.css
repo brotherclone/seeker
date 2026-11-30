@@ -1,0 +1,43 @@
+.rating { display: inline-flex; align-items: center; gap: 6px; font-family: var(--face-mono); font-size: 13px; }
+.value { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.strong { font-weight: 600; }
+.gauge { display: block; overflow: visible; }
+.gaugeTrack { stroke: var(--track); stroke-width: 1; }
+.gaugeBar { fill: var(--ink-2); }
+.gaugeTick { stroke: var(--ink); stroke-width: 1; }
+
+.glyph { display: inline-block; vertical-align: -1px; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1; }
+.fill { fill: var(--ink); }
+.fatal { fill: var(--seal); stroke: var(--seal); stroke-width: 1; }
+.glyphMissing { display: inline-block; width: 11px; text-align: center; color: var(--ink-3); font-family: var(--face-mono); }
+.severityRow { display: inline-flex; gap: 10px; align-items: center; }
+.severityItem { display: inline-flex; gap: 4px; align-items: center; }
+
+.axis { font-family: var(--face-mono); font-size: 12px; font-weight: 500; }
+.axT { color: var(--ax-t); }
+.axM { color: var(--ax-m); }
+.axH { color: var(--ax-h); }
+.axD { color: var(--ax-d); }
+.axC { color: var(--ax-c); }
+.card { white-space: nowrap; }
+
+.lineage {
+  display: inline-block; font-family: var(--face-mono); font-size: 12px; padding: 1px 6px;
+  border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap;
+}
+.carried { border: 3px double var(--ink); padding: 0 5px; color: var(--ink); }
+
+.outcome { font-family: var(--face-mono); font-size: 12px; color: var(--ink-2); }
+.struck { text-decoration: line-through; }
+
+.state { display: inline-block; font-family: var(--face-mono); font-size: 12px; padding: 2px 8px; border: 1px solid transparent; }
+.stAdvanced { border-color: var(--ink); color: var(--ink); }
+.stTooSoon { border-color: var(--rule-dot); color: var(--ink-2); }
+.stAwaiting { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+.stBudget { border: 1px dashed var(--seal); color: var(--seal); }
+.stFailed { border: 2px solid var(--seal); color: var(--seal); }
+
+.move { display: inline-block; font-family: var(--face-mono); font-size: var(--size-caps); letter-spacing: var(--track-caps); padding: 2px 6px; }
+.rebuts { background: var(--ink); color: var(--paper); }
+.concedes { border: 1px solid var(--seal); color: var(--seal); }

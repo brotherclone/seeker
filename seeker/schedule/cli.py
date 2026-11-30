@@ -97,7 +97,7 @@ class ScheduleCommand:
             self.workspace = config.schedule_workspace()
             self.source_root = config.root.resolve()
             if args.command not in ("uninstall", "workspace"):  # these must work before or without a workspace
-                config = self.in_workspace(config)
+                config = ScheduleWorkspace.in_workspace(config)
             handler = {
                 "run": self._run,
                 "status": self._status,
@@ -111,21 +111,6 @@ class ScheduleCommand:
         except (ConfigError, LineageError, OSError) as error:
             print(error, file=sys.stderr)
             return 1
-
-    @staticmethod
-    def in_workspace(config: SeekerConfig) -> SeekerConfig:
-        """The schedule workspace's config when one is configured elsewhere, so every command reads
-        and writes the records the scheduled job uses, whichever checkout it is run from."""
-        workspace = config.schedule_workspace()
-        if workspace is None or workspace == config.root.resolve():
-            return config
-        source = workspace / "seeker.yaml"
-        if not source.is_file():
-            raise ConfigError(
-                f"the schedule workspace {workspace} does not exist (no seeker.yaml there); "
-                "create it with: uv run seeker-schedule workspace create"
-            )
-        return SeekerConfig.load(source)
 
     def agent(self, config: SeekerConfig) -> LaunchAgent:
         return LaunchAgent(config, launchctl=self.launchctl, agents_dir=self.agents_dir, uv=self.uv)

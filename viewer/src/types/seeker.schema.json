@@ -1,0 +1,2721 @@
+{
+    "$defs": {
+        "AxisBias": {
+            "additionalProperties": false,
+            "description": "On one axis: how often the idea shown as A won, and how often a pair's two orders disagreed.",
+            "properties": {
+                "a_wins": {
+                    "description": "Comparisons won by the idea shown first, as A.",
+                    "examples": [
+                        73
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "axis_name": {
+                    "$ref": "#/$defs/ScoreAxis",
+                    "description": "The score axis this verdict or rating is on."
+                },
+                "judged": {
+                    "description": "Comparisons with a verdict on this axis.",
+                    "examples": [
+                        126
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "pairs": {
+                    "description": "Pairs judged in both orders. Absent when each pair was judged once.",
+                    "examples": [
+                        63
+                    ],
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "splits": {
+                    "description": "Pairs whose two orders named different winners. Absent when each pair was judged once.",
+                    "examples": [
+                        12
+                    ],
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "axis_name",
+                "a_wins",
+                "judged"
+            ],
+            "title": "AxisBias",
+            "type": "object"
+        },
+        "AxisRank": {
+            "additionalProperties": false,
+            "description": "An idea's place on one score axis among its round's rated ideas. Ranks are never combined across axes or compared across rounds.",
+            "properties": {
+                "axis_name": {
+                    "$ref": "#/$defs/ScoreAxis",
+                    "description": "The score axis this verdict or rating is on."
+                },
+                "rank": {
+                    "description": "The idea's 1-based place on this axis among the round's rated ideas.",
+                    "examples": [
+                        7
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "rated_count": {
+                    "description": "How many of the round's ideas were rated on this axis.",
+                    "examples": [
+                        14
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "axis_name",
+                "rank",
+                "rated_count"
+            ],
+            "title": "AxisRank",
+            "type": "object"
+        },
+        "AxisVerdict": {
+            "additionalProperties": false,
+            "description": "The judge's verdict on one score axis of one comparison.",
+            "properties": {
+                "axis_name": {
+                    "$ref": "#/$defs/ScoreAxis",
+                    "description": "The score axis this verdict or rating is on."
+                },
+                "ruling": {
+                    "description": "The judge's one-sentence reason for the verdict.",
+                    "type": "string"
+                },
+                "winner": {
+                    "description": "The position of the idea that won on this axis.",
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "axis_name",
+                "winner",
+                "ruling"
+            ],
+            "title": "AxisVerdict",
+            "type": "object"
+        },
+        "CaptureSource": {
+            "description": "Who or what added a work to the vault, so hand-captured works can be told apart from ones agents found or imported in bulk.",
+            "enum": [
+                "gabe",
+                "prosecutor",
+                "import"
+            ],
+            "title": "CaptureSource",
+            "type": "string"
+        },
+        "Card": {
+            "additionalProperties": false,
+            "description": "One topic card, the atom of a draw. A draw takes one card from each of several decks and asks whether the collision is a real idea.",
+            "properties": {
+                "fields": {
+                    "description": "The creative fields the card belongs to. Empty means cross-cutting: the card applies to every field.",
+                    "items": {
+                        "$ref": "#/$defs/CreativeField"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "The card's stable identifier, unique across the deck set.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Human-readable name, as it should appear in prompts and reports.",
+                    "type": "string"
+                },
+                "note": {
+                    "description": "Optional clarification of what the card means or excludes.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "synonyms": {
+                    "description": "Other names for the card in specialist literatures, used to expand prior-art searches. Must not repeat the name or each other, case-insensitively.",
+                    "items": {
+                        "pattern": "^\\S(.*\\S)?$",
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "tags": {
+                    "description": "Free-form labels outside the creative-field vocabulary.",
+                    "items": {
+                        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "name"
+            ],
+            "title": "Card",
+            "type": "object"
+        },
+        "CardReading": {
+            "additionalProperties": false,
+            "description": "How the generator interpreted one drawn card. Under a metaphorical reading this is the only record of what a card was taken to mean.",
+            "properties": {
+                "card": {
+                    "description": "The card being interpreted, referenced by card id.",
+                    "type": "string"
+                },
+                "interpretation": {
+                    "description": "One line on how the card was taken in this idea.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "card",
+                "interpretation"
+            ],
+            "title": "CardReading",
+            "type": "object"
+        },
+        "ChildYield": {
+            "additionalProperties": false,
+            "description": "How one carried parent's children did against it within one round.",
+            "properties": {
+                "beat_parent": {
+                    "description": "How many of those children have a higher promise rating than the parent in this same round. Ladders reset each round, so this never compares across rounds.",
+                    "examples": [
+                        3
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "children": {
+                    "description": "The parent's non-carried children in this round.",
+                    "examples": [
+                        4
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "parent_position": {
+                    "description": "The parent idea's position in the parent debate run.",
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "parent_position",
+                "children",
+                "beat_parent"
+            ],
+            "title": "ChildYield",
+            "type": "object"
+        },
+        "Citation": {
+            "additionalProperties": false,
+            "description": "One piece of prior-art evidence: a web page the prosecutor's searches returned, or a work already in the vault's catalog.",
+            "properties": {
+                "cited_work": {
+                    "description": "A captured work cited as prior art, referenced by work id.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "embodied_cards": {
+                    "description": "The cards of the idea's draw that the cited work already embodies, referenced by card id.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relevance": {
+                    "description": "One sentence on how close the cited work is to the idea.",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "The work's title as its creators give it.",
+                    "type": "string"
+                },
+                "url": {
+                    "description": "Where the work can be found or was captured from.",
+                    "format": "uri",
+                    "pattern": "^https?://\\S+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "title",
+                "relevance"
+            ],
+            "title": "Citation",
+            "type": "object"
+        },
+        "Comparison": {
+            "additionalProperties": false,
+            "description": "One blind pairwise judgment between two debated ideas, with a winner on each score axis.",
+            "properties": {
+                "failed": {
+                    "description": "True when the judge gave no valid answer even after a retry; ratings are unchanged.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "first": {
+                    "description": "The position of the idea shown to the judge as A.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "second": {
+                    "description": "The position of the idea shown to the judge as B.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                },
+                "verdicts": {
+                    "description": "One verdict per score axis; empty when the comparison failed.",
+                    "items": {
+                        "$ref": "#/$defs/AxisVerdict"
+                    },
+                    "maxItems": 3,
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "first",
+                "second",
+                "model",
+                "usage"
+            ],
+            "title": "Comparison",
+            "type": "object"
+        },
+        "CreativeField": {
+            "description": "The creative fields Seeker draws ideas from. A card belongs to every field it lists; a card listing none is cross-cutting and applies to all fields. Cards spanning several fields are the bridges between literatures that literature-based discovery looks for.",
+            "enum": [
+                "music",
+                "visual-art",
+                "film",
+                "electronics",
+                "writing",
+                "comics",
+                "games"
+            ],
+            "title": "CreativeField",
+            "type": "string"
+        },
+        "Critique": {
+            "additionalProperties": false,
+            "description": "One critic's attack on one idea, naming the part that fails, how badly, and the failure in one sentence.",
+            "properties": {
+                "argument": {
+                    "description": "The reasoning behind a critique or a reply.",
+                    "type": "string"
+                },
+                "citations": {
+                    "description": "The evidence a prior-art critique rests on.",
+                    "items": {
+                        "$ref": "#/$defs/Citation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "failure": {
+                    "description": "The specific failure, in one sentence that says something the idea's statement does not.",
+                    "type": "string"
+                },
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "none_found": {
+                    "description": "True when the prosecutor searched and found no prior art. Such a critique carries no citations and is minor.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "role_name": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "Which role in the pipeline this is."
+                },
+                "search": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/SearchReport"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "What the role's web searches returned, failures included. Present on critiques, and on debate failures, from roles that search; absent on others and on records written before search outcomes were recorded."
+                },
+                "severity": {
+                    "$ref": "#/$defs/Severity",
+                    "description": "How badly the critic says the idea fails."
+                },
+                "target": {
+                    "$ref": "#/$defs/CritiqueTarget",
+                    "description": "Which part of the idea the critique says fails."
+                },
+                "target_card": {
+                    "description": "The card whose reading fails, when the target is a card reading.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "role_name",
+                "model",
+                "target",
+                "severity",
+                "failure",
+                "argument",
+                "usage"
+            ],
+            "title": "Critique",
+            "type": "object"
+        },
+        "CritiqueTarget": {
+            "description": "Which part of an idea a critique says fails. Naming the part keeps a critique from being a general complaint.",
+            "enum": [
+                "subject",
+                "behavior",
+                "rationale",
+                "card_reading",
+                "constraint"
+            ],
+            "title": "CritiqueTarget",
+            "type": "string"
+        },
+        "Debate": {
+            "additionalProperties": false,
+            "description": "One idea's round of debate: the critiques it faced, the advocate's defense, and the statement that goes on to compete.",
+            "properties": {
+                "carried_from": {
+                    "description": "For a debate copied from the parent run with a carried idea, the position it had in the parent run.",
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "critiques": {
+                    "description": "The critiques the idea faced, in role order. Fewer than three means a critic failed and is recorded as a debate failure.",
+                    "items": {
+                        "$ref": "#/$defs/Critique"
+                    },
+                    "maxItems": 3,
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "defense": {
+                    "$ref": "#/$defs/Defense",
+                    "description": "The advocate's answer to the critiques."
+                },
+                "final_statement": {
+                    "description": "The statement that competes, the revision's when the idea was revised.",
+                    "type": "string"
+                },
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "position",
+                "critiques",
+                "defense",
+                "final_statement"
+            ],
+            "title": "Debate",
+            "type": "object"
+        },
+        "DebateFailure": {
+            "additionalProperties": false,
+            "description": "A debate role that produced no valid answer for one idea, even after a retry.",
+            "properties": {
+                "discarded_critiques": {
+                    "description": "When the advocate fails, the critiques it would have answered. The idea does not compete, but they are kept so every call made stays recorded.",
+                    "items": {
+                        "$ref": "#/$defs/Critique"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "failure_reason": {
+                    "description": "Why a role produced no valid answer, even after a retry.",
+                    "type": "string"
+                },
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "role_name": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "Which role in the pipeline this is."
+                },
+                "search": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/SearchReport"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "What the role's web searches returned, failures included. Present on critiques, and on debate failures, from roles that search; absent on others and on records written before search outcomes were recorded."
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "position",
+                "role_name",
+                "model",
+                "failure_reason",
+                "usage"
+            ],
+            "title": "DebateFailure",
+            "type": "object"
+        },
+        "DebateRun": {
+            "additionalProperties": false,
+            "description": "One debate over a recorded generation: its pinned inputs, every debate and failure, the tournament, and its usage and estimated cost.",
+            "properties": {
+                "budget_usd": {
+                    "description": "The estimated spend at which the run stops cleanly, in US dollars.",
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "catalog_digest": {
+                    "description": "Digest of the works catalog when the run started. It may change during the run, because the prosecutor's finds are added to the catalog.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "debate_failures": {
+                    "description": "Roles that produced no valid answer, in position then role order.",
+                    "items": {
+                        "$ref": "#/$defs/DebateFailure"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "debates": {
+                    "description": "The finished debates, in position order.",
+                    "items": {
+                        "$ref": "#/$defs/Debate"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "estimated_cost_usd": {
+                    "description": "The total usage priced with the configured price table. It is an estimate, because prices change and are kept as data.",
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "generation_digest": {
+                    "description": "SHA-256 of the generation record's bytes, so a changed input is caught on resume.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "generation_path": {
+                    "description": "The generation record debated, relative to the repository root when inside it.",
+                    "type": "string"
+                },
+                "git_commit": {
+                    "description": "The repository commit the generation ran from, when known.",
+                    "pattern": "^[0-9a-f]{40}(-dirty)?$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "role_digests": {
+                    "description": "The digest of every debate role file the run used.",
+                    "items": {
+                        "$ref": "#/$defs/RoleDigest"
+                    },
+                    "maxItems": 5,
+                    "minItems": 5,
+                    "type": "array"
+                },
+                "started_at": {
+                    "description": "When the run first started.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "stop_reason": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/StopReason"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Why the run or mutation last stopped early or finished; absent while it is running, and on a generation that finished."
+                },
+                "tournament": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Tournament"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The ranking of the debated ideas, once it has started."
+                },
+                "tournament_seed": {
+                    "description": "The integer that pairings, A/B order and objection order are derived from.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "generation_path",
+                "generation_digest",
+                "role_digests",
+                "catalog_digest",
+                "tournament_seed",
+                "started_at",
+                "budget_usd",
+                "usage",
+                "estimated_cost_usd"
+            ],
+            "title": "DebateRun",
+            "type": "object"
+        },
+        "Deck": {
+            "additionalProperties": false,
+            "description": "All the cards on one axis of the morphological box, loaded from one file in decks/. Axes are independent, so cards from different decks combine freely.",
+            "properties": {
+                "axis": {
+                    "description": "The axis this deck holds; must match the deck file's name.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": "string"
+                },
+                "cards": {
+                    "description": "The cards on this axis, in a meaningful order.",
+                    "items": {
+                        "$ref": "#/$defs/Card"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "description": {
+                    "description": "One line on what the axis contributes to a draw.",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Human-readable name, as it should appear in prompts and reports.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "axis",
+                "name",
+                "description",
+                "cards"
+            ],
+            "title": "Deck",
+            "type": "object"
+        },
+        "DeckSet": {
+            "additionalProperties": false,
+            "description": "Every deck a run draws from. Card ids are unique across the whole set and the set must include the required starting axes: technique, medium, historical-artifact, constraint and domain.",
+            "properties": {
+                "decks": {
+                    "description": "Every deck in the set, one per axis.",
+                    "items": {
+                        "$ref": "#/$defs/Deck"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                }
+            },
+            "required": [
+                "decks"
+            ],
+            "title": "DeckSet",
+            "type": "object"
+        },
+        "Defense": {
+            "additionalProperties": false,
+            "description": "The advocate's answer to every critique of one idea, and what became of the idea.",
+            "properties": {
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "outcome": {
+                    "$ref": "#/$defs/DefenseOutcome",
+                    "description": "What the advocate did with the idea."
+                },
+                "replies": {
+                    "description": "One reply per critique, in critique order.",
+                    "items": {
+                        "$ref": "#/$defs/Reply"
+                    },
+                    "maxItems": 3,
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "revision": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/IdeaRevision"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The restated idea, present exactly when the outcome is revised."
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "model",
+                "replies",
+                "outcome",
+                "usage"
+            ],
+            "title": "Defense",
+            "type": "object"
+        },
+        "DefenseMove": {
+            "description": "How the advocate answers one critique.",
+            "enum": [
+                "concede",
+                "rebut"
+            ],
+            "title": "DefenseMove",
+            "type": "string"
+        },
+        "DefenseOutcome": {
+            "description": "What the advocate does with the idea after answering every critique.",
+            "enum": [
+                "defended",
+                "revised",
+                "withdrawn"
+            ],
+            "title": "DefenseOutcome",
+            "type": "string"
+        },
+        "Draw": {
+            "additionalProperties": false,
+            "description": "One collision: three cards, one from each of three axes, always including a constraint. The raw material the generator turns into a one-sentence idea.",
+            "properties": {
+                "axes": {
+                    "description": "The three axes the draw's cards come from, constraint first, then the other two in canonical order (technique, medium, historical-artifact, domain). This is the draw's shape.",
+                    "items": {
+                        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                        "type": "string"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "drawn_cards": {
+                    "description": "The drawn cards, referenced by card id, one per axis in the same order as axes.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "home_field": {
+                    "$ref": "#/$defs/CreativeField",
+                    "description": "The creative field this draw is anchored in. At least one of its cards explicitly lists this field."
+                },
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "position",
+                "axes",
+                "home_field",
+                "drawn_cards"
+            ],
+            "title": "Draw",
+            "type": "object"
+        },
+        "DrawBatch": {
+            "additionalProperties": false,
+            "description": "A balanced set of draws produced from one seed and one deck set: shapes evenly represented, no card repeated, home fields rotating through the creative fields. Fully reproducible from its seed and deck-set digest. A mutated generation's batch is the exception: it is rebuilt from the generation's mutation origin, its seed is the mutation seed, and parent cards repeat by design.",
+            "properties": {
+                "deck_set_digest": {
+                    "description": "Digest of the deck set the batch was drawn from. Replaying against decks with a different digest is an error.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "draws": {
+                    "description": "The draws in the batch, in position order.",
+                    "items": {
+                        "$ref": "#/$defs/Draw"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "seed": {
+                    "description": "The non-negative integer the draw's random stream is derived from. The same seed, deck content and batch size always produce the same batch.",
+                    "minimum": 0,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "seed",
+                "deck_set_digest",
+                "draws"
+            ],
+            "title": "DrawBatch",
+            "type": "object"
+        },
+        "DrawnCard": {
+            "additionalProperties": false,
+            "description": "One of an idea's cards, with the deck it came from and how it was read.",
+            "properties": {
+                "card": {
+                    "description": "The card being interpreted, referenced by card id.",
+                    "type": "string"
+                },
+                "card_axis": {
+                    "description": "The axis, and so the deck, the card was drawn from.",
+                    "examples": [
+                        "historical-artifact"
+                    ],
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": "string"
+                },
+                "card_name": {
+                    "description": "The card's display name.",
+                    "examples": [
+                        "Kriegsspiel"
+                    ],
+                    "type": "string"
+                },
+                "interpretation": {
+                    "description": "One line on how the card was taken in this idea.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "card",
+                "card_name",
+                "card_axis",
+                "interpretation"
+            ],
+            "title": "DrawnCard",
+            "type": "object"
+        },
+        "Effort": {
+            "description": "How much effort a model puts into a response, as the Claude API's output_config.effort. Higher effort is more thorough, slower and costlier.",
+            "enum": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+            ],
+            "title": "Effort",
+            "type": "string"
+        },
+        "FailureEntry": {
+            "additionalProperties": false,
+            "description": "A position that produced no idea, with the reason and the lineage it would have had.",
+            "properties": {
+                "lineage_link": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/LineageLink"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Where the idea came from in the previous round. Absent in round 1."
+                },
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "reason": {
+                    "description": "Why no idea was recorded for this draw.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "position",
+                "reason"
+            ],
+            "title": "FailureEntry",
+            "type": "object"
+        },
+        "Generation": {
+            "additionalProperties": false,
+            "description": "One generator pass over a draw batch: the ideas and failures it produced, every input pinned (batch, reading, model, role digest, commit), and its token usage and estimated cost.",
+            "properties": {
+                "draw_batch": {
+                    "$ref": "#/$defs/DrawBatch",
+                    "description": "The batch the ideas were generated from, embedded so the record stands alone."
+                },
+                "estimated_cost_usd": {
+                    "description": "The total usage priced with the configured price table. It is an estimate, because prices change and are kept as data.",
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "failures": {
+                    "description": "Draws that produced no valid idea, in position order.",
+                    "items": {
+                        "$ref": "#/$defs/GenerationFailure"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "generated_at": {
+                    "description": "When the generation started.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "git_commit": {
+                    "description": "The repository commit the generation ran from, when known.",
+                    "pattern": "^[0-9a-f]{40}(-dirty)?$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ideas": {
+                    "description": "The ideas produced, in draw position order.",
+                    "items": {
+                        "$ref": "#/$defs/Idea"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "mutation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/MutationOrigin"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The debate run this generation was bred from, when it is a mutated generation. Absent for generations drawn from a batch."
+                },
+                "reading": {
+                    "$ref": "#/$defs/Reading",
+                    "description": "How freely the cards may be interpreted."
+                },
+                "role_digest": {
+                    "description": "SHA-256 of the role file's bytes, so any prompt edit is visible.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "role_name": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "Which role in the pipeline this is."
+                },
+                "stop_reason": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/StopReason"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Why the run or mutation last stopped early or finished; absent while it is running, and on a generation that finished."
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "draw_batch",
+                "reading",
+                "role_name",
+                "model",
+                "role_digest",
+                "generated_at",
+                "usage",
+                "estimated_cost_usd"
+            ],
+            "title": "Generation",
+            "type": "object"
+        },
+        "GenerationFailure": {
+            "additionalProperties": false,
+            "description": "A draw for which no valid idea was produced, even after a retry.",
+            "properties": {
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "reason": {
+                    "description": "Why no idea was recorded for this draw.",
+                    "type": "string"
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "position",
+                "reason",
+                "usage"
+            ],
+            "title": "GenerationFailure",
+            "type": "object"
+        },
+        "Idea": {
+            "additionalProperties": false,
+            "description": "One idea generated from one draw: a single sentence of the form \"a/an X that does Y because Z\", its three parts, and how each card was read.",
+            "properties": {
+                "behavior": {
+                    "description": "The Y of the statement, meaning what the thing does.",
+                    "type": "string"
+                },
+                "card_readings": {
+                    "description": "How the generator read each drawn card, in the draw's card order.",
+                    "items": {
+                        "$ref": "#/$defs/CardReading"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "lineage": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Lineage"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Where the idea came from, when it belongs to a mutated generation. Absent for ideas generated straight from a draw."
+                },
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "rationale": {
+                    "description": "The Z of the statement, meaning why the idea works or matters, as a real reason rather than a restatement.",
+                    "type": "string"
+                },
+                "statement": {
+                    "description": "The idea as one sentence of the form \"a/an X that does Y because Z\", at most 60 words.",
+                    "type": "string"
+                },
+                "subject": {
+                    "description": "The X of the statement, meaning the thing being made.",
+                    "type": "string"
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "position",
+                "statement",
+                "subject",
+                "behavior",
+                "rationale",
+                "card_readings",
+                "usage"
+            ],
+            "title": "Idea",
+            "type": "object"
+        },
+        "IdeaEntry": {
+            "additionalProperties": false,
+            "description": "One idea of a round as the viewer shows it: the generation's and the debate's records, plus its lineage, ranks and survival.",
+            "properties": {
+                "axis_ranks": {
+                    "description": "The idea's place on each score axis, separately. Empty when the idea was not rated.",
+                    "items": {
+                        "$ref": "#/$defs/AxisRank"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "comparison_indexes": {
+                    "description": "The 0-based indexes of the round's comparisons this idea took part in.",
+                    "examples": [
+                        [
+                            0
+                        ]
+                    ],
+                    "items": {
+                        "type": "integer"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "held_since": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RoundPosition"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "For a carried idea, the earliest round of its carried chain: where it last competed as something new."
+                },
+                "home_field": {
+                    "$ref": "#/$defs/CreativeField",
+                    "description": "The creative field this draw is anchored in. At least one of its cards explicitly lists this field."
+                },
+                "idea_cards": {
+                    "description": "The idea's three cards, constraint first, each with its reading.",
+                    "items": {
+                        "$ref": "#/$defs/DrawnCard"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "idea_debate": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Debate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The idea's debate as the debate run recorded it. Absent while the round's debate has not reached it."
+                },
+                "idea_record": {
+                    "$ref": "#/$defs/Idea",
+                    "description": "The idea as the generation recorded it."
+                },
+                "lineage_link": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/LineageLink"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Where the idea came from in the previous round. Absent in round 1."
+                },
+                "missing_roles": {
+                    "description": "The critics that gave no valid critique of this idea.",
+                    "examples": [
+                        [
+                            "taste_critic"
+                        ]
+                    ],
+                    "items": {
+                        "$ref": "#/$defs/RoleName"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "ratings": {
+                    "description": "The idea's rating on each score axis, kept separate. Empty when the idea was not rated.",
+                    "items": {
+                        "$ref": "#/$defs/Rating"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "root_ancestor": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RoundPosition"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The round-1 idea this idea descends from."
+                },
+                "survivor_rank": {
+                    "description": "The idea's place among the round's survivors, when it survived.",
+                    "examples": [
+                        1
+                    ],
+                    "maximum": 3,
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "position",
+                "idea_record",
+                "home_field"
+            ],
+            "title": "IdeaEntry",
+            "type": "object"
+        },
+        "IdeaRevision": {
+            "additionalProperties": false,
+            "description": "An idea restated by the advocate to survive its critiques, in the same one-sentence form and from the same draw.",
+            "properties": {
+                "behavior": {
+                    "description": "The Y of the statement, meaning what the thing does.",
+                    "type": "string"
+                },
+                "rationale": {
+                    "description": "The Z of the statement, meaning why the idea works or matters, as a real reason rather than a restatement.",
+                    "type": "string"
+                },
+                "statement": {
+                    "description": "The idea as one sentence of the form \"a/an X that does Y because Z\", at most 60 words.",
+                    "type": "string"
+                },
+                "subject": {
+                    "description": "The X of the statement, meaning the thing being made.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "statement",
+                "subject",
+                "behavior",
+                "rationale"
+            ],
+            "title": "IdeaRevision",
+            "type": "object"
+        },
+        "JudgeHealth": {
+            "additionalProperties": false,
+            "description": "A run's position bias per axis, plus the spread of its critics' severities and the advocate's outcomes.",
+            "properties": {
+                "axis_biases": {
+                    "description": "Position bias on each score axis, in axis order.",
+                    "items": {
+                        "$ref": "#/$defs/AxisBias"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "both_orders": {
+                    "description": "True when every scheduled pair is judged twice, as A/B and then as B/A, so the judge's preference for one position cancels out. Absent in tournaments recorded before two-order judging, which means false.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "outcome_counts": {
+                    "description": "How many of the run's own debates ended with each defense outcome.",
+                    "items": {
+                        "$ref": "#/$defs/OutcomeCount"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "search_health": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/SearchHealth"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How the run's own prosecutions fared at web search. Absent when no prosecution recorded a search report, as in runs written before search outcomes were recorded."
+                },
+                "severity_counts": {
+                    "description": "Each critic's count at each severity, in prosecutor, skeptic, taste critic order. Carried debates are left out.",
+                    "items": {
+                        "$ref": "#/$defs/SeverityCount"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "JudgeHealth",
+            "type": "object"
+        },
+        "Lineage": {
+            "additionalProperties": false,
+            "description": "Where an idea in a mutated generation came from: its parent in the parent debate run, and how it was made from it.",
+            "properties": {
+                "mutation_kind": {
+                    "$ref": "#/$defs/MutationKind",
+                    "description": "How the idea was made from its parent."
+                },
+                "parent_position": {
+                    "description": "The parent idea's position in the parent debate run.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "replaced_card": {
+                    "description": "For a card swap, the parent's card that was replaced, referenced by card id.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "swapped_axis": {
+                    "description": "For a card swap, the axis whose card was replaced.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "parent_position",
+                "mutation_kind"
+            ],
+            "title": "Lineage",
+            "type": "object"
+        },
+        "LineageExport": {
+            "additionalProperties": false,
+            "description": "The index of a lineage's export: its rounds, the schedule's state, and what a review would sign off.",
+            "properties": {
+                "approve_path": {
+                    "description": "The head's debate run path, as seeker-schedule approve takes it.",
+                    "examples": [
+                        "debates/2026-11-24-round-4-literal.yaml"
+                    ],
+                    "type": "string"
+                },
+                "exported_at": {
+                    "description": "When the export was written.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "git_commit": {
+                    "description": "The repository commit the export ran from, when known.",
+                    "pattern": "^[0-9a-f]{40}(-dirty)?$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "head_round": {
+                    "description": "The round of the lineage head the export starts from.",
+                    "examples": [
+                        3
+                    ],
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "last_review_note": {
+                    "description": "The note of the most recent review sign-off, when there is one.",
+                    "examples": [
+                        "keep the obscura line"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reading": {
+                    "$ref": "#/$defs/Reading",
+                    "description": "How freely the cards may be interpreted."
+                },
+                "round_numbers": {
+                    "description": "The lineage's exported rounds, oldest first.",
+                    "examples": [
+                        [
+                            1
+                        ]
+                    ],
+                    "items": {
+                        "type": "integer"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "schedule_snapshot": {
+                    "$ref": "#/$defs/ScheduleSnapshot",
+                    "description": "Where the scheduled run stands."
+                }
+            },
+            "required": [
+                "reading",
+                "schedule_snapshot",
+                "approve_path",
+                "exported_at"
+            ],
+            "title": "LineageExport",
+            "type": "object"
+        },
+        "LineageLink": {
+            "additionalProperties": false,
+            "description": "An idea's parent in the previous round, and how it was made from it.",
+            "properties": {
+                "mutation_kind": {
+                    "$ref": "#/$defs/MutationKind",
+                    "description": "How the idea was made from its parent."
+                },
+                "parent_position": {
+                    "description": "The parent idea's position in the parent debate run.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "parent_round": {
+                    "description": "The round the parent idea competed in.",
+                    "examples": [
+                        3
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "replaced_card": {
+                    "description": "For a card swap, the parent's card that was replaced, referenced by card id.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "swapped_axis": {
+                    "description": "For a card swap, the axis whose card was replaced.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "parent_round",
+                "parent_position",
+                "mutation_kind"
+            ],
+            "title": "LineageLink",
+            "type": "object"
+        },
+        "MutationKind": {
+            "description": "How an idea in a mutated generation relates to its parent.",
+            "enum": [
+                "reworking",
+                "card_swap",
+                "carried"
+            ],
+            "title": "MutationKind",
+            "type": "string"
+        },
+        "MutationOrigin": {
+            "additionalProperties": false,
+            "description": "The debate run a mutated generation was bred from, pinned by path and digest, with the seed its card swaps came from and its round number.",
+            "properties": {
+                "mutation_seed": {
+                    "description": "The integer the card swaps are drawn from.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "parent_run_digest": {
+                    "description": "SHA-256 of the parent run's bytes, so a changed parent is caught on resume and when its debates are carried.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "parent_run_path": {
+                    "description": "The parent debate run, relative to the repository root when inside it.",
+                    "type": "string"
+                },
+                "round": {
+                    "description": "Which round of the loop this generation is. A generation drawn from a batch is round 1; each mutation adds one.",
+                    "minimum": 2,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "parent_run_path",
+                "parent_run_digest",
+                "mutation_seed",
+                "round"
+            ],
+            "title": "MutationOrigin",
+            "type": "object"
+        },
+        "OutcomeCount": {
+            "additionalProperties": false,
+            "description": "How many debates ended with one defense outcome.",
+            "properties": {
+                "count": {
+                    "description": "How many there were.",
+                    "examples": [
+                        9
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "outcome": {
+                    "$ref": "#/$defs/DefenseOutcome",
+                    "description": "What the advocate did with the idea."
+                }
+            },
+            "required": [
+                "outcome",
+                "count"
+            ],
+            "title": "OutcomeCount",
+            "type": "object"
+        },
+        "Rating": {
+            "additionalProperties": false,
+            "description": "One idea's Elo rating on one score axis.",
+            "properties": {
+                "axis_name": {
+                    "$ref": "#/$defs/ScoreAxis",
+                    "description": "The score axis this verdict or rating is on."
+                },
+                "losses": {
+                    "description": "Comparisons lost on this axis.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "rating": {
+                    "description": "The Elo rating on this axis after every comparison so far.",
+                    "type": "number"
+                },
+                "wins": {
+                    "description": "Comparisons won on this axis.",
+                    "minimum": 0,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "position",
+                "axis_name",
+                "rating",
+                "wins",
+                "losses"
+            ],
+            "title": "Rating",
+            "type": "object"
+        },
+        "Reading": {
+            "description": "How freely the generator may interpret the cards it is dealt. Round 1 reads literally; round 2 varies only this setting.",
+            "enum": [
+                "literal",
+                "loose",
+                "metaphorical"
+            ],
+            "title": "Reading",
+            "type": "string"
+        },
+        "ReadingGuidance": {
+            "additionalProperties": false,
+            "description": "The prompt text a role uses for one Reading setting.",
+            "properties": {
+                "guidance": {
+                    "description": "The prompt text that tells the model how to read the cards at this setting.",
+                    "type": "string"
+                },
+                "reading": {
+                    "$ref": "#/$defs/Reading",
+                    "description": "How freely the cards may be interpreted."
+                }
+            },
+            "required": [
+                "reading",
+                "guidance"
+            ],
+            "title": "ReadingGuidance",
+            "type": "object"
+        },
+        "Reply": {
+            "additionalProperties": false,
+            "description": "The advocate's answer to one critique.",
+            "properties": {
+                "answers": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "The critic role whose critique this reply answers."
+                },
+                "argument": {
+                    "description": "The reasoning behind a critique or a reply.",
+                    "type": "string"
+                },
+                "move": {
+                    "$ref": "#/$defs/DefenseMove",
+                    "description": "Whether the advocate concedes or rebuts the critique."
+                }
+            },
+            "required": [
+                "answers",
+                "move",
+                "argument"
+            ],
+            "title": "Reply",
+            "type": "object"
+        },
+        "ReviewSignOff": {
+            "additionalProperties": false,
+            "description": "Gabe's sign-off on a lineage head at a review point, pinned by the run's digest, which lets the scheduled run advance past it.",
+            "properties": {
+                "review_note": {
+                    "description": "What the reviewer wanted remembered about the review, if anything.",
+                    "examples": [
+                        "keep the obscura line"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reviewed_run_digest": {
+                    "description": "SHA-256 of the signed-off run's bytes, so a sign-off stops counting if the run changes afterwards.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "reviewed_run_path": {
+                    "description": "The debate run signed off, relative to the repository root when inside it.",
+                    "examples": [
+                        "debates/2026-11-23-round-3-literal.yaml"
+                    ],
+                    "type": "string"
+                },
+                "signed_at": {
+                    "description": "When the sign-off was recorded.",
+                    "examples": [
+                        "2026-11-24T09:30:00"
+                    ],
+                    "format": "date-time",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "reviewed_run_path",
+                "reviewed_run_digest",
+                "signed_at"
+            ],
+            "title": "ReviewSignOff",
+            "type": "object"
+        },
+        "Role": {
+            "additionalProperties": false,
+            "description": "One agent role in the pipeline, defined by a versioned YAML file in prompts/: its model, persona, standing instructions and per-reading guidance.",
+            "properties": {
+                "effort": {
+                    "$ref": "#/$defs/Effort",
+                    "description": "How much effort the model puts into each call of this role. This is the API's output_config.effort, which replaced sampling temperature."
+                },
+                "max_output_tokens": {
+                    "description": "The most output tokens one call of this role may produce.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "max_searches": {
+                    "description": "The most web searches one call of this role may run. Zero means the role is not offered the search tool.",
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "persona": {
+                    "description": "Who the role speaks as, which sets its taste and its blind spots.",
+                    "type": "string"
+                },
+                "reading_guidance": {
+                    "description": "Exactly one guidance text per Reading value.",
+                    "items": {
+                        "$ref": "#/$defs/ReadingGuidance"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "role_name": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "Which role in the pipeline this is."
+                },
+                "search_tool": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/SearchTool"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Which web search tool version the role is offered. Set exactly when max_searches is above zero, so a role digest pins the tool version."
+                },
+                "system_prompt": {
+                    "description": "The role's standing instructions and rules.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "role_name",
+                "model",
+                "persona",
+                "system_prompt",
+                "reading_guidance",
+                "max_output_tokens",
+                "effort"
+            ],
+            "title": "Role",
+            "type": "object"
+        },
+        "RoleDigest": {
+            "additionalProperties": false,
+            "description": "The digest of one role file a run used.",
+            "properties": {
+                "role_digest": {
+                    "description": "SHA-256 of the role file's bytes, so any prompt edit is visible.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "role_name": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "Which role in the pipeline this is."
+                }
+            },
+            "required": [
+                "role_name",
+                "role_digest"
+            ],
+            "title": "RoleDigest",
+            "type": "object"
+        },
+        "RoleName": {
+            "description": "The agent roles in Seeker's pipeline. Each role is defined by a YAML file in prompts/. The generator states ideas; the critics, advocate and judge debate and rank them; the mutator breeds new ideas from the survivors.",
+            "enum": [
+                "generator",
+                "prosecutor",
+                "skeptic",
+                "taste_critic",
+                "advocate",
+                "judge",
+                "mutator"
+            ],
+            "title": "RoleName",
+            "type": "string"
+        },
+        "RoundExport": {
+            "additionalProperties": false,
+            "description": "One round of a lineage, exported for the round viewer with every value it shows already derived.",
+            "properties": {
+                "both_orders": {
+                    "description": "True when every scheduled pair is judged twice, as A/B and then as B/A, so the judge's preference for one position cancels out. Absent in tournaments recorded before two-order judging, which means false.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "cap_usd": {
+                    "description": "The configured spend cap a round is held to, in US dollars.",
+                    "examples": [
+                        5.0
+                    ],
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "child_yields": {
+                    "description": "For each carried parent, how its children did. Empty in round 1.",
+                    "items": {
+                        "$ref": "#/$defs/ChildYield"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "children_beating": {
+                    "description": "Of those children, how many have a higher promise rating than their parent in the same round. Absent in round 1 and in a round that is not complete.",
+                    "examples": [
+                        0
+                    ],
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "children_bred": {
+                    "description": "The non-carried children of the round's carried parents, summed over its child yields. Absent in round 1 and in a round that is not complete.",
+                    "examples": [
+                        11
+                    ],
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "comparisons": {
+                    "description": "The comparisons made, in schedule order.",
+                    "items": {
+                        "$ref": "#/$defs/Comparison"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "debate_budget_usd": {
+                    "description": "The budget the debate run was given, which is what was left of the cap after the generation, in US dollars. Not the cap.",
+                    "examples": [
+                        4.119628
+                    ],
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "debate_cost_usd": {
+                    "description": "The debate run's estimated cost, tournament included, in US dollars.",
+                    "examples": [
+                        3.755016
+                    ],
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "debate_failures": {
+                    "description": "Roles that produced no valid answer, in position then role order.",
+                    "items": {
+                        "$ref": "#/$defs/DebateFailure"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "debated_at": {
+                    "description": "When the round's debate run started. Absent before it has.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "generated_at": {
+                    "description": "When the generation started.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "generation_cost_usd": {
+                    "description": "The generation's estimated cost, mutation included, in US dollars.",
+                    "examples": [
+                        0.880372
+                    ],
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "judge_health": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/JudgeHealth"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The round's judge health. Absent when it has no tournament yet."
+                },
+                "reading": {
+                    "$ref": "#/$defs/Reading",
+                    "description": "How freely the cards may be interpreted."
+                },
+                "review_point": {
+                    "description": "True when the round is a multiple of the schedule's review_every, so the lineage pauses after it for a review sign-off.",
+                    "examples": [
+                        true
+                    ],
+                    "type": "boolean"
+                },
+                "round_cost_usd": {
+                    "description": "What the round cost so far: its generation's estimated cost plus its debate run's, in US dollars, held against cap_usd.",
+                    "examples": [
+                        4.640311
+                    ],
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "round_failures": {
+                    "description": "The round's generation failures, in position order.",
+                    "items": {
+                        "$ref": "#/$defs/FailureEntry"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "round_ideas": {
+                    "description": "Every idea of the round, in position order.",
+                    "items": {
+                        "$ref": "#/$defs/IdeaEntry"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "round_number": {
+                    "description": "The round of the lineage, starting at 1 for the unmutated generation.",
+                    "examples": [
+                        4
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "round_status": {
+                    "$ref": "#/$defs/RoundStatus",
+                    "description": "Where the round stands, inferred from its records.",
+                    "examples": [
+                        "complete"
+                    ]
+                },
+                "signed_off": {
+                    "description": "True when a review sign-off approves this round's debate run with its current bytes.",
+                    "examples": [
+                        false
+                    ],
+                    "type": "boolean"
+                },
+                "source_records": {
+                    "description": "Every record the round was exported from, with its digest.",
+                    "items": {
+                        "$ref": "#/$defs/SourceRecord"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "survivor_turnover": {
+                    "description": "The survivors that were not carried, so are new this round. Absent in round 1 and in a round that is not complete.",
+                    "examples": [
+                        2
+                    ],
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "survivors": {
+                    "description": "The positions of the top entrants by promise, best first.",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "round_number",
+                "reading",
+                "round_status",
+                "generated_at",
+                "generation_cost_usd",
+                "cap_usd",
+                "round_cost_usd",
+                "review_point",
+                "signed_off"
+            ],
+            "title": "RoundExport",
+            "type": "object"
+        },
+        "RoundPosition": {
+            "additionalProperties": false,
+            "description": "One idea's address in a lineage, written III#13 for round 3 position 13.",
+            "properties": {
+                "position": {
+                    "description": "The draw's 1-based position within its batch.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "round_number": {
+                    "description": "The round of the lineage, starting at 1 for the unmutated generation.",
+                    "examples": [
+                        4
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "round_number",
+                "position"
+            ],
+            "title": "RoundPosition",
+            "type": "object"
+        },
+        "RoundStatus": {
+            "description": "Where one round of a lineage stands, as read from its records. Inferred, never stored by the engine.",
+            "enum": [
+                "complete",
+                "running",
+                "stopped_at_cap"
+            ],
+            "title": "RoundStatus",
+            "type": "string"
+        },
+        "ScheduleOutcome": {
+            "description": "How one trigger of the scheduled run ended.",
+            "enum": [
+                "advanced",
+                "budget",
+                "too_soon",
+                "awaiting_review",
+                "locked",
+                "failed"
+            ],
+            "title": "ScheduleOutcome",
+            "type": "string"
+        },
+        "ScheduleSnapshot": {
+            "additionalProperties": false,
+            "description": "Where the scheduled run stands when the export is made: the last trigger, when the next round is due, and whether a review waits.",
+            "properties": {
+                "last_run": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ScheduledRun"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The most recent scheduled trigger. Absent when none is recorded."
+                },
+                "next_due_at": {
+                    "description": "The earliest time the cadence allows the next round. Absent when the next trigger is due.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "next_review_round": {
+                    "description": "The next round at which the schedule pauses for a review.",
+                    "examples": [
+                        6
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "review_pending": {
+                    "description": "True when the head is at a review point and no review sign-off approves it, so the schedule waits for Gabe.",
+                    "examples": [
+                        false
+                    ],
+                    "type": "boolean"
+                },
+                "total_spent_usd": {
+                    "description": "The estimated spend of every scheduled trigger that is not discarded, in US dollars.",
+                    "examples": [
+                        13.27
+                    ],
+                    "minimum": 0,
+                    "type": "number"
+                }
+            },
+            "required": [
+                "review_pending",
+                "next_review_round",
+                "total_spent_usd"
+            ],
+            "title": "ScheduleSnapshot",
+            "type": "object"
+        },
+        "ScheduledRun": {
+            "additionalProperties": false,
+            "description": "One trigger of the scheduled job: the lineage head it found, how it ended, the files it wrote and what it cost.",
+            "properties": {
+                "budget_usd": {
+                    "description": "The estimated spend at which the run stops cleanly, in US dollars.",
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "discard_note": {
+                    "description": "Why this trigger's outputs were discarded.",
+                    "examples": [
+                        "duplicate round 4; kept 2026-11-24"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "discarded_at": {
+                    "description": "When Gabe discarded this trigger's outputs. A discarded record is skipped by the missing-output guard and by the cadence check.",
+                    "examples": [
+                        "2026-11-27T09:30:00-05:00"
+                    ],
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ended_at": {
+                    "description": "When the trigger finished, whatever its outcome.",
+                    "examples": [
+                        "2026-11-25T03:12:40"
+                    ],
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "estimated_cost_usd": {
+                    "description": "The total usage priced with the configured price table. It is an estimate, because prices change and are kept as data.",
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "failure_message": {
+                    "description": "What went wrong, for a failed trigger, or a problem that did not stop it, such as a vault note that could not be written.",
+                    "examples": [
+                        "no API key: set ANTHROPIC_API_KEY in the environment"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "head_round": {
+                    "description": "The round of the lineage head the trigger started from.",
+                    "examples": [
+                        3
+                    ],
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "head_run_path": {
+                    "description": "The lineage head the trigger started from, relative to the repository root when inside it. Absent when the trigger failed before finding one.",
+                    "examples": [
+                        "debates/2026-11-23-round-3-literal.yaml"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "schedule_outcome": {
+                    "$ref": "#/$defs/ScheduleOutcome",
+                    "description": "How the trigger ended.",
+                    "examples": [
+                        "advanced"
+                    ]
+                },
+                "started_at": {
+                    "description": "When the run first started.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "written_paths": {
+                    "description": "The generation, debate run and report files the trigger wrote or resumed, relative to the repository root when inside it.",
+                    "examples": [
+                        [
+                            "generations/2026-11-25-round-4-literal.yaml"
+                        ]
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "started_at",
+                "ended_at",
+                "schedule_outcome",
+                "budget_usd",
+                "estimated_cost_usd"
+            ],
+            "title": "ScheduledRun",
+            "type": "object"
+        },
+        "ScoreAxis": {
+            "description": "The separate axes ideas are judged on. Each axis keeps its own rating; they are never blended into one score.",
+            "enum": [
+                "novelty",
+                "feasibility",
+                "promise"
+            ],
+            "title": "ScoreAxis",
+            "type": "string"
+        },
+        "SearchError": {
+            "additionalProperties": false,
+            "description": "One web search that failed during a critique's calls, by its code and what it said.",
+            "properties": {
+                "error_code": {
+                    "description": "The search tool's error code, such as max_uses_exceeded, or search_code_failed when code running the searches stopped with an error.",
+                    "examples": [
+                        "max_uses_exceeded",
+                        "search_code_failed"
+                    ],
+                    "type": "string"
+                },
+                "error_message": {
+                    "description": "What the failure said: the error code again for a tool error, or the code's stderr for a failed search script.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "error_code",
+                "error_message"
+            ],
+            "title": "SearchError",
+            "type": "object"
+        },
+        "SearchHealth": {
+            "additionalProperties": false,
+            "description": "How the run's own prosecutions fared at web search: how many got results, how many hit errors, and how many URLs they cited.",
+            "properties": {
+                "citation_count": {
+                    "description": "URL citations across the run's own prosecutions.",
+                    "examples": [
+                        23
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "prosecutions": {
+                    "description": "Prosecutor critiques in the run's own debates.",
+                    "examples": [
+                        11
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "with_errors": {
+                    "description": "Prosecutions that recorded at least one search error.",
+                    "examples": [
+                        0
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "with_results": {
+                    "description": "Prosecutions whose searches returned at least one result.",
+                    "examples": [
+                        10
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "prosecutions",
+                "with_results",
+                "with_errors",
+                "citation_count"
+            ],
+            "title": "SearchHealth",
+            "type": "object"
+        },
+        "SearchReport": {
+            "additionalProperties": false,
+            "description": "What one critique's web searches returned: how many results came back and every search that failed. A none_found with no results or with errors is unverified.",
+            "properties": {
+                "results_returned": {
+                    "description": "Search results returned across the critique's calls, counted as returned, not as distinct URLs.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "search_errors": {
+                    "description": "Every search that failed during the critique's calls.",
+                    "items": {
+                        "$ref": "#/$defs/SearchError"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "results_returned"
+            ],
+            "title": "SearchReport",
+            "type": "object"
+        },
+        "SearchTool": {
+            "description": "Which version of the web search tool a role is offered. The version decides whether the model reads results directly or through code it writes.",
+            "enum": [
+                "basic",
+                "filtered"
+            ],
+            "title": "SearchTool",
+            "type": "string"
+        },
+        "Severity": {
+            "description": "How badly a critic says an idea fails. Critics set it themselves, so the judge never sees it.",
+            "enum": [
+                "fatal",
+                "serious",
+                "minor"
+            ],
+            "title": "Severity",
+            "type": "string"
+        },
+        "SeverityCount": {
+            "additionalProperties": false,
+            "description": "How many critiques one critic gave at one severity.",
+            "properties": {
+                "count": {
+                    "description": "How many there were.",
+                    "examples": [
+                        9
+                    ],
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "critic": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "The critic role these critiques came from.",
+                    "examples": [
+                        "skeptic"
+                    ]
+                },
+                "severity": {
+                    "$ref": "#/$defs/Severity",
+                    "description": "How badly the critic says the idea fails."
+                }
+            },
+            "required": [
+                "critic",
+                "severity",
+                "count"
+            ],
+            "title": "SeverityCount",
+            "type": "object"
+        },
+        "SourceRecord": {
+            "additionalProperties": false,
+            "description": "One record an export was made from, pinned by its digest.",
+            "properties": {
+                "record_digest": {
+                    "description": "SHA-256 of the source record's bytes when it was exported.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "record_path": {
+                    "description": "A source record's path, relative to the configuration root.",
+                    "examples": [
+                        "debates/2026-11-24-round-4-literal.yaml"
+                    ],
+                    "type": "string"
+                }
+            },
+            "required": [
+                "record_path",
+                "record_digest"
+            ],
+            "title": "SourceRecord",
+            "type": "object"
+        },
+        "StopReason": {
+            "description": "Why a debate run stopped before or after finishing.",
+            "enum": [
+                "finished",
+                "budget",
+                "no_tournament"
+            ],
+            "title": "StopReason",
+            "type": "string"
+        },
+        "Tournament": {
+            "additionalProperties": false,
+            "description": "The ranking of a run's debated ideas: the comparisons made, the per-axis Elo ratings they produce, and the survivors.",
+            "properties": {
+                "both_orders": {
+                    "description": "True when every scheduled pair is judged twice, as A/B and then as B/A, so the judge's preference for one position cancels out. Absent in tournaments recorded before two-order judging, which means false.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "comparisons": {
+                    "description": "The comparisons made, in schedule order.",
+                    "items": {
+                        "$ref": "#/$defs/Comparison"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "entrants": {
+                    "description": "The positions of the ideas that competed, in position order.",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "initial_rating": {
+                    "description": "The rating every entrant starts at, on every axis.",
+                    "type": "number"
+                },
+                "k_factor": {
+                    "description": "How far one comparison moves a rating (the Elo K).",
+                    "minimum": 0,
+                    "type": "number"
+                },
+                "max_comparisons": {
+                    "description": "The most comparisons the tournament may schedule.",
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "ratings": {
+                    "description": "One rating per entrant per axis, recomputable from the comparisons.",
+                    "items": {
+                        "$ref": "#/$defs/Rating"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "skipped": {
+                    "description": "True when fewer than two ideas could compete, so no comparison was made.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "survivors": {
+                    "description": "The positions of the top entrants by promise, best first.",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "k_factor",
+                "initial_rating",
+                "max_comparisons"
+            ],
+            "title": "Tournament",
+            "type": "object"
+        },
+        "Usage": {
+            "additionalProperties": false,
+            "description": "Token counts for one or more model calls, split the way they are billed.",
+            "properties": {
+                "cache_read_tokens": {
+                    "description": "Input tokens served from the prompt cache.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "cache_write_tokens": {
+                    "description": "Input tokens written to the prompt cache.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "input_tokens": {
+                    "description": "Uncached input tokens billed at the model's input rate.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "output_tokens": {
+                    "description": "Output tokens billed at the model's output rate.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "web_search_requests": {
+                    "description": "Web searches the model ran through the server-side search tool, billed per search on top of tokens. Absent in records written before searches existed, which means none.",
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "input_tokens",
+                "output_tokens",
+                "cache_read_tokens",
+                "cache_write_tokens"
+            ],
+            "title": "Usage",
+            "type": "object"
+        },
+        "Work": {
+            "additionalProperties": false,
+            "description": "A creative work, instrument, game, publication or paper that already exists, captured as a note in the Obsidian vault and linked to the cards it embodies. Works are Seeker's offline prior art: a draw whose cards a work already combines is not new.",
+            "properties": {
+                "captured_by": {
+                    "$ref": "#/$defs/CaptureSource",
+                    "description": "Who or what added the work to the vault."
+                },
+                "captured_on": {
+                    "description": "The date the work was added to the vault.",
+                    "format": "date",
+                    "type": "string"
+                },
+                "cards": {
+                    "description": "The cards the work embodies, referenced by card id. Empty until linked by hand or by card suggestions.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 0,
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "creators": {
+                    "description": "The people or groups who made the work, as plain names. Notes may write them as wikilinks so they show up in the vault's graph.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "fields": {
+                    "description": "The creative fields the work belongs to, when known.",
+                    "items": {
+                        "$ref": "#/$defs/CreativeField"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "The work's identifier, derived from its note's file name.",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "type": "string"
+                },
+                "kind": {
+                    "$ref": "#/$defs/WorkKind",
+                    "description": "What form the work takes."
+                },
+                "summary": {
+                    "description": "A short description of the work. Card suggestions search it along with the title and the note body.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "The work's title as its creators give it.",
+                    "type": "string"
+                },
+                "url": {
+                    "description": "Where the work can be found or was captured from.",
+                    "format": "uri",
+                    "pattern": "^https?://\\S+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "year": {
+                    "description": "The year the work was made, released or published, when known.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "title",
+                "kind",
+                "captured_by",
+                "captured_on"
+            ],
+            "title": "Work",
+            "type": "object"
+        },
+        "WorkKind": {
+            "description": "What sort of thing a captured work is. Coarse on purpose: the cards a work links say what it is about, the kind says what form it takes.",
+            "enum": [
+                "piece",
+                "recording",
+                "instrument",
+                "software",
+                "game",
+                "publication",
+                "performance",
+                "installation",
+                "paper",
+                "product",
+                "other"
+            ],
+            "title": "WorkKind",
+            "type": "string"
+        }
+    },
+    "$id": "https://github.com/brotherclone/seeker/schema",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "Every deck a run draws from. Card ids are unique across the whole set and the set must include the required starting axes: technique, medium, historical-artifact, constraint and domain.",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "decks": {
+            "description": "Every deck in the set, one per axis.",
+            "items": {
+                "$ref": "#/$defs/Deck"
+            },
+            "minItems": 1,
+            "type": "array"
+        }
+    },
+    "required": [
+        "decks"
+    ],
+    "title": "seeker",
+    "type": "object",
+    "version": "0.1.0"
+}
+

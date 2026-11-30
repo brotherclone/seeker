@@ -1,0 +1,32 @@
+/* Colour tokens: verbatim from the build handoff ("Docket"). The only file with colour values;
+   scripts/check-colors.mjs fails the build if one appears anywhere else. The dark theme applies
+   through data-theme on <html>, which the before-paint script in layout.tsx sets from the saved
+   toggle or from prefers-color-scheme. */
+:root {
+  --paper:#F5F3EC; --sheet:#FBFAF6; --ink:#1B1A17; --ink-2:#3F3C35; --ink-3:#5E5A51;
+  --rule:#D8D3C6; --rule-dot:#C9C3B4; --track:#E7E3D8; --hatch:#ECE9E1; --seal:#8E2A1E;
+  --ax-t:#2F5A8F; --ax-m:#6A4A8C; --ax-h:#8A5424; --ax-d:#2D6A57; --ax-c:var(--ink);
+}
+[data-theme="dark"] {
+  --paper:#15140F; --sheet:#1D1C17; --ink:#ECE8DD; --ink-2:#CFC9BB; --ink-3:#A39D8F;
+  --rule:#34322B; --rule-dot:#4A4740; --track:#34322B; --hatch:#24231D; --seal:#E0705C;
+  --ax-t:#86A9DA; --ax-m:#B49AD6; --ax-h:#D49A62; --ax-d:#77BFA6; --ax-c:var(--ink);
+}
+
+/* Type. Arno Pro and Galix Mono come from the Adobe kit when ADOBE_KIT_ID is set; Source Serif 4
+   and IBM Plex Mono (next/font) stand in otherwise. */
+:root {
+  --face-serif: "arno-pro", var(--font-serif-fallback), Georgia, serif;
+  --face-mono: "galix-mono", var(--font-mono-fallback), ui-monospace, monospace;
+  --face-sans: var(--font-sans), system-ui, sans-serif;
+
+  --size-statement: 24px;   --lh-statement: 1.45;
+  --size-card: 16.5px;      --lh-card: 1.5;
+  --size-failure: 17px;     --lh-failure: 1.45;
+  --size-argument: 15.5px;  --lh-argument: 1.6;
+  --size-ui: 14px;          --lh-ui: 1.45;
+  --size-caps: 11px;        --track-caps: 0.08em;
+  --measure: 76ch;
+  --gutter: 16px;
+  --touch: 44px;
+}

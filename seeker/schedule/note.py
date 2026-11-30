@@ -26,7 +26,9 @@ class RunNote:
         run: DebateRun | None = None,
         report: str | None = None,
         approve_command: str | None = None,
+        export: str | None = None,
     ) -> None:
+        self.export = export
         self.record = record
         self.round = round_
         self.run = run
@@ -65,6 +67,8 @@ class RunNote:
         lines += [f"- Wrote `{path}`" for path in record.written_paths]
         if self.report:
             lines.append(f"- Report: `{self.report}`")
+        if self.export:
+            lines.append(f"- {self.export}")
         if record.failure_message:
             lines += ["", "## Problem", "", record.failure_message]
         if self.approve_command and outcome is ScheduleOutcome.AWAITING_REVIEW:
@@ -84,7 +88,7 @@ class RunNote:
             statement = debate.final_statement if debate is not None else "(no debate)"
             lines.append(f"{rank}. **#{position}** (promise {rating}): {statement}")
         health = SearchHealth.of(run)
-        found = f"{health.line}, {health.citations} citations" if health is not None else "No search outcomes recorded."
+        found = f"{health.line}, {health.citation_count} citations" if health is not None else "No search outcomes recorded."
         lines += ["", "## Prior-art search", "", found]
         return lines
 

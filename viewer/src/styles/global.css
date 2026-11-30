@@ -1,0 +1,21 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--face-sans); font-size: var(--size-ui); line-height: var(--lh-ui);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--rule-dot); }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--face-serif); font-weight: 600; margin: 0; }
+.mono { font-family: var(--face-mono); }
+.caps { font-family: var(--face-mono); font-size: var(--size-caps); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-3); }
+.serif { font-family: var(--face-serif); }
+.page { max-width: 1440px; margin: 0 auto; padding: 24px 40px 80px; }
+@media (max-width: 720px) { .page { padding: 16px var(--gutter) 64px; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+details > summary { cursor: pointer; }

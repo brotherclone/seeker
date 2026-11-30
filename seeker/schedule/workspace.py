@@ -112,6 +112,21 @@ class WorkspaceUpdated(SeekerModel):
 class ScheduleWorkspace:
     """Creates and moves the configured schedule workspace for the checkout ``config`` belongs to."""
 
+    @staticmethod
+    def in_workspace(config: SeekerConfig) -> SeekerConfig:
+        """The schedule workspace's config when one is configured elsewhere, so every command reads
+        and writes the records the scheduled job uses, whichever checkout it is run from."""
+        workspace = config.schedule_workspace()
+        if workspace is None or workspace == config.root.resolve():
+            return config
+        source = workspace / "seeker.yaml"
+        if not source.is_file():
+            raise ConfigError(
+                f"the schedule workspace {workspace} does not exist (no seeker.yaml there); "
+                "create it with: uv run seeker-schedule workspace create"
+            )
+        return SeekerConfig.load(source)
+
     def __init__(self, config: SeekerConfig, git: Git | None = None, uv: UvSync | None = None) -> None:
         self.config = config
         self.git = git or Git()

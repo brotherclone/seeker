@@ -168,8 +168,8 @@ class SurvivorReport:
         order = "both orders" if health.both_orders else "one order"
         lines.append(f"Pairs judged in {order}. How often the idea shown as A won:")
         lines.append("")
-        for bias in health.axes:
-            line = f"- {bias.axis.value}: A won {bias.a_wins} of {bias.judged} ({bias.a_share:.0%})"
+        for bias in health.axis_biases:
+            line = f"- {bias.axis_name.value}: A won {bias.a_wins} of {bias.judged} ({bias.a_share:.0%})"
             if bias.splits is not None:
                 line += f"; {bias.splits} of {bias.pairs} pairs split between the two orders"
             lines.append(line)
@@ -177,15 +177,15 @@ class SurvivorReport:
         for critic in (RoleName.PROSECUTOR, RoleName.SKEPTIC, RoleName.TASTE_CRITIC):
             counts = ", ".join(f"{severity.value} {health.severity_count(critic, severity)}" for severity in Severity)
             lines.append(f"- {critic.value}: {counts}")
-        outcomes = ", ".join(f"{o.outcome.value} {o.count}" for o in health.outcomes)
+        outcomes = ", ".join(f"{o.outcome.value} {o.count}" for o in health.outcome_counts)
         lines += ["", f"Defense outcomes: {outcomes}", ""]
-        search = health.search
+        search = health.search_health
         if search is None:
             lines += ["Prior-art search: search outcomes were not recorded for this run.", ""]
         else:
             lines += [
                 f"Prior-art search: {search.with_results} of {search.prosecutions} prosecutions with results, "
-                f"{search.with_errors} with errors, {search.citations} citations",
+                f"{search.with_errors} with errors, {search.citation_count} citations",
                 "",
             ]
         return lines

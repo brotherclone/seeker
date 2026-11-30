@@ -10,6 +10,7 @@ paths:
   runs: runs             # scheduled-run records, one per trigger (git-ignored)
   reviews: reviews       # review sign-offs (committed)
   logs: logs             # the scheduled job's stdout and stderr (git-ignored)
+  views: views           # the round viewer's JSON export, rebuilt by seeker-view export (git-ignored)
   vault: null            # fallback only: put SEEKER_VAULT=~/path/to/vault in .env (git-ignored)
 
 # Seeker's folders inside the vault, relative to its root.

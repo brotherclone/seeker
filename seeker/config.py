@@ -105,6 +105,9 @@ class PathsConfig(SeekerModel):
     runs: Path = Field(default=Path("runs"), description="Scheduled-run records, one per trigger (git-ignored).")
     reviews: Path = Field(default=Path("reviews"), description="Committed review sign-offs.")
     logs: Path = Field(default=Path("logs"), description="The scheduled job's stdout and stderr (git-ignored).")
+    views: Path = Field(
+        default=Path("views"), description="The round viewer's JSON export, derived from the records (git-ignored)."
+    )
     vault: Path | None = Field(
         default=None, description=f"Obsidian vault root; a fallback for {VAULT_ENV}, which wins."
     )
@@ -124,6 +127,7 @@ class PathsConfig(SeekerModel):
             runs=place(self.runs),
             reviews=place(self.reviews),
             logs=place(self.logs),
+            views=place(self.views),
             vault=place(self.vault) if self.vault is not None else None,
         )
 

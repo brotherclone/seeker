@@ -1,6 +1,7 @@
 """Scheduler.trigger end to end: records, lock, gate, cadence and the vault note (scheduled-run 4.5, 4.6)."""
 
 import hashlib
+import json
 import subprocess
 import sys
 from datetime import datetime, timedelta
@@ -12,8 +13,11 @@ import yaml
 from seeker.config import SeekerConfig
 from seeker.models import ScriptedModel
 from seeker.ontology import ReviewSignOff, ScheduledRun, ScheduleOutcome
+from seeker.schedule.cli import EXIT_STATUS
+from seeker.schedule.lineage import UnreadableRecord
 from seeker.schedule.log import RunLock, RunLog
 from seeker.schedule.trigger import Scheduler
+from seeker.view.exporter import ExportWritten, LineageExporter
 from test_debate_cli import judgment
 from test_debate_runner import one_round
 from tests.schedule_fixtures import workspace
@@ -234,3 +238,49 @@ def test_a_due_signed_off_round_advances_and_leaves_a_note(config: SeekerConfig)
     # The next night is too soon, and the lineage now sits at round 4.
     again = Scheduler(config, ScriptedModel(())).trigger(NOW + timedelta(days=1))
     assert again.schedule_outcome is ScheduleOutcome.TOO_SOON and again.head_round == 4
+
+
+# -- the round export after a trigger (round-viewer 6.1) -----------------------------------
+
+
+def advance(config: SeekerConfig) -> ScheduledRun:
+    sign_off(config)
+    advanced_at(config, NOW - timedelta(hours=46, minutes=50))
+    model = ScriptedModel(children(config) + one_round() * 12 + tuple(judgment() for _ in range(JUDGMENTS)))
+    return Scheduler(config, model).trigger(NOW)
+
+
+def test_an_advanced_round_refreshes_the_export(config: SeekerConfig) -> None:
+    record = advance(config)
+    assert record.schedule_outcome is ScheduleOutcome.ADVANCED and record.failure_message is None
+    four = json.loads((config.paths.views / "rounds/4.json").read_text())
+    assert four["round_number"] == 4 and four["round_status"] == "complete"
+    index = json.loads((config.paths.views / "lineage.json").read_text())
+    assert index["schedule_snapshot"]["last_run"]["started_at"].startswith("2026-11-25T02:00")
+    (note,) = notes(config)
+    assert "Viewer export refreshed: rounds 1, 2, 3, 4 in `views`" in note.read_text()
+
+
+def test_a_failed_export_keeps_the_outcome_and_names_the_error(
+    config: SeekerConfig, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def unreadable(self: LineageExporter, now: datetime | None = None) -> ExportWritten:
+        raise UnreadableRecord(config.root / ROUND_3, "1 validation errors as a DebateRun")
+
+    monkeypatch.setattr(LineageExporter, "export", unreadable)
+    record = advance(config)
+    assert record.schedule_outcome is ScheduleOutcome.ADVANCED and EXIT_STATUS[record.schedule_outcome] == 0
+    assert record.failure_message is None
+    (stored,) = [r.run for r in RunLog(config.paths.runs).all() if r.run.started_at == NOW]
+    assert stored.schedule_outcome is ScheduleOutcome.ADVANCED
+    (note,) = notes(config)
+    assert "Viewer export failed: UnreadableRecord:" in note.read_text() and "round-3-literal.yaml" in note.read_text()
+    assert not config.paths.views.exists()
+
+
+def test_too_soon_runs_no_export(config: SeekerConfig) -> None:
+    sign_off(config)
+    advanced_at(config, NOW - timedelta(hours=22, minutes=50))
+    record = Scheduler(config, ScriptedModel(())).trigger(NOW)
+    assert record.schedule_outcome is ScheduleOutcome.TOO_SOON
+    assert not config.paths.views.exists()

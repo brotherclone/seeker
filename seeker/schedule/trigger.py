@@ -19,9 +19,12 @@ from seeker.ontology import DebateRun, ScheduledRun, ScheduleOutcome
 from seeker.schedule.cadence import Cadence
 from seeker.schedule.guard import OutputGuard
 from seeker.schedule.lineage import LineageRecords, LineageState
-from seeker.schedule.log import RunLog, RunLock
+from seeker.schedule.log import RunLock, RunLog, RunRecord
 from seeker.schedule.note import RunNote
 from seeker.schedule.round import RoundResult, RoundRunner
+from seeker.view.exporter import LineageExporter
+
+EXPORTS_AFTER = (ScheduleOutcome.ADVANCED, ScheduleOutcome.BUDGET)
 
 
 class Scheduler:
@@ -122,15 +125,39 @@ class Scheduler:
             estimated_cost_usd=round(cost, 6),
             failure_message=failure,
         )
+        written_to: Path | None = None
+        export: str | None = None
+        if outcome in EXPORTS_AFTER:  # written first, so the export's schedule snapshot includes it
+            written_to = self.log.write(record)
+            export = self._export()
         if outcome.did_work:
-            problem = self._note(record, state, result)
+            problem = self._note(record, state, result, export)
             if problem is not None:
                 joined = f"{failure}; {problem}" if failure else problem
                 record = record.model_copy(update={"failure_message": joined})
-        self.log.write(record)
+                if written_to is not None:
+                    self.log.rewrite(RunRecord(path=written_to, run=record))
+        if written_to is None:
+            self.log.write(record)
         return record
 
-    def _note(self, record: ScheduledRun, state: LineageState | None, result: RoundResult | None) -> str | None:
+    def _export(self) -> str:
+        """Refresh the round viewer's export; a failure is reported in the note, never raised,
+        so it cannot change the trigger's outcome."""
+        try:
+            written = LineageExporter(self.config).export()
+        except Exception as error:  # noqa: BLE001 - a failed export must not fail the round
+            return f"Viewer export failed: {type(error).__name__}: {error}"
+        numbers = ", ".join(str(n) for n in written.round_numbers)
+        return f"Viewer export refreshed: rounds {numbers} in `{self.label(written.folder)}`"
+
+    def _note(
+        self,
+        record: ScheduledRun,
+        state: LineageState | None,
+        result: RoundResult | None,
+        export: str | None = None,
+    ) -> str | None:
         """Write the vault note; return a problem message instead of failing the trigger."""
         try:
             folder = self.config.vault().runs
@@ -148,7 +175,7 @@ class Scheduler:
                 head_report = self.config.paths.reports / f"{state.head.path.stem}.md"
                 report = self.label(head_report) if head_report.is_file() else None
             approve = self.approve_command(state) if state is not None else None
-            RunNote(record, round_, run=run, report=report, approve_command=approve).write(folder)
+            RunNote(record, round_, run=run, report=report, approve_command=approve, export=export).write(folder)
         except Exception as error:  # noqa: BLE001 - a missing vault must not fail the round
             return f"vault note not written: {type(error).__name__}: {error}"
         return None
