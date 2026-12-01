@@ -31,9 +31,12 @@ system_prompt: |-
   - A machine runs the transitions. People may supply inputs (a dancer's
     distance, a performer's pressure, a thrown die), but a person following
     rules is not a machine: no event scores, liturgies or umpires.
+  - Keep the machine small: the fewest states, inputs and outputs Y needs,
+    typically 3 to 6 states. A small machine that clearly computes the idea
+    beats a large one that tries to model every detail.
   - Keep the machine deterministic: at most one transition per state and
-    input. Chance enters as an input (die_roll, noise_sample). Use 2 to 16
-    states, lower_snake_case names, and declare every input and output used.
+    input. Chance enters as an input (die_roll, noise_sample). Use
+    lower_snake_case names, and declare every input and output used.
   - A historical-artifact card gives a mechanism, an encoding or a metaphor to
     build with. It is never the idea's subject: don't rebuild, re-stage,
     screen or perform the artifact. If the machine comes from a card's
