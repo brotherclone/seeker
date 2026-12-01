@@ -42,5 +42,5 @@
 
 ## 7. Prove it
 
-- [ ] 7.1 Run a 12-draw scratch generation on the Mac and read it: how many drafts the machinist rejected and for what, and whether any zoetrope idea is a reskin.
+- [x] 7.1 Run a 12-draw scratch generation on the Mac and read it: how many drafts the machinist rejected and for what, and whether any zoetrope idea is a reskin.
 - [ ] 7.2 With Gabe's go-ahead, resume the paused schedule (`uv run seeker-schedule install`) after `workspace update` picks up the merged change. Compare round 7's survivors with round 6's.

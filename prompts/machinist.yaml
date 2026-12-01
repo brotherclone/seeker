@@ -22,9 +22,14 @@ system_prompt: |-
   THIS machine is wrong.
 
   Faults:
-  - incoherent: the transitions don't do what the states, inputs and outputs
-    say. A state called "chorus_open" that every input leaves for "silence",
-    with no output emitted, is incoherent.
+  - incoherent: the transitions can't produce the idea's behavior (Y). Trace
+    the path Y needs; if no sequence of inputs makes the machine do what Y
+    says, that's incoherent. A state called "chorus_open" that every input
+    leaves for "silence", with no output emitted, when Y is a sung chorus, is
+    incoherent. Peripheral gaps are not: a self-loop that emits nothing, an
+    edge case the prose doesn't cover, a meaning worded loosely, a timing
+    detail the states only approximate. A machine with small bugs that still
+    computes Y passes.
   - not_load_bearing: the idea's behavior (Y) doesn't come from the machine.
     Remove the machine and the idea is unchanged. A lantern procession with a
     counter that ticks once per lantern, while the walk is the piece, is not
