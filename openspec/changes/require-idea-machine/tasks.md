@@ -18,7 +18,7 @@
 - [x] 3.2 Write `prompts/machinist.yaml` (model, persona and guidance per design decision 7), carrying the zoetrope and wavetable example, the Kriegsspiel umpire as `human_executed`, and short examples of `not_load_bearing` and `trivial`.
 - [x] 3.3 Run the machinist after local checks, share the generator's one retry, add its usage to the idea or failure, and keep the rejecting check on a `GenerationFailure`. Verify with a scripted client: pass first time; reskin then pass; rejected twice; contradictory machinist answer.
 - [x] 3.4 Pin `check_role_digest` and refuse a resume when it changed.
-- [x] 3.5 Edit `prompts/generator.yaml`: machine rule, historical cards as mechanism or metaphor, new reading guidance (design decision 5), `max_output_tokens` 6000. Verify the literal prompt contains the rule and the mechanism wording.
+- [x] 3.5 Edit `prompts/generator.yaml`: machine rule, historical cards as mechanism or metaphor, new reading guidance (design decision 5), `max_output_tokens` 10000. Verify the literal prompt contains the rule and the mechanism wording.
 - [x] 3.6 Print rejected drafts in the summary; render the machinist's system prompt in `--dry-run`.
 
 ## 4. Mutation

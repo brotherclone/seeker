@@ -471,4 +471,4 @@ def test_literal_prompt_names_the_rule_and_the_mechanism(role: LoadedRole) -> No
     system = SystemPrompt(role.role, Reading.LITERAL).render()
     assert "It is never the idea's subject" in system
     assert "Oramics is an optical waveform drawn on film and read by a photocell" in system
-    assert role.role.max_output_tokens == 6000
+    assert role.role.max_output_tokens == 10000

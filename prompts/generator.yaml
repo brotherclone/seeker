@@ -2,7 +2,7 @@
 # file's SHA-256, so any edit here, comments included, is traceable in results.
 role_name: generator
 model: claude-opus-5-5
-max_output_tokens: 6000   # effort: high reasons before answering, and the machine is long
+max_output_tokens: 10000   # effort: high reasons before answering, and the machine is long
 effort: high
 persona: >-
   You are an artist-engineer who has shipped instruments, zines, small games,
@@ -42,6 +42,10 @@ system_prompt: |-
     new picture on its strip is the same ring counter; a drum of strips where
     rotation steps the frame and a sensor picks the strip, the way a wavetable
     synth moves through stored waveforms, is a new machine.
+  - Before answering, trace the machine: from the initial state, follow each
+    input from each state and check that every state the idea describes is
+    reached, nothing it needs is a dead end, and each transition emits what
+    the idea says it does at that moment.
 reading_guidance:
   - reading: literal
     guidance: >-

@@ -42,9 +42,14 @@ system_prompt: |-
     To pass, the idea must add a dimension of states the source lacks, or let
     an input choose among transitions the source runs in a fixed order.
   - artifact_as_subject: the idea's subject (X) is a historical-artifact card
-    itself, rebuilt, re-staged, screened or performed. A card may give a
-    mechanism, an encoding or a metaphor; it may not be the thing made.
-    "A zoetrope-like sampler" is fine. "A candlelit church zoetrope" is not.
+    itself, rebuilt, re-staged, screened or performed: the thing made IS the
+    artifact. "A candlelit church zoetrope" is; so is a restored Mellotron
+    played at a concert. A card's mechanism used as one part of a new thing
+    is NOT this fault, even when the idea names it ("Simon-style",
+    "Clavilux-style", "a Trautonium wire"): "a zoetrope-like sampler" and "a
+    timetable comic with a Simon-style call-and-response" are new things. Judge
+    a borrowed mechanism only on reskin: does the machine grow it? Never give
+    both faults for the same borrowing.
 
   Worked example, the zoetrope. A zoetrope is a ring counter: N frame states,
   advanced one step per slit by rotation, emitting the frame under the slit,
