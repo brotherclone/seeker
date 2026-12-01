@@ -5,7 +5,7 @@ from __future__ import annotations
 from pydantic import ConfigDict, Field
 
 from seeker.config import PriceTable
-from seeker.ontology import DebateRun, ModelId, SeekerModel, Usage
+from seeker.ontology import DebateRun, Defense, ModelId, SeekerModel, Usage
 
 
 class Charge(SeekerModel):
@@ -31,13 +31,25 @@ class RunCost(SeekerModel):
             if debate.carried_from is not None:
                 continue  # copied from the parent run, which already paid for it
             charges += [Charge(model=c.model, usage=c.usage) for c in debate.critiques]
-            charges.append(Charge(model=debate.defense.model, usage=debate.defense.usage))
+            charges += cls.defense_charges(debate.defense)
         for failure in run.debate_failures:
             charges.append(Charge(model=failure.model, usage=failure.usage))
             charges += [Charge(model=c.model, usage=c.usage) for c in failure.discarded_critiques]
         if run.tournament is not None:
             charges += [Charge(model=c.model, usage=c.usage) for c in run.tournament.comparisons]
         return cls(charges=tuple(charges))
+
+    @staticmethod
+    def defense_charges(defense: Defense) -> list[Charge]:
+        """The advocate's calls at its model, and a revision's machine checks at the machinist's."""
+        revision = defense.revision
+        check = revision.machine_check if revision is not None else None
+        if check is None:
+            return [Charge(model=defense.model, usage=defense.usage)]
+        return [
+            Charge(model=defense.model, usage=defense.usage - check.usage),
+            Charge(model=check.model, usage=check.usage),
+        ]
 
     @property
     def usage(self) -> Usage:

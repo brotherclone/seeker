@@ -29,7 +29,8 @@ export type CaptureSource = "gabe" | "prosecutor" | "import";
 /**
  * Which role in the pipeline this is.
  */
-export type RoleName = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type RoleName =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * How badly the critic says the idea fails.
  */
@@ -37,14 +38,14 @@ export type Severity = "fatal" | "serious" | "minor";
 /**
  * Which part of the idea the critique says fails.
  */
-export type CritiqueTarget = "subject" | "behavior" | "rationale" | "card_reading" | "constraint";
+export type CritiqueTarget = "subject" | "behavior" | "rationale" | "card_reading" | "machine" | "constraint";
 /**
  * Which part of an idea a critique says fails. Naming the part keeps a critique from being a general complaint.
  *
  * This interface was referenced by `Seeker`'s JSON-Schema
  * via the `definition` "CritiqueTarget".
  */
-export type CritiqueTarget1 = "subject" | "behavior" | "rationale" | "card_reading" | "constraint";
+export type CritiqueTarget1 = "subject" | "behavior" | "rationale" | "card_reading" | "machine" | "constraint";
 /**
  * What the advocate did with the idea.
  */
@@ -52,19 +53,27 @@ export type DefenseOutcome = "defended" | "revised" | "withdrawn";
 /**
  * The critic role whose critique this reply answers.
  */
-export type RoleName1 = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type RoleName1 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * Whether the advocate concedes or rebuts the critique.
  */
 export type DefenseMove = "concede" | "rebut";
 /**
- * Which role in the pipeline this is.
+ * Which fault the finding names.
  */
-export type RoleName2 = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type MachineFault =
+  "incoherent" | "not_load_bearing" | "trivial" | "human_executed" | "reskin" | "artifact_as_subject";
 /**
  * Which role in the pipeline this is.
  */
-export type RoleName3 = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type RoleName2 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
+/**
+ * Which role in the pipeline this is.
+ */
+export type RoleName3 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * Why a debate run stopped before or after finishing.
  *
@@ -116,7 +125,8 @@ export type Reading = "literal" | "loose" | "metaphorical";
 /**
  * Which role in the pipeline this is.
  */
-export type RoleName4 = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type RoleName4 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * The creative fields Seeker draws ideas from. A card belongs to every field it lists; a card listing none is cross-cutting and applies to all fields. Cards spanning several fields are the bridges between literatures that literature-based discovery looks for.
  */
@@ -127,7 +137,8 @@ export type CreativeField2 = "music" | "visual-art" | "film" | "electronics" | "
  * This interface was referenced by `Seeker`'s JSON-Schema
  * via the `definition` "RoleName".
  */
-export type RoleName5 = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type RoleName5 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * What the advocate did with the idea.
  */
@@ -135,7 +146,8 @@ export type DefenseOutcome2 = "defended" | "revised" | "withdrawn";
 /**
  * The agent roles in Seeker's pipeline. Each role is defined by a YAML file in prompts/. The generator states ideas; the critics, advocate and judge debate and rank them; the mutator breeds new ideas from the survivors.
  */
-export type RoleName6 = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type RoleName6 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * How badly the critic says the idea fails.
  */
@@ -148,6 +160,14 @@ export type Reading1 = "literal" | "loose" | "metaphorical";
  * How the trigger ended.
  */
 export type ScheduleOutcome = "advanced" | "budget" | "too_soon" | "awaiting_review" | "locked" | "failed";
+/**
+ * What the machinist found wrong with an idea's machine. A machine with any fault fails its check.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "MachineFault".
+ */
+export type MachineFault1 =
+  "incoherent" | "not_load_bearing" | "trivial" | "human_executed" | "reskin" | "artifact_as_subject";
 /**
  * How an idea in a mutated generation relates to its parent.
  *
@@ -173,7 +193,8 @@ export type Effort1 = "low" | "medium" | "high" | "xhigh" | "max";
 /**
  * The agent roles in Seeker's pipeline. Each role is defined by a YAML file in prompts/. The generator states ideas; the critics, advocate and judge debate and rank them; the mutator breeds new ideas from the survivors.
  */
-export type RoleName7 = "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator";
+export type RoleName7 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * Which version of the web search tool a role is offered. The version decides whether the model reads results directly or through code it writes.
  *
@@ -648,7 +669,7 @@ export interface Defense {
    * The restated idea, present exactly when the outcome is revised.
    */
   revision?: IdeaRevision | null;
-  usage: Usage2;
+  usage: Usage3;
 }
 /**
  * The advocate's answer to one critique.
@@ -676,6 +697,14 @@ export interface IdeaRevision {
    */
   behavior: string;
   /**
+   * What the idea computes. Required of new ideas; absent on ideas recorded before machines were required.
+   */
+  machine?: StateMachine | null;
+  /**
+   * The machinist's check of the machine.
+   */
+  machine_check?: MachineCheck | null;
+  /**
    * The Z of the statement, meaning why the idea works or matters, as a real reason rather than a restatement.
    */
   rationale: string;
@@ -689,9 +718,425 @@ export interface IdeaRevision {
   subject: string;
 }
 /**
+ * What an idea computes: the substrate that runs it, its states, the inputs that move it and the outputs it drives. A primitive machine counts; a person following rules does not.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "StateMachine".
+ */
+export interface StateMachine {
+  /**
+   * The state the machine starts in; one of its states.
+   */
+  initial_state: string;
+  /**
+   * What moves the machine, 1 to 12, each saying where it comes from.
+   *
+   * @minItems 1
+   * @maxItems 12
+   */
+  inputs:
+    | [MachineSignal]
+    | [MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ];
+  /**
+   * What the machine drives, 1 to 12, each saying what it drives.
+   *
+   * @minItems 1
+   * @maxItems 12
+   */
+  outputs:
+    | [MachineSignal]
+    | [MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal, MachineSignal]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ]
+    | [
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal,
+        MachineSignal
+      ];
+  /**
+   * The machine's states, 2 to 16.
+   *
+   * @minItems 2
+   * @maxItems 16
+   */
+  states:
+    | [MachineState, MachineState]
+    | [MachineState, MachineState, MachineState]
+    | [MachineState, MachineState, MachineState, MachineState]
+    | [MachineState, MachineState, MachineState, MachineState, MachineState]
+    | [MachineState, MachineState, MachineState, MachineState, MachineState, MachineState]
+    | [MachineState, MachineState, MachineState, MachineState, MachineState, MachineState, MachineState]
+    | [MachineState, MachineState, MachineState, MachineState, MachineState, MachineState, MachineState, MachineState]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ]
+    | [
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState,
+        MachineState
+      ];
+  /**
+   * What carries out the machine's transitions, mechanical, electrical or software.
+   */
+  substrate: string;
+  /**
+   * The machine's moves, at most one per state and input, at most 48.
+   *
+   * @minItems 1
+   * @maxItems 48
+   */
+  transitions: [Transition, ...Transition[]];
+}
+/**
+ * One input or output of an idea's machine: its name, and where it comes from (a sensor, a performer, a clock, a die) or what it drives.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "MachineSignal".
+ */
+export interface MachineSignal {
+  /**
+   * What a state is in the piece, where an input comes from, or what an output drives.
+   */
+  meaning: string;
+  /**
+   * The signal's name, unique among the machine's inputs and outputs.
+   */
+  signal_name: string;
+}
+/**
+ * One state of an idea's machine, with what it means in the piece.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "MachineState".
+ */
+export interface MachineState {
+  /**
+   * What a state is in the piece, where an input comes from, or what an output drives.
+   */
+  meaning: string;
+  /**
+   * The state's name, unique among the machine's states.
+   */
+  state_name: string;
+}
+/**
+ * One move of an idea's machine: from a state, on an input, to a state, with the outputs it emits.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "Transition".
+ */
+export interface Transition {
+  /**
+   * The outputs the transition emits, possibly none.
+   */
+  emits?: string[] | null;
+  /**
+   * The state the transition leaves.
+   */
+  from_state: string;
+  /**
+   * The input that fires the transition.
+   */
+  on_input: string;
+  /**
+   * The state the transition enters.
+   */
+  to_state: string;
+}
+/**
+ * The machinist's answer on one machine: whether it passed, each fault found, and the model and tokens the check used.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "MachineCheck".
+ */
+export interface MachineCheck {
+  /**
+   * Each fault the machinist found, empty when the machine passed.
+   */
+  machine_findings?: MachineFinding[] | null;
+  /**
+   * Whether the machine passed; true exactly when there are no findings.
+   */
+  machine_passed: boolean;
+  /**
+   * The Claude model the role runs on.
+   */
+  model: string;
+  usage: Usage2;
+}
+/**
+ * One fault the machinist found in a machine, in one sentence.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "MachineFinding".
+ */
+export interface MachineFinding {
+  fault: MachineFault;
+  /**
+   * The fault in this machine, in one sentence.
+   */
+  finding: string;
+}
+/**
  * Tokens consumed by the model calls this record accounts for.
  */
 export interface Usage2 {
+  /**
+   * Input tokens served from the prompt cache.
+   */
+  cache_read_tokens: number;
+  /**
+   * Input tokens written to the prompt cache.
+   */
+  cache_write_tokens: number;
+  /**
+   * Uncached input tokens billed at the model's input rate.
+   */
+  input_tokens: number;
+  /**
+   * Output tokens billed at the model's output rate.
+   */
+  output_tokens: number;
+  /**
+   * Web searches the model ran through the server-side search tool, billed per search on top of tokens. Absent in records written before searches existed, which means none.
+   */
+  web_search_requests?: number | null;
+}
+/**
+ * Tokens consumed by the model calls this record accounts for.
+ */
+export interface Usage3 {
   /**
    * Input tokens served from the prompt cache.
    */
@@ -741,12 +1186,12 @@ export interface DebateFailure {
    * What the role's web searches returned, failures included. Present on critiques, and on debate failures, from roles that search; absent on others and on records written before search outcomes were recorded.
    */
   search?: SearchReport | null;
-  usage: Usage3;
+  usage: Usage4;
 }
 /**
  * Tokens consumed by the model calls this record accounts for.
  */
-export interface Usage3 {
+export interface Usage4 {
   /**
    * Input tokens served from the prompt cache.
    */
@@ -830,7 +1275,7 @@ export interface DebateRun {
    * The integer that pairings, A/B order and objection order are derived from.
    */
   tournament_seed: number;
-  usage: Usage4;
+  usage: Usage5;
 }
 /**
  * The digest of one role file a run used.
@@ -917,7 +1362,7 @@ export interface Rating {
 /**
  * Tokens consumed by the model calls this record accounts for.
  */
-export interface Usage4 {
+export interface Usage5 {
   /**
    * Input tokens served from the prompt cache.
    */
@@ -976,7 +1421,7 @@ export interface Defense1 {
    * The restated idea, present exactly when the outcome is revised.
    */
   revision?: IdeaRevision | null;
-  usage: Usage2;
+  usage: Usage3;
 }
 /**
  * One collision: three cards, one from each of three axes, always including a constraint. The raw material the generator turns into a one-sentence idea.
@@ -1103,6 +1548,10 @@ export interface LineageLink {
  * via the `definition` "Generation".
  */
 export interface Generation {
+  /**
+   * SHA-256 of the machinist's role file, pinned beside the generator's or mutator's. Absent on generations made before machines were required.
+   */
+  check_role_digest?: string | null;
   draw_batch: DrawBatch1;
   /**
    * The total usage priced with the configured price table. It is an estimate, because prices change and are kept as data.
@@ -1134,6 +1583,10 @@ export interface Generation {
   mutation?: MutationOrigin | null;
   reading: Reading;
   /**
+   * Positions, in the parent debate run, of survivors not carried because they have no machine. Their children are still made.
+   */
+  retired_parents?: number[] | null;
+  /**
    * SHA-256 of the role file's bytes, so any prompt edit is visible.
    */
   role_digest: string;
@@ -1142,7 +1595,7 @@ export interface Generation {
    * Why the run or mutation last stopped early or finished; absent while it is running, and on a generation that finished.
    */
   stop_reason?: StopReason | null;
-  usage: Usage7;
+  usage: Usage8;
 }
 /**
  * The batch the ideas were generated from, embedded so the record stands alone.
@@ -1171,6 +1624,10 @@ export interface DrawBatch1 {
  */
 export interface GenerationFailure {
   /**
+   * The machinist's check of the machine.
+   */
+  machine_check?: MachineCheck | null;
+  /**
    * The draw's 1-based position within its batch.
    */
   position: number;
@@ -1178,12 +1635,12 @@ export interface GenerationFailure {
    * Why no idea was recorded for this draw.
    */
   reason: string;
-  usage: Usage5;
+  usage: Usage6;
 }
 /**
  * Tokens consumed by the model calls this record accounts for.
  */
-export interface Usage5 {
+export interface Usage6 {
   /**
    * Input tokens served from the prompt cache.
    */
@@ -1228,6 +1685,14 @@ export interface Idea {
    */
   lineage?: Lineage | null;
   /**
+   * What the idea computes. Required of new ideas; absent on ideas recorded before machines were required.
+   */
+  machine?: StateMachine | null;
+  /**
+   * The machinist's check of the machine.
+   */
+  machine_check?: MachineCheck | null;
+  /**
    * The draw's 1-based position within its batch.
    */
   position: number;
@@ -1243,7 +1708,7 @@ export interface Idea {
    * The X of the statement, meaning the thing being made.
    */
   subject: string;
-  usage: Usage6;
+  usage: Usage7;
 }
 /**
  * Where an idea in a mutated generation came from: its parent in the parent debate run, and how it was made from it.
@@ -1269,7 +1734,7 @@ export interface Lineage {
 /**
  * Tokens consumed by the model calls this record accounts for.
  */
-export interface Usage6 {
+export interface Usage7 {
   /**
    * Input tokens served from the prompt cache.
    */
@@ -1318,7 +1783,7 @@ export interface MutationOrigin {
 /**
  * Tokens consumed by the model calls this record accounts for.
  */
-export interface Usage7 {
+export interface Usage8 {
   /**
    * Input tokens served from the prompt cache.
    */
@@ -1430,6 +1895,14 @@ export interface Idea1 {
    */
   lineage?: Lineage | null;
   /**
+   * What the idea computes. Required of new ideas; absent on ideas recorded before machines were required.
+   */
+  machine?: StateMachine | null;
+  /**
+   * The machinist's check of the machine.
+   */
+  machine_check?: MachineCheck | null;
+  /**
    * The draw's 1-based position within its batch.
    */
   position: number;
@@ -1445,7 +1918,7 @@ export interface Idea1 {
    * The X of the statement, meaning the thing being made.
    */
   subject: string;
-  usage: Usage6;
+  usage: Usage7;
 }
 /**
  * A run's position bias per axis, plus the spread of its critics' severities and the advocate's outcomes.
@@ -1860,7 +2333,7 @@ export interface ScheduleSnapshot1 {
  * This interface was referenced by `Seeker`'s JSON-Schema
  * via the `definition` "Usage".
  */
-export interface Usage8 {
+export interface Usage9 {
   /**
    * Input tokens served from the prompt cache.
    */

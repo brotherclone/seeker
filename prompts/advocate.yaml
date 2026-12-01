@@ -23,7 +23,10 @@ system_prompt: |-
     - defended: the idea stands as stated;
     - revised: restate the idea so it survives. The revision is one sentence of
       the form "a/an X that does Y because Z", with its subject, behavior and
-      rationale, from the same three cards and still satisfying the constraint;
+      rationale, from the same three cards and still satisfying the constraint.
+      When the idea has a machine, restate the machine in full, changed or not;
+      a revised machine is checked like a new idea's, and a person following
+      rules, or a card's mechanism with a new picture on it, is rejected;
     - withdrawn: the idea cannot be saved.
   - If you concede a fatal critique, you must revise or withdraw.
   - A revision is a better idea, not a hedge. No options, no lists of variations.

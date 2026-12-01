@@ -81,8 +81,27 @@ class SurvivorReport:
                 lines.append(f"- **Original:** {idea.statement}")
             if debate.short_a_critique:
                 lines.append("- **Note:** a critic failed, so this idea faced fewer than three critiques.")
+            lines += self._machine(debate, idea)
             lines.append("")
             lines += self._debate(debate)
+        return lines
+
+    @staticmethod
+    def _machine(debate: Debate, idea: Idea) -> list[str]:
+        """The survivor's final machine: substrate, one line per transition, then what each name means."""
+        revision = debate.defense.revision
+        machine = revision.machine if revision is not None else idea.machine
+        if machine is None:
+            return ["- **Machine:** none (recorded before ideas had machines)"]
+        lines = [f"- **Machine:** {machine.substrate}, starting in `{machine.initial_state}`", "", "  ```"]
+        lines += [f"  {transition.line}" for transition in machine.transitions]
+        lines += ["  ```", ""]
+        for label, named in (
+            ("States", [(s.state_name, s.meaning) for s in machine.states]),
+            ("Inputs", [(s.signal_name, s.meaning) for s in machine.inputs]),
+            ("Outputs", [(s.signal_name, s.meaning) for s in machine.outputs]),
+        ):
+            lines.append(f"  - {label}: " + "; ".join(f"`{name}`: {meaning}" for name, meaning in named))
         return lines
 
     def _debate(self, debate: Debate) -> list[str]:

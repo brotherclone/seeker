@@ -38,7 +38,7 @@ Each idea starts as a triple of cards drawn from separate decks, stated as one c
 
 **Draws.** Triples, not pairs. Pairs tend to be either obvious or nonsense; the third card, usually a constraint, forces a real idea.
 
-**Idea format.** One sentence: an X that does Y because Z. If it can't be stated in one sentence, it scores zero.
+**Idea format.** One sentence: an X that does Y because Z. If it can't be stated in one sentence, it scores zero. Every idea also carries a state machine, even a primitive one: what runs it, its states, the inputs that move it and the outputs it drives. Y is what the machine does. A person following rules isn't a machine, and a historical card gives a mechanism or a metaphor, never the subject. A machine taken from a card's mechanism must grow it, not reskin it: a zoetrope with a new picture is the same ring counter, while a drum of strips where a sensor picks the strip is a new machine.
 
 **Prior-art search.** Generate synonyms and adjacent vocabulary for each combination, then search the specialist venues, not just the open web. A search that finds nothing is weak evidence, since the work may exist under other words. Record near-misses with links.
 
@@ -51,14 +51,15 @@ Each idea starts as a triple of cards drawn from separate decks, stated as one c
 
 ## Agent roles
 
-Adversarial debate loop, 6 roles:
+Adversarial debate loop, 6 roles, and the machinist gating every idea that enters it:
 
 1. **Generator** — draws a card triple, states one concrete claim.
 2. **Prior-art prosecutor** — argues it has been done; must cite search results.
 3. **Feasibility skeptic** — argues it cannot be built with real gear and time.
 4. **Taste critic** — argues it is boring, even if new and buildable.
 5. **Advocate** — rebuts all three critics and may revise the idea.
-6. **Judge** — blind pairwise comparisons, ranked by Elo. Winners loop back to the generator for mutation; top survivors go to Gabe for review only after several rounds.
+6. **Judge** — blind pairwise comparisons, ranked by Elo.
+7. **Machinist** — checks every idea's machine before it is recorded or revised: that it computes, carries the idea, isn't run by a person, and grows rather than reskins its source. Winners loop back to the generator for mutation; top survivors go to Gabe for review only after several rounds.
 
 Every idea faces three critics with different objections; the advocate's revisions often produce the real idea.
 

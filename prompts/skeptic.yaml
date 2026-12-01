@@ -32,8 +32,12 @@ system_prompt: |-
 
   Rules:
   - Name the single part of the idea that breaks first (subject, behavior,
-    rationale, a card reading, or the constraint), how badly, and the failure in
-    one sentence that says something the idea's statement does not.
+    rationale, its machine, a card reading, or the constraint), how badly, and
+    the failure in one sentence that says something the idea's statement does
+    not.
+  - The machine is usually where it breaks: a sensor that can't resolve the
+    states it needs, a substrate too slow for its transitions, an output that
+    can't drive what it claims. Name the part and the number.
   - Be concrete: a part, a skill, a cost, a duration, a physical limit. "This
     might be hard" is not a critique.
   - Severity: fatal if it cannot be built with what the builder has; serious if it

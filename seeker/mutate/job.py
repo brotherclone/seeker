@@ -9,6 +9,7 @@ from pathlib import Path
 from seeker.config import SeekerConfig
 from seeker.debate.runner import GenerationInput
 from seeker.decks import DeckDirectory
+from seeker.generate.machinist import Machinist
 from seeker.generate.provenance import GitRepo
 from seeker.generate.record import GenerationFile
 from seeker.generate.role_file import LoadedRole
@@ -18,6 +19,7 @@ from seeker.mutate.plan import MutationPlan, RunInput
 from seeker.ontology import DeckSet, Generation, Reading
 
 ROLE_FILE = "mutator.yaml"
+MACHINIST_FILE = "machinist.yaml"
 
 
 class MutationJob:
@@ -33,6 +35,7 @@ class MutationJob:
         self.seed = seed if seed is not None else self.parent.run.tournament_seed
         self.plan = MutationPlan.build(self.parent, self.source, self.deck_set, self.seed, config.mutation.reworkings)
         self.role = LoadedRole.load(config.paths.prompts / ROLE_FILE)
+        self.check_role = LoadedRole.load(config.paths.prompts / MACHINIST_FILE)
 
     @property
     def reading(self) -> Reading:
@@ -42,12 +45,22 @@ class MutationJob:
     def round(self) -> int:
         return self.plan.origin.round
 
-    def mutator(self, model: LanguageModel, budget_usd: float | None) -> IdeaMutator:
-        return IdeaMutator(self.role, model, self.deck_set, self.config.prices, budget_usd=budget_usd)
+    def mutator(
+        self, model: LanguageModel, budget_usd: float | None, machinist_model: LanguageModel | None = None
+    ) -> IdeaMutator:
+        """The mutator; ``machinist_model`` lets tests script the machinist apart (default: ``model``)."""
+        machinist = Machinist(self.check_role, machinist_model or model, self.deck_set, self.config.prices)
+        return IdeaMutator(self.role, model, self.deck_set, self.config.prices, machinist, budget_usd=budget_usd)
 
-    def run(self, model: LanguageModel, sink: GenerationFile, budget_usd: float | None) -> Generation:
+    def run(
+        self,
+        model: LanguageModel,
+        sink: GenerationFile,
+        budget_usd: float | None,
+        machinist_model: LanguageModel | None = None,
+    ) -> Generation:
         """Mutate into ``sink``, resuming it when it exists. Stops cleanly at ``budget_usd``."""
         record = sink.read() if sink.exists() else None
-        return self.mutator(model, budget_usd).mutate(
+        return self.mutator(model, budget_usd, machinist_model).mutate(
             self.plan, self.reading, record=record, sink=sink, git_commit=GitRepo(self.config.root).commit()
         )

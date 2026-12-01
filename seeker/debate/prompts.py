@@ -27,7 +27,14 @@ class IdeaBlock:
             "Card readings:",
         ]
         lines += [f"- {reading.card}: {reading.interpretation}" for reading in self.idea.card_readings]
+        lines += ["", *self.machine_lines()]
         return lines
+
+    def machine_lines(self) -> list[str]:
+        """The idea's machine, or that it has none. Never the machinist's findings."""
+        if self.idea.machine is None:
+            return ["Machine: none. This idea was recorded before ideas had machines; don't target machine."]
+        return ["Machine:", *(f"  {line}" for line in self.idea.machine.describe().splitlines())]
 
 
 class CriticPrompt:
@@ -35,7 +42,9 @@ class CriticPrompt:
 
     CLOSING = (
         "Attack this idea as your role directs and answer with the JSON object only. "
-        "If the target is card_reading, set target_card to that card's id; otherwise leave it empty."
+        "If the target is card_reading, set target_card to that card's id; otherwise leave it empty. "
+        "Target machine when the machine is what fails: it can't be built, can't sense or drive what it "
+        "claims, or doesn't do what the idea says."
     )
 
     def __init__(self, idea: Idea, draw: Draw, deck_set: DeckSet) -> None:
@@ -103,8 +112,14 @@ class AdvocatePrompt:
         roles = ", ".join(c.role_name.value for c in self.critiques)
         lines.append(
             f"Reply to each critique exactly once, by its critic role ({roles}), then choose the outcome. "
-            "Leave statement, subject, behavior and rationale empty unless the outcome is revised. "
-            "Answer with the JSON object only."
+            "Leave statement, subject, behavior, rationale and machine empty unless the outcome is revised. "
+            + (
+                "A revision must restate the idea's machine in full, changed or not; it is checked like a new "
+                "idea's. "
+                if self.block.idea.machine is not None
+                else "This idea has no machine; leave machine empty even when revising. "
+            )
+            + "Answer with the JSON object only."
         )
         return "\n".join(lines)
 

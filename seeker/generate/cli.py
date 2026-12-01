@@ -14,7 +14,9 @@ import yaml
 from seeker.config import ConfigError, SeekerConfig
 from seeker.decks import DeckDirectory, DeckValidationFailed
 from seeker.draw import BatchDrawer, DrawError
+from seeker.generate.attempts import RejectedDraft
 from seeker.generate.generator import GenerationError, IdeaGenerator
+from seeker.generate.machinist import Machinist, MachinistRoleError
 from seeker.generate.prompt import DrawPrompt, SystemPrompt
 from seeker.generate.provenance import GitRepo
 from seeker.generate.record import GenerationFile
@@ -23,15 +25,17 @@ from seeker.models import AnthropicModel, LanguageModel
 from seeker.ontology import DeckSet, DrawBatch, Generation, Reading
 
 ROLE_FILE = "generator.yaml"
+MACHINIST_FILE = "machinist.yaml"
 LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
 
 
 class GenerateCommand:
-    """The ``seeker-generate`` command line. ``model`` can be injected (tests);
-    otherwise the real Anthropic model is built, which needs an API key."""
+    """The ``seeker-generate`` command line. ``model`` (and, apart from it, ``machinist_model``)
+    can be injected (tests); otherwise the real Anthropic model is built, which needs an API key."""
 
-    def __init__(self, model: LanguageModel | None = None) -> None:
+    def __init__(self, model: LanguageModel | None = None, machinist_model: LanguageModel | None = None) -> None:
         self.model = model
+        self.machinist_model = machinist_model
         self.parser = argparse.ArgumentParser(
             prog="seeker-generate", description="Generate one idea per draw with the generator role."
         )
@@ -79,10 +83,12 @@ class GenerateCommand:
             deck_set = DeckDirectory(config.paths.decks).load()
             batch = self._batch(args, deck_set)
             role = LoadedRole.load(args.role or config.paths.prompts / ROLE_FILE)
+            check_role = LoadedRole.load(config.paths.prompts / MACHINIST_FILE)
             if args.dry_run:
-                return self._dry_run(role, deck_set, batch, reading)
+                return self._dry_run(role, check_role, deck_set, batch, reading)
             model = self.model or AnthropicModel(api_key=config.api_key())
-            generator = IdeaGenerator(role, model, deck_set, config.prices)
+            machinist = Machinist(check_role, self.machinist_model or model, deck_set, config.prices)
+            generator = IdeaGenerator(role, model, deck_set, config.prices, machinist)
             sink = self._sink(args, config, batch, reading)
             record = sink.read() if sink is not None and sink.exists() else None
             if record is not None:
@@ -92,10 +98,10 @@ class GenerateCommand:
             for problem in failed.report.errors:
                 print(problem, file=sys.stderr)
             return 1
-        except (ConfigError, RoleFileError, GenerationError, DrawError) as error:
+        except (ConfigError, RoleFileError, GenerationError, DrawError, MachinistRoleError) as error:
             print(error, file=sys.stderr)
             return 1
-        self._print(deck_set, result)
+        self._print(deck_set, result, generator.rejected)
         if sink is not None:
             print(f"wrote {sink.path}")
         return 0
@@ -124,9 +130,13 @@ class GenerateCommand:
         return None
 
     @staticmethod
-    def _dry_run(role: LoadedRole, deck_set: DeckSet, batch: DrawBatch, reading: Reading) -> int:
+    def _dry_run(
+        role: LoadedRole, check_role: LoadedRole, deck_set: DeckSet, batch: DrawBatch, reading: Reading
+    ) -> int:
         print(f"=== system ({role.role.model}, {reading.value}, role {role.digest.short}) ===")
         print(SystemPrompt(role.role, reading).render())
+        print(f"\n=== machinist system ({check_role.role.model}, {reading.value}, role {check_role.digest.short}) ===")
+        print(SystemPrompt(check_role.role, reading).render())
         for draw in batch.draws:
             print(f"\n=== draw {draw.position} ===")
             print(DrawPrompt(draw, deck_set).render())
@@ -134,7 +144,18 @@ class GenerateCommand:
         return 0
 
     @staticmethod
-    def _print(deck_set: DeckSet, result: Generation) -> None:
+    def print_rejected(rejected: tuple[RejectedDraft, ...]) -> None:
+        """Every draft the machinist turned down, with its findings."""
+        if not rejected:
+            return
+        print("rejected by the machinist:")
+        for draft in rejected:
+            print(f"  {draft.position}  {draft.statement}")
+            for finding in draft.findings:
+                print(f"       {finding}")
+
+    @classmethod
+    def _print(cls, deck_set: DeckSet, result: Generation, rejected: tuple[RejectedDraft, ...]) -> None:
         draws = result.draw_batch.draws
         rows = sorted(
             [(i.position, f"[{draws[i.position - 1].home_field.value}]  {i.statement}") for i in result.ideas]
@@ -144,8 +165,9 @@ class GenerateCommand:
         for position, text in rows:
             print(f"{position:>{width}}  {text}")
         usage = result.usage
+        cls.print_rejected(rejected)
         print(
-            f"{len(result.ideas)} ideas · {len(result.failures)} failures · "
+            f"{len(result.ideas)} ideas · {len(result.failures)} failures · {len(rejected)} rejected drafts · "
             f"{usage.input_tokens:,} in / {usage.output_tokens:,} out / {usage.cache_read_tokens:,} cache-read tokens · "
             f"est. ${result.estimated_cost_usd:.2f} ({result.model}, {result.reading.value})"
         )

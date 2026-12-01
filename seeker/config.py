@@ -18,7 +18,7 @@ from typing import ClassVar
 import yaml
 from pydantic import ConfigDict, Field, SecretStr, ValidationError, field_validator
 
-from seeker.ontology import ModelId, SeekerModel, Usage
+from seeker.ontology import Generation, ModelId, SeekerModel, Usage
 
 CONFIG_NAME = "seeker.yaml"
 CONFIG_ENV = "SEEKER_CONFIG"
@@ -183,6 +183,13 @@ class PriceTable(SeekerModel):
                 )
             searches = usage.web_search_requests * self.web_search_per_request
         return price.cost(usage) + searches
+
+    def generation_cost(self, generation: Generation) -> float:
+        """A generation's estimated US dollars: its machine checks at the machinist's model, and the
+        rest of its usage at the drafting role's model."""
+        checks = generation.charged_checks
+        drafting = generation.usage - Usage.total(tuple(check.usage for check in checks))
+        return round(self.cost(generation.model, drafting) + sum(self.cost(c.model, c.usage) for c in checks), 6)
 
 
 class TournamentConfig(SeekerModel):

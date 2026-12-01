@@ -19,10 +19,14 @@ from seeker.debate.roles import DebateRoles
 from seeker.debate.runner import DebateRunner, GenerationInput, RunProgress
 from seeker.debate.tournament import TournamentRunner
 from seeker.decks import DeckDirectory
+from seeker.generate.machinist import Machinist
 from seeker.generate.provenance import GitRepo
+from seeker.generate.role_file import LoadedRole
 from seeker.models import LanguageModel
 from seeker.ontology import DebateRun, DeckSet, RoleName, SeekerModel, StopReason
 from seeker.works.catalog import WorkNotes
+
+MACHINIST_FILE = "machinist.yaml"
 
 
 class DebateJob:
@@ -36,6 +40,7 @@ class DebateJob:
         self.deck_set = deck_set or DeckDirectory(config.paths.decks).load()
         self.source = GenerationInput.read(generation_path, config.root).require_finished()
         self.roles = DebateRoles.load(config.paths.prompts, config.prices)
+        self.check_role = LoadedRole.load(config.paths.prompts / MACHINIST_FILE)
         self.seed = seed if seed is not None else self.source.generation.draw_batch.seed
         searches = self.roles.role(RoleName.PROSECUTOR).role.max_searches > 0
         self.carried = CarriedDebates.for_generation(self.source.generation, config.root, recheck_prior_art=searches)
@@ -51,12 +56,14 @@ class DebateJob:
         budget_usd: float,
         works: WorkNotes,
         tournament: bool = True,
+        machinist_model: LanguageModel | None = None,
     ) -> RunProgress:
         """Debate into ``sink`` (resuming it when it exists), then rank unless stopped or told not to.
         The returned progress holds the run as saved last."""
         meter = CostMeter(self.config.prices, budget_usd)
         reading = self.source.generation.reading
-        debater = Debater(self.roles, model, self.deck_set, works, reading, date.today())
+        machinist = Machinist(self.check_role, machinist_model or model, self.deck_set, self.config.prices)
+        debater = Debater(self.roles, model, self.deck_set, works, reading, date.today(), machinist)
         record = sink.read() if sink.exists() else None
         progress = DebateRunner(self.roles, debater, meter).debate_all(
             self.source,

@@ -25,6 +25,8 @@ from seeker.ontology import (
     Draw,
     Idea,
     IdeaRevision,
+    MachineCheck,
+    MachineDraft,
     ModelId,
     Reply,
     RoleName,
@@ -75,7 +77,7 @@ class CritiqueDraft(SeekerModel):
     MAX_WORDS: ClassVar[int] = 40
 
     target: CritiqueTarget = Field(
-        description="Which part of the idea fails: subject, behavior, rationale, card_reading or constraint."
+        description="Which part of the idea fails: subject, behavior, rationale, machine, card_reading or constraint."
     )
     target_card: str = Field(
         default="", description="The card id whose reading fails when target is card_reading; otherwise empty."
@@ -131,6 +133,10 @@ class CritiqueDraft(SeekerModel):
                 )
         elif self.target_card:
             problems.append(DraftProblem(field="target_card", message="must be empty unless target is card_reading"))
+        if self.target is CritiqueTarget.MACHINE and idea.machine is None:
+            problems.append(
+                DraftProblem(field="target", message="this idea has no machine, so machine can't be the target")
+            )
         if not self.argument.strip():
             problems.append(DraftProblem(field="argument", message="must not be blank"))
         return tuple(problems)
@@ -253,6 +259,13 @@ class DefenseDraft(SeekerModel):
     subject: str = Field(default="", description="When revised: X, the thing being made; else empty.")
     behavior: str = Field(default="", description="When revised: Y, what it does; else empty.")
     rationale: str = Field(default="", description="When revised: Z, why it works or matters; else empty.")
+    machine: MachineDraft = Field(
+        default_factory=MachineDraft.empty,
+        description=(
+            "When revised and the idea has a machine: the machine in full, changed or not. Otherwise empty: "
+            "a blank substrate and initial_state, and no states, inputs, outputs or transitions."
+        ),
+    )
 
     PARTS: ClassVar[tuple[str, ...]] = ("statement", "subject", "behavior", "rationale")
 
@@ -296,7 +309,23 @@ class DefenseDraft(SeekerModel):
             problems += self._revision_problems(foreign_cards)
         elif any(getattr(self, part) for part in self.PARTS):
             problems.append(DraftProblem(field="statement", message="leave the revision fields empty unless revised"))
+        if self.outcome is not DefenseOutcome.REVISED and not self.machine.is_empty:
+            problems.append(DraftProblem(field="machine", message="leave the machine empty unless revised"))
         return tuple(problems)
+
+    def machine_problems(self, idea: Idea) -> tuple[DraftProblem, ...]:
+        """A revision of an idea with a machine restates a well-formed machine; one without leaves it empty."""
+        if self.outcome is not DefenseOutcome.REVISED:
+            return ()
+        if idea.machine is None:
+            if self.machine.is_empty:
+                return ()
+            return (DraftProblem(field="machine", message="this idea has no machine; leave machine empty"),)
+        if self.machine.is_empty:
+            return (
+                DraftProblem(field="machine", message="a revision must restate the idea's machine, changed or not"),
+            )
+        return tuple(DraftProblem(field=f"machine.{p.part}", message=p.message) for p in self.machine.problems())
 
     def _revision_problems(self, foreign_cards: tuple[Card, ...]) -> list[DraftProblem]:
         problems = [
@@ -324,7 +353,8 @@ class DefenseDraft(SeekerModel):
             )
         return problems
 
-    def to_defense(self, model: ModelId, usage: Usage) -> Defense:
+    def to_defense(self, model: ModelId, usage: Usage, check: MachineCheck | None = None) -> Defense:
+        """The defense; ``check`` is the passing machine check of a revision that has a machine."""
         revision = None
         if self.outcome is DefenseOutcome.REVISED:
             revision = IdeaRevision(
@@ -332,6 +362,8 @@ class DefenseDraft(SeekerModel):
                 subject=self.subject,
                 behavior=self.behavior,
                 rationale=self.rationale,
+                machine=None if self.machine.is_empty else self.machine.machine(),
+                machine_check=check,
             )
         return Defense(
             model=model,

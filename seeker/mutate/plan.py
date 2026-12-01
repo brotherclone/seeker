@@ -32,6 +32,7 @@ from seeker.ontology import (
     MutationOrigin,
     SeekerModel,
     Sha256Digest,
+    StateMachine,
     StopReason,
 )
 
@@ -88,6 +89,12 @@ class Parent(SeekerModel):
     def position(self) -> int:
         return self.idea.position
 
+    @property
+    def final_machine(self) -> StateMachine | None:
+        """The machine the survivor was judged with: its revision's when it was revised."""
+        revision = self.debate.defense.revision
+        return revision.machine if revision is not None else self.idea.machine
+
 
 class PlannedIdea(SeekerModel):
     """One position of a mutated generation: its draw, its lineage and the parent it came from."""
@@ -116,13 +123,18 @@ class PlannedIdea(SeekerModel):
 
 
 class MutationPlan(SeekerModel):
-    """Every position of the next round, children first, then the carried parents."""
+    """Every position of the next round, children first, then the carried parents.
+    A survivor without a machine is retired instead of carried; its children are still made."""
 
     model_config = ConfigDict(title="MutationPlan")
 
     origin: MutationOrigin
     deck_set_digest: Sha256Digest
     entries: tuple[PlannedIdea, ...]
+    retired: tuple[int, ...] = Field(
+        default=(),
+        description="Parent-run positions of survivors not carried because they have no machine.",
+    )
 
     @classmethod
     def build(
@@ -151,9 +163,18 @@ class MutationPlan(SeekerModel):
                 swap = cls._swap(survivor, axis, len(entries) + 1, deck_set, used, stream)
                 used.update(swap.draw.drawn_cards)
                 entries.append(swap)
+        retired: list[int] = []
         for survivor in parents:
-            entries.append(cls._carried(survivor, len(entries) + 1))
-        return cls(origin=origin, deck_set_digest=DeckSetDigest.of(deck_set).sha256, entries=tuple(entries))
+            if survivor.final_machine is None:
+                retired.append(survivor.position)
+            else:
+                entries.append(cls._carried(survivor, len(entries) + 1))
+        return cls(
+            origin=origin,
+            deck_set_digest=DeckSetDigest.of(deck_set).sha256,
+            entries=tuple(entries),
+            retired=tuple(retired),
+        )
 
     # -- views -------------------------------------------------------------------------
 

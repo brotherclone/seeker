@@ -87,7 +87,7 @@ Alternative: ask the machinist or mutator to write a machine for the old parent.
 
 | Role | Model | Change |
 | --- | --- | --- |
-| generator | `claude-opus-5-5`, effort high | Machine in the rules and output; historical-card rule; new reading guidance; `max_output_tokens` 4000 → 6000 |
+| generator | `claude-opus-5-5`, effort high | Machine in the rules and output; historical-card rule; new reading guidance; `max_output_tokens` 4000 → 10000 (6000 cut off a draft in the first scratch run) |
 | mutator | `claude-opus-5-5`, effort high | Same as the generator; sees the parent's machine and its critiques |
 | machinist (new) | `claude-sonnet-5-5`, effort medium, 2000 tokens, no search | Persona: a firmware engineer who has written the state machines inside drum machines, lift controllers and Eurorack modules, reads an automaton the way a session player reads a chart, and doesn't care whether an idea is good, only whether it computes and what it adds to the machine it came from |
 | prosecutor, skeptic, taste critic | unchanged | See the machine; may target it |

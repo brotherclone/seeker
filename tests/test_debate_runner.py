@@ -54,7 +54,12 @@ def one_round() -> tuple[ModelReply, ...]:
 def runner(model: ScriptedModel, vault: Path, budget: float = 5.0, prompts: Path = ROOT / "prompts") -> DebateRunner:
     roles = DebateRoles.load(prompts, PRICES)
     works = WorkNotes(folder=vault, deck_set=repo_decks())
-    debater = Debater(roles, model, repo_decks(), works, Reading.LITERAL, date(2026, 11, 12))
+    from tests.machine_fixtures import machinist
+
+    config = SeekerConfig.load(ROOT / "seeker.yaml")
+    debater = Debater(
+        roles, model, repo_decks(), works, Reading.LITERAL, date(2026, 11, 12), machinist(repo_decks(), config)
+    )
     return DebateRunner(roles, debater, CostMeter(PRICES, budget))
 
 
@@ -151,7 +156,8 @@ def test_carried_debates_are_copied_not_debated(tmp_path: Path) -> None:
     model = ScriptedModel(one_round() * 12)
     run = runner(model, tmp_path / "vault").debate_all(mutated, 7, carried=carried).run
     assert len(model.requests) == 48 and model.remaining == 0
-    parent = DebateRun.model_validate(yaml.safe_load(ROUND_ONE_RUN.read_text()))
+    machined = tmp_path / "machined" / ROUND_ONE_RUN.name
+    parent = DebateRun.model_validate(yaml.safe_load(machined.read_text()))
     for position, parent_position in ((13, 10), (14, 6), (15, 3)):
         copy = run.debate_at(position)
         assert copy.carried_from == parent_position
@@ -164,13 +170,11 @@ def test_carried_debates_are_copied_not_debated(tmp_path: Path) -> None:
 
 
 def test_tampered_parent_run_is_refused(tmp_path: Path) -> None:
-    import shutil
 
     from seeker.debate.carried import CarriedDebates, ParentRunChanged
-    from tests.mutation_fixtures import ROUND_ONE_RUN, mutated_generation
+    from tests.mutation_fixtures import ROUND_ONE_RUN, machined_run, mutated_generation
 
-    copy = tmp_path / ROUND_ONE_RUN.name
-    shutil.copy(ROUND_ONE_RUN, copy)
+    copy = machined_run(tmp_path / ROUND_ONE_RUN.name)
     mutated = GenerationInput.read(mutated_generation(tmp_path / "round-2.yaml", copy, tmp_path), tmp_path)
     copy.write_text(copy.read_text() + "\n# edited\n")
     with pytest.raises(ParentRunChanged, match=ROUND_ONE_RUN.name):
@@ -217,6 +221,7 @@ def _carried(tmp_path: Path, report=None, recheck: bool = True):
     from seeker.debate.carried import CarriedDebates
     from tests.mutation_fixtures import (
         ROUND_ONE_RUN,
+        machined_run,
         mutated_generation,
         searched_parent_run,
     )
@@ -224,7 +229,7 @@ def _carried(tmp_path: Path, report=None, recheck: bool = True):
     (tmp_path / "debates").mkdir(exist_ok=True)
     parent = tmp_path / "debates" / ROUND_ONE_RUN.name
     if report is None:
-        shutil.copy(ROUND_ONE_RUN, parent)
+        machined_run(parent)
     else:
         searched_parent_run(parent, report)
     mutated = GenerationInput.read(mutated_generation(tmp_path / "round-2.yaml", parent, tmp_path), tmp_path)
