@@ -10,7 +10,7 @@
 
 - [x] 2.1 Mirror the new classes, enums and type in `seeker/ontology/` and extend the conformance test. Verify it passes before any behaviour changes.
 - [x] 2.2 Add `StateMachine.problems()` with every local rule (design decision 2). Verify each rule with one failing machine, and that one machine with three faults reports all three.
-- [x] 2.3 Add `MachineCheck` validation: passed exactly when there are no findings. Verify a contradictory answer is rejected.
+- [x] 2.3 Add `MachineCheck` validation: `machine_passed` is true exactly when `machine_findings` is empty. Verify a contradictory answer is rejected.
 
 ## 3. Generation
 
