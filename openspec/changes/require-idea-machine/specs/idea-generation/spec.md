@@ -165,7 +165,7 @@ Before any machinist call, a machine SHALL be checked locally, and every problem
 - **THEN** all three problems are reported in one feedback message
 
 ### Requirement: The machinist checks every machine
-After a draft's local checks pass, the `machinist` role SHALL read the idea and its machine and answer a `MachineCheck`: whether it passed, and a `MachineFinding` for each fault, giving a `MachineFault` and a one-sentence `finding`. A check SHALL pass exactly when it has no findings. The machinist SHALL see the idea's statement, parts, card readings and machine, the draw's cards with their notes, and the `Reading`. Its usage SHALL be added to the usage of the `Idea` or `GenerationFailure` it was made for.
+After a draft's local checks pass, the `machinist` role SHALL read the idea and its machine and answer a `MachineCheck`: `machine_passed`, and in `machine_findings` one `MachineFinding` for each fault, giving a `MachineFault` and a one-sentence `finding`. A check SHALL pass, with `machine_passed` true, exactly when `machine_findings` is empty. The machinist SHALL see the idea's statement, parts, card readings and machine, the draw's cards with their notes, and the `Reading`. Its usage SHALL be added to the usage of the `Idea` or `GenerationFailure` it was made for.
 
 The faults are:
 - `incoherent`: the transitions do not do what the states, inputs and outputs say;
@@ -176,11 +176,11 @@ The faults are:
 - `artifact_as_subject`: the idea's `subject` is a historical-artifact card itself, rebuilt, re-staged, screened or performed.
 
 #### Scenario: Passed check
-- **WHEN** the machinist answers with no findings
-- **THEN** the check is recorded as passed on the idea
+- **WHEN** the machinist answers with empty `machine_findings`
+- **THEN** the check is recorded on the idea with `machine_passed` true
 
 #### Scenario: Contradictory answer
-- **WHEN** the machinist answers passed with one finding, or not passed with none
+- **WHEN** the machinist answers `machine_passed` true with one finding, or false with none
 - **THEN** the answer is rejected and the machinist retried once; a second contradictory answer fails the draw's check, recorded with reason `machinist answer invalid`
 
 #### Scenario: A person runs it
