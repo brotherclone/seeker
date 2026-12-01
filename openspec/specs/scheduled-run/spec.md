@@ -241,3 +241,33 @@ When a schedule workspace is configured, `seeker-schedule run`, `status`, `appro
 #### Scenario: Update during a round
 - **WHEN** the 02:00 trigger holds the lock and Gabe runs `workspace update`
 - **THEN** update refuses and changes nothing
+
+### Requirement: A trigger that writes round outputs refreshes the round export
+After a trigger records `advanced` or `budget`, it SHALL run the round export into the configured views folder. The export does not change the `ScheduledRun` record's outcome. If the export fails, the trigger SHALL keep its outcome and exit status, and its vault note SHALL include the export's error. A trigger that writes no outputs SHALL not export.
+
+#### Scenario: Morning after a round
+- **WHEN** the 02:00 trigger advances round 5
+- **THEN** `rounds/5.json` exists in the views folder, and the vault note says the export was refreshed
+
+#### Scenario: Export fails
+- **WHEN** a trigger advances round 5 and the export then fails on an unreadable record
+- **THEN** the `ScheduledRun` is still `advanced`, the command exits zero, and the vault note names the export error
+
+#### Scenario: Too soon
+- **WHEN** a trigger records `too_soon`
+- **THEN** no export runs
+
+### Requirement: Signing off the head refreshes the round export
+After `seeker-schedule approve` writes a `ReviewSignOff`, it SHALL run the round export into the configured views folder. The export SHALL run after the sign-off is written, so the export's schedule snapshot includes it. If the export fails, the sign-off SHALL stay written, the command SHALL exit zero, and it SHALL print the export error and the `uv run seeker-view export` retry command to stderr. A refused approval SHALL not export.
+
+#### Scenario: Sign-off shows in the viewer
+- **WHEN** Gabe approves the round 6 head at a review point
+- **THEN** the views folder's `lineage.json` has `review_pending` false, and `approve` prints that the export was refreshed
+
+#### Scenario: Export fails after sign-off
+- **WHEN** Gabe approves the head and the export then fails on an unreadable record
+- **THEN** the `ReviewSignOff` file exists, `approve` exits zero, and stderr names the export error and the retry command
+
+#### Scenario: Refused approval
+- **WHEN** Gabe approves a run that is not the lineage head
+- **THEN** no sign-off is written and no export runs
