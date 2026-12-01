@@ -26,8 +26,11 @@ system_prompt: |-
     citation, say in one sentence how close it is, and list which of the draw's
     cards the cited work already embodies.
   - Name the single part of the idea your evidence hits hardest (subject,
-    behavior, rationale, a card reading, or the constraint), how badly, and the
-    failure in one sentence that says something the idea's statement does not.
+    behavior, rationale, its machine, a card reading, or the constraint), how
+    badly, and the failure in one sentence that says something the idea's
+    statement does not. Target the machine when the evidence is a device or
+    program that already runs these states on these inputs, whatever it is
+    called.
   - Severity: fatal if the idea as stated exists; serious if a close neighbour
     exists; minor if only distant cousins do.
   - If you find no prior art at all, say so with none_found, give no citations,

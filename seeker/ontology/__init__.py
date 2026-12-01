@@ -26,7 +26,17 @@ from seeker.ontology.deck_set import DeckSet, SharedCardId
 from seeker.ontology.draw import Draw, DrawBatch
 from seeker.ontology.fields import CreativeField
 from seeker.ontology.health import AxisBias, JudgeHealth, OutcomeCount, SearchHealth, SeverityCount
-from seeker.ontology.generation import CardReading, Generation, GenerationFailure, Idea, Usage
+from seeker.ontology.generation import CardReading, Generation, GenerationFailure, Idea, MachineCheck, Usage
+from seeker.ontology.machine import (
+    MachineDraft,
+    MachineFault,
+    MachineFinding,
+    MachineProblem,
+    MachineSignal,
+    MachineState,
+    StateMachine,
+    Transition,
+)
 from seeker.ontology.mutation import Lineage, MutationKind, MutationOrigin
 from seeker.ontology.reading import Effort, Reading, RoleName
 from seeker.ontology.role import ReadingGuidance, Role, SearchTool
@@ -34,7 +44,18 @@ from seeker.ontology.run import DebateRun, RoleDigest
 from seeker.ontology.schedule import ReviewSignOff, ScheduledRun, ScheduleOutcome
 from seeker.ontology.stop import StopReason
 from seeker.ontology.tournament import AxisVerdict, Comparison, Rating, ScoreAxis, Tournament
-from seeker.ontology.types import AxisId, CardId, GitCommit, ModelId, Sha256Digest, Synonym, Tag, Url, WorkId
+from seeker.ontology.types import (
+    AxisId,
+    CardId,
+    GitCommit,
+    MachineName,
+    ModelId,
+    Sha256Digest,
+    Synonym,
+    Tag,
+    Url,
+    WorkId,
+)
 from seeker.ontology.view import (
     AxisRank,
     ChildYield,
@@ -91,6 +112,14 @@ __all__ = [
     "LineageExport",
     "LineageLink",
     "LinkMLString",
+    "MachineCheck",
+    "MachineDraft",
+    "MachineFault",
+    "MachineFinding",
+    "MachineName",
+    "MachineProblem",
+    "MachineSignal",
+    "MachineState",
     "ModelId",
     "MutationKind",
     "MutationOrigin",
@@ -120,10 +149,12 @@ __all__ = [
     "Sha256Digest",
     "SharedCardId",
     "SourceRecord",
+    "StateMachine",
     "StopReason",
     "Synonym",
     "Tag",
     "Tournament",
+    "Transition",
     "Url",
     "Usage",
     "Work",

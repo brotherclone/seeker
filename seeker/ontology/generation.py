@@ -10,6 +10,7 @@ from pydantic_core import PydanticCustomError
 
 from seeker.ontology.base import SeekerModel
 from seeker.ontology.draw import DrawBatch
+from seeker.ontology.machine import MachineFinding, StateMachine
 from seeker.ontology.mutation import Lineage, MutationOrigin
 from seeker.ontology.reading import Reading, RoleName
 from seeker.ontology.stop import StopReason
@@ -76,12 +77,68 @@ class Usage(SeekerModel):
             web_search_requests=self.web_search_requests + other.web_search_requests,
         )
 
+    def __sub__(self, other: Usage) -> Usage:
+        """This usage without ``other``'s part of it, such as a generation without its machinist calls."""
+        return Usage(
+            input_tokens=self.input_tokens - other.input_tokens,
+            output_tokens=self.output_tokens - other.output_tokens,
+            cache_read_tokens=self.cache_read_tokens - other.cache_read_tokens,
+            cache_write_tokens=self.cache_write_tokens - other.cache_write_tokens,
+            web_search_requests=self.web_search_requests - other.web_search_requests,
+        )
+
     @classmethod
     def total(cls, usages: tuple[Usage, ...]) -> Usage:
         result = cls.zero()
         for usage in usages:
             result = result + usage
         return result
+
+
+class MachineCheck(SeekerModel):
+    """The machinist's answer on one machine: whether it passed, each fault
+    found, and the model and tokens the check used."""
+
+    model_config = ConfigDict(title="MachineCheck", json_schema_extra={"class_uri": "seeker:MachineCheck"})
+
+    machine_passed: bool = Field(
+        title="machine_passed",
+        description="Whether the machine passed; true exactly when there are no findings.",
+        examples=[True],
+        json_schema_extra={"slot_uri": "seeker:machinePassed"},
+    )
+    machine_findings: tuple[MachineFinding, ...] = Field(
+        default=(),
+        title="machine_findings",
+        description="Each fault the machinist found, empty when the machine passed.",
+        json_schema_extra={"slot_uri": "seeker:machineFindings"},
+    )
+    model: ModelId = Field(
+        title="model",
+        description="The Claude model the role runs on.",
+        examples=["claude-sonnet-5-5"],
+        json_schema_extra={"slot_uri": "seeker:model"},
+    )
+    usage: Usage = Field(
+        title="usage",
+        description="Tokens consumed by the model calls this record accounts for.",
+        json_schema_extra={"slot_uri": "seeker:usage"},
+    )
+
+    @model_validator(mode="after")
+    def _passed_means_no_findings(self) -> MachineCheck:
+        if self.machine_passed == bool(self.machine_findings):
+            raise PydanticCustomError(
+                "contradictory_check",
+                "a check passes exactly when it has no findings; got passed={passed} with {count} findings",
+                {"passed": self.machine_passed, "count": len(self.machine_findings)},
+            )
+        return self
+
+    def feedback(self) -> str:
+        """The findings as a retry prompt states them."""
+        listed = "\n".join(f"- {finding}" for finding in self.machine_findings)
+        return f"The machinist rejected the machine:\n{listed}"
 
 
 class CardReading(SeekerModel):
@@ -173,10 +230,30 @@ class Idea(SeekerModel):
         ),
         json_schema_extra={"slot_uri": "seeker:lineage"},
     )
+    machine: StateMachine | None = Field(
+        default=None,
+        title="machine",
+        description=(
+            "What the idea computes. Required of new ideas; absent on ideas recorded before machines "
+            "were required."
+        ),
+        json_schema_extra={"slot_uri": "seeker:machine"},
+    )
+    machine_check: MachineCheck | None = Field(
+        default=None,
+        title="machine_check",
+        description="The machinist's check of the machine.",
+        json_schema_extra={"slot_uri": "seeker:machineCheck"},
+    )
 
     @property
     def cards(self) -> tuple[CardId, ...]:
         return tuple(reading.card for reading in self.card_readings)
+
+    @property
+    def is_carried(self) -> bool:
+        """A parent carried unchanged into a mutated generation; its cost belongs to the parent round."""
+        return self.lineage is not None and self.lineage.mutation_kind.value == "carried"
 
 
 class GenerationFailure(SeekerModel):
@@ -202,6 +279,12 @@ class GenerationFailure(SeekerModel):
         title="usage",
         description="Tokens consumed by the model calls this record accounts for.",
         json_schema_extra={"slot_uri": "seeker:usage"},
+    )
+    machine_check: MachineCheck | None = Field(
+        default=None,
+        title="machine_check",
+        description="The machinist's check of the machine.",
+        json_schema_extra={"slot_uri": "seeker:machineCheck"},
     )
 
 
@@ -300,6 +383,26 @@ class Generation(SeekerModel):
         examples=["budget"],
         json_schema_extra={"slot_uri": "seeker:stopReason"},
     )
+    check_role_digest: Sha256Digest | None = Field(
+        default=None,
+        title="check_role_digest",
+        description=(
+            "SHA-256 of the machinist's role file, pinned beside the generator's or mutator's. Absent on "
+            "generations made before machines were required."
+        ),
+        examples=[Sha256Digest.EXAMPLES[0]],
+        json_schema_extra={"slot_uri": "seeker:checkRoleDigest"},
+    )
+    retired_parents: tuple[int, ...] = Field(
+        default=(),
+        title="retired_parents",
+        description=(
+            "Positions, in the parent debate run, of survivors not carried because they have no machine. "
+            "Their children are still made."
+        ),
+        examples=[[13, 14, 4]],
+        json_schema_extra={"slot_uri": "seeker:retiredParents"},
+    )
 
     @model_validator(mode="after")
     def _consistent(self) -> Generation:
@@ -316,6 +419,10 @@ class Generation(SeekerModel):
             raise PydanticCustomError("unordered", "ideas and failures must be in position order")
         if self.usage != Usage.total(tuple(r.usage for r in (*self.ideas, *self.failures))):
             raise PydanticCustomError("usage_total", "usage must equal the sum of the ideas' and failures' usage")
+        if any(position < 1 for position in self.retired_parents):
+            raise PydanticCustomError("retired_parents", "retired parent positions are 1-based")
+        if self.retired_parents and self.mutation is None:
+            raise PydanticCustomError("retired_parents", "only a mutated generation retires parents")
         mutated = self.mutation is not None
         if any((idea.lineage is not None) != mutated for idea in self.ideas):
             raise PydanticCustomError(
@@ -336,6 +443,12 @@ class Generation(SeekerModel):
     def remaining_positions(self) -> tuple[int, ...]:
         """Positions with neither an idea nor a failure yet."""
         return tuple(d.position for d in self.draw_batch.draws if d.position not in self.covered_positions)
+
+    @property
+    def charged_checks(self) -> tuple[MachineCheck, ...]:
+        """The machine checks this generation paid for: every recorded check except a carried parent's."""
+        records = (*(i for i in self.ideas if not i.is_carried), *self.failures)
+        return tuple(r.machine_check for r in records if r.machine_check is not None)
 
     def idea_at(self, position: int) -> Idea | None:
         return next((idea for idea in self.ideas if idea.position == position), None)

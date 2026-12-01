@@ -20,8 +20,11 @@ def decks() -> DeckSet:
 
 
 @pytest.fixture(scope="module")
-def parent() -> RunInput:
-    return RunInput.read(RUN, ROOT)
+def parent(tmp_path_factory: pytest.TempPathFactory) -> RunInput:
+    """Round 1 with machines, so its survivors are carried (see test_old_survivors_are_retired)."""
+    from tests.mutation_fixtures import machined_run
+
+    return RunInput.read(machined_run(tmp_path_factory.mktemp("machined") / RUN.name), ROOT)
 
 
 @pytest.fixture(scope="module")
@@ -47,7 +50,7 @@ def test_default_plan_shape(parent: RunInput, source: GenerationInput, decks: De
     assert plan.batch.size == 15
     assert plan.origin.round == 2
     assert plan.origin.parent_run_digest == parent.digest
-    assert plan.origin.parent_run_path == "debates/2026-11-14-round-1-literal.yaml"
+    assert plan.origin.parent_run_path == parent.label and plan.retired == ()
 
 
 def test_reworkings_and_carried_keep_the_parents_draw(parent: RunInput, source: GenerationInput, decks: DeckSet) -> None:
@@ -156,3 +159,24 @@ def test_two_survivors_plan_eight_children(parent: RunInput, source: GenerationI
     plan = build(parent.model_copy(update={"run": run}), source, decks)
     assert len(plan.children) == 8
     assert [e.parent.position for e in plan.carried] == [10, 6]
+
+
+def test_old_survivors_are_retired_not_carried(decks: DeckSet) -> None:
+    """Round 1's survivors predate machines: their children are planned, they are not carried."""
+    original = RunInput.read(RUN, ROOT)
+    plan = build(original, GenerationInput.read(ROOT / original.run.generation_path, ROOT), decks)
+    assert plan.carried == () and plan.retired == (10, 6, 3)
+    assert len(plan.children) == 12 and plan.batch.size == 12
+    assert plan.origin.parent_run_path == "debates/2026-11-14-round-1-literal.yaml"
+
+
+def test_a_revised_survivor_is_decided_by_its_revisions_machine(parent: RunInput, source: GenerationInput, decks: DeckSet) -> None:
+    """Survivor 10 was revised; drop the revision's machine and it is retired, even though its idea has one."""
+    debate = parent.run.debate_at(10)
+    assert debate.defense.revision is not None and debate.defense.revision.machine is not None
+    stripped = debate.model_copy(
+        update={"defense": debate.defense.model_copy(update={"revision": debate.defense.revision.model_copy(update={"machine": None})})}
+    )
+    run = parent.run.model_copy(update={"debates": tuple(stripped if d.position == 10 else d for d in parent.run.debates)})
+    plan = build(parent.model_copy(update={"run": run}), source, decks)
+    assert plan.retired == (10,) and [e.parent.position for e in plan.carried] == [6, 3]

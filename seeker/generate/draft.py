@@ -9,7 +9,7 @@ from typing import ClassVar
 from pydantic import ConfigDict, Field, ValidationError
 
 from seeker.models import OutputSpec
-from seeker.ontology import CardReading, Draw, Idea, SeekerModel, Usage
+from seeker.ontology import CardReading, Draw, Idea, MachineCheck, MachineDraft, SeekerModel, Usage
 
 
 class DraftProblem(SeekerModel):
@@ -119,6 +119,12 @@ class IdeaDraft(SeekerModel):
         max_length=3,
         description="One reading per drawn card, in the order the card ids were given.",
     )
+    machine: MachineDraft = Field(
+        description=(
+            "The state machine behind the idea: what runs it, its states, the inputs that move it, the "
+            "outputs it drives and its transitions. Y must be what this machine does."
+        ),
+    )
 
     @classmethod
     def output_spec(cls) -> OutputSpec:
@@ -163,9 +169,13 @@ class IdeaDraft(SeekerModel):
             )
         if any(not reading.interpretation.strip() for reading in self.card_readings):
             problems.append(DraftProblem(field="card_readings", message="every interpretation must be non-blank"))
+        problems += [
+            DraftProblem(field=f"machine.{problem.part}", message=problem.message) for problem in self.machine.problems()
+        ]
         return tuple(problems)
 
-    def to_idea(self, position: int, usage: Usage) -> Idea:
+    def to_idea(self, position: int, usage: Usage, check: MachineCheck) -> Idea:
+        """The idea, once its draft has no problems and the machinist passed it."""
         return Idea(
             position=position,
             statement=" ".join(self.statement.split()),
@@ -174,4 +184,6 @@ class IdeaDraft(SeekerModel):
             rationale=self.rationale,
             card_readings=self.card_readings,
             usage=usage,
+            machine=self.machine.machine(),
+            machine_check=check,
         )

@@ -184,7 +184,21 @@ def test_idea_draft_schema_is_strict() -> None:
                 walk(value)
 
     walk(schema)
-    assert set(schema["properties"]) == {"statement", "subject", "behavior", "rationale", "card_readings"}
+    assert set(schema["properties"]) == {"statement", "subject", "behavior", "rationale", "card_readings", "machine"}
+    assert set(schema["properties"]["machine"]["properties"]) == {
+        "substrate", "states", "initial_state", "inputs", "outputs", "transitions"
+    }
+
+
+def test_machinist_answer_schema_is_strict() -> None:
+    from seeker.generate.machinist import MachinistAnswer
+
+    schema = json.loads(MachinistAnswer.output_spec().json_schema_text)
+    assert schema["additionalProperties"] is False and set(schema["required"]) == {"machine_passed", "machine_findings"}
+    finding = schema["properties"]["machine_findings"]["items"]
+    assert finding["properties"]["fault"]["enum"] == [
+        "incoherent", "not_load_bearing", "trivial", "human_executed", "reskin", "artifact_as_subject"
+    ]
 
 
 @pytest.mark.skipif(os.environ.get("SEEKER_LIVE") != "1", reason="live API smoke test; set SEEKER_LIVE=1")

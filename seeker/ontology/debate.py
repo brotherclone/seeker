@@ -11,7 +11,8 @@ from pydantic import ConfigDict, Field, model_validator
 from pydantic_core import PydanticCustomError
 
 from seeker.ontology.base import DescribedStrEnum, SeekerModel
-from seeker.ontology.generation import Usage
+from seeker.ontology.generation import MachineCheck, Usage
+from seeker.ontology.machine import StateMachine
 from seeker.ontology.reading import RoleName
 from seeker.ontology.types import CardId, ModelId, Url, WorkId
 
@@ -24,6 +25,7 @@ class CritiqueTarget(DescribedStrEnum):
     BEHAVIOR = "behavior", "What the thing does (the Y) fails or cannot be done."
     RATIONALE = "rationale", "The reason (the Z) is false, circular or does not matter."
     CARD_READING = "card_reading", "One card was read in a way the idea does not earn."
+    MACHINE = "machine", "The idea's state machine fails, cannot be built, or does not do what the idea says."
     CONSTRAINT = "constraint", "The idea does not satisfy its constraint card."
 
 
@@ -338,6 +340,21 @@ class IdeaRevision(SeekerModel):
         ),
         examples=["panels are bars of time"],
         json_schema_extra={"slot_uri": "seeker:rationale"},
+    )
+    machine: StateMachine | None = Field(
+        default=None,
+        title="machine",
+        description=(
+            "What the idea computes. Required of new ideas; absent on ideas recorded before machines "
+            "were required."
+        ),
+        json_schema_extra={"slot_uri": "seeker:machine"},
+    )
+    machine_check: MachineCheck | None = Field(
+        default=None,
+        title="machine_check",
+        description="The machinist's check of the machine.",
+        json_schema_extra={"slot_uri": "seeker:machineCheck"},
     )
 
 

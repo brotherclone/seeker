@@ -20,7 +20,7 @@ from seeker.debate.runner import GenerationInput, UnfinishedMutation
 from seeker.debate.schedule import Schedule
 from seeker.decks import DeckValidationFailed
 from seeker.generate.prompt import SystemPrompt
-from seeker.generate.role_file import RoleFileError
+from seeker.generate.role_file import LoadedRole, RoleFileError
 from seeker.models import AnthropicModel, LanguageModel
 from seeker.ontology import DebateRun, DeckSet, RoleName, ScoreAxis, StopReason
 from seeker.works.catalog import WorkNotes, WorksInvalid
@@ -32,11 +32,12 @@ CALLS_PER_DEBATE = 4
 
 
 class DebateCommand:
-    """The ``seeker-debate`` command line. ``model`` can be injected (tests);
-    otherwise the real Anthropic model is built, which needs an API key."""
+    """The ``seeker-debate`` command line. ``model`` (and, apart from it, ``machinist_model``) can be
+    injected (tests); otherwise the real Anthropic model is built, which needs an API key."""
 
-    def __init__(self, model: LanguageModel | None = None) -> None:
+    def __init__(self, model: LanguageModel | None = None, machinist_model: LanguageModel | None = None) -> None:
         self.model = model
+        self.machinist_model = machinist_model
         self.parser = argparse.ArgumentParser(
             prog="seeker-debate",
             description="Debate a generation's ideas, rank them blind, and report the survivors.",
@@ -85,7 +86,7 @@ class DebateCommand:
         job = DebateJob(config, args.generation, seed=args.seed)
         budget = args.budget if args.budget is not None else config.budget_usd
         if args.dry_run:
-            return self._dry_run(config, job.deck_set, job.source, job.roles, job.seed, job.carried)
+            return self._dry_run(config, job.deck_set, job.source, job.roles, job.seed, job.carried, job.check_role)
         if args.out is None and not args.scratch:
             self.parser.error("give --out PATH or --scratch, so the run can be saved and resumed")
         works = job.works()
@@ -93,7 +94,9 @@ class DebateCommand:
         sink = DebateFile(args.out or config.paths.debates / "scratch" / f"{date.today().isoformat()}-{args.generation.stem}.yaml")
         if sink.exists():
             print(f"resuming {sink.path}: {len(sink.read().debates)} debates recorded")
-        progress = job.run(model, sink, budget, works, tournament=not args.no_tournament)
+        progress = job.run(
+            model, sink, budget, works, tournament=not args.no_tournament, machinist_model=self.machinist_model
+        )
         for outcome in progress.debated:
             print(self._debate_line(outcome))
         current = progress.run
@@ -109,6 +112,7 @@ class DebateCommand:
         roles: DebateRoles,
         seed: int,
         carried: CarriedDebates,
+        check_role: LoadedRole,
     ) -> int:
         reading = source.generation.reading
         try:
@@ -121,6 +125,11 @@ class DebateCommand:
             loaded = roles.role(name)
             print(f"=== system: {name.value} ({loaded.role.model}, {reading.value}, role {loaded.digest[:12]}) ===")
             print(SystemPrompt(loaded.role, reading).render())
+        print(
+            f"=== system: machinist, checks revised machines ({check_role.role.model}, {reading.value}, "
+            f"role {check_role.digest[:12]}) ==="
+        )
+        print(SystemPrompt(check_role.role, reading).render())
         draws = {draw.position: draw for draw in source.generation.draw_batch.draws}
         for debate in carried.debates:
             print(f"\n=== idea {debate.position}: carried from parent position {debate.carried_from}; no calls ===")

@@ -155,13 +155,11 @@ def test_dry_run_on_mutated_generation_skips_carried(config, tmp_path, capsys) -
 
 
 def test_dry_run_debates_carried_ideas_with_unchecked_prior_art(config, tmp_path, capsys) -> None:
-    import shutil
 
-    from tests.mutation_fixtures import ROUND_ONE_RUN, mutated_generation
+    from tests.mutation_fixtures import ROUND_ONE_RUN, machined_run, mutated_generation
 
     (tmp_path / "debates").mkdir()
-    parent = tmp_path / "debates" / ROUND_ONE_RUN.name
-    shutil.copy(ROUND_ONE_RUN, parent)  # predates search outcomes, so every carried debate is unchecked
+    parent = machined_run(tmp_path / "debates" / ROUND_ONE_RUN.name)  # predates search outcomes: all unchecked
     path = mutated_generation(tmp_path / "generations" / "round-2.yaml", parent, tmp_path)
     model = ScriptedModel(())
     assert DebateCommand(model).run([str(path), "--dry-run", "--config", str(config)]) == 0

@@ -1,6 +1,6 @@
 # Generating ideas
 
-The generator role turns each draw of a batch into one idea: a single sentence of the form "a/an X that does Y because Z", plus how each of the three cards was read.
+The generator role turns each draw of a batch into one idea: a single sentence of the form "a/an X that does Y because Z", how each of the three cards was read, and the state machine behind it.
 
 ```
 uv run seeker-generate run --seed 7 --dry-run          # see exactly what the model would see; free
@@ -19,6 +19,25 @@ uv run seeker-generate run --batch batches/2026-11-04-round-1.yaml --label round
 | `metaphorical` | something they evoke, and the card readings say what |
 
 Only the chosen reading's guidance reaches the prompt. To compare readings fairly, run the same `--batch` file once per reading.
+
+## The machine
+
+Every idea carries a `StateMachine`. Y must be what the machine does. A primitive machine counts; a person following rules doesn't. The machine has:
+- a `substrate`: what runs the transitions, such as a cam and ratchet, a circuit, an RP2040 or a Python process;
+- 2 to 16 states, each with what it means in the piece, and an initial state;
+- 1 to 12 inputs, each saying where it comes from (a sensor, a performer, a clock, a die);
+- 1 to 12 outputs, each saying what it drives;
+- its transitions, at most 48: from a state, on an input, to a state, emitting outputs.
+
+It's checked twice before the idea is recorded:
+1. **Locally, with no call.** Names are unique, every name used is declared, every state is reachable from the initial state, every input fires something, every output is emitted, and there's at most one transition per state and input. Chance enters as an input (`die_roll`), never as two transitions. Every problem is reported at once, and the answer uses the generator's one retry.
+2. **By the machinist** (`prompts/machinist.yaml`, Sonnet 5.5 at medium effort, no search). It passes the machine or names its faults: `incoherent`, `not_load_bearing`, `trivial`, `human_executed`, `reskin` or `artifact_as_subject`. A rejection uses the same one retry, with the findings as feedback. A draft rejected twice becomes a `GenerationFailure` that keeps the rejecting `MachineCheck`.
+
+**The reskin rule.** When the machine comes from a card's mechanism, the idea must grow it: add a dimension of states the source lacks, or let an input choose among transitions the source runs in a fixed order. A zoetrope is a ring counter. A zoetrope with a soldier on the strip instead of a horse is the same ring counter, so it's a reskin. A drum of strips where rotation steps the frame and a sensor picks the strip adds a second axis of states, the way a wavetable synth moves through stored waveforms, so it passes.
+
+**Historical cards are mechanism or metaphor, never the subject.** An idea doesn't rebuild, re-stage, screen or perform a historical artifact. At `literal`, the card means the artifact's actual mechanism (Oramics: an optical waveform drawn on film and read by a photocell), not its story or look.
+
+The summary lists every draft the machinist rejected, with its findings, and counts them. A run where it rejected nothing is visible that way. `--dry-run` also prints the machinist's system prompt.
 
 ## The role file
 
@@ -42,20 +61,20 @@ Edit it freely. Every generation records the file's SHA-256, so each result can 
 A record embeds the whole draw batch and pins:
 - the reading;
 - the model;
-- the role-file digest;
+- the role-file digest, and the machinist's as `check_role_digest`;
 - the git commit, marked `-dirty` if there were uncommitted changes.
 
-It's rewritten after every draw. If a run is interrupted, rerun the same command: it picks up the record and generates only the missing positions. If the batch, reading, model or role file differ, the rerun is refused rather than mixing inputs.
+It's rewritten after every draw. If a run is interrupted, rerun the same command: it picks up the record and generates only the missing positions. If the batch, reading, model, role file or machinist file differ, the rerun is refused rather than mixing inputs. A generation started before machines were required can't be resumed.
 
 If an answer is invalid (two sentences, too long, wrong cards), the model is asked once more with the problems listed. If it fails again, the draw is recorded as a failure and the batch moves on. A resume retries failed draws.
 
 ## Cost
 
-Every idea and failure records the tokens its calls used, including the retry, split into input, output, cache-read and cache-write tokens. The record's `estimated_cost_usd` prices the total with the table in `seeker.yaml`.
+Every idea and failure records the tokens its calls used, including the retry and the machinist's checks, split into input, output, cache-read and cache-write tokens. Each recorded `MachineCheck` holds the usage of every machinist call made for its draw. The record's `estimated_cost_usd` prices those checks at the machinist's model, and the rest at the generator's, with the table in `seeker.yaml`.
 
 Prices are data, so update them there when they change. A role whose model has no price is refused before any call is made. The system prompt is cached, so draws 2 to 12 mostly read it from the cache.
 
-A 12-draw batch on Opus is estimated at around $0.15.
+A 12-draw batch on Opus was estimated at around $0.15 before machines; the machine roughly doubles the generator's answer, and the machinist adds one Sonnet call per idea (two when it rejects).
 
 ## The API key
 

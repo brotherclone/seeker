@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from seeker.generate.prompt import DrawPrompt
 from seeker.mutate.plan import Parent, PlannedIdea
-from seeker.ontology import Critique, DeckSet, MutationKind
+from seeker.ontology import Critique, CritiqueTarget, DeckSet, Idea, MutationKind, StateMachine
 
 
 class ParentBlock:
@@ -30,14 +30,16 @@ class ParentBlock:
             "Parent card readings:",
         ]
         lines += [f"- {reading.card}: {reading.interpretation}" for reading in idea.card_readings]
+        lines += ["", *MachineBlock(self.parent.final_machine, "Parent machine").lines()]
         lines += ["", f"The parent's debate (outcome: {debate.defense.outcome.value}):"]
         for critique in debate.critiques:
             lines += self.critique_lines(critique)
         return lines
 
     def critique_lines(self, critique: Critique) -> list[str]:
+        target = " on the machine" if critique.target is CritiqueTarget.MACHINE else ""
         lines = [
-            f"- {critique.role_name.value} ({critique.severity.value}): {critique.failure}",
+            f"- {critique.role_name.value} ({critique.severity.value}){target}: {critique.failure}",
             f"  Argument: {critique.argument}",
         ]
         reply = self.parent.debate.defense.reply_to(critique.role_name)
@@ -46,10 +48,23 @@ class ParentBlock:
         return lines
 
 
+class MachineBlock:
+    """A machine as the mutator reads it, or a note that there is none."""
+
+    def __init__(self, machine: StateMachine | None, label: str) -> None:
+        self.machine = machine
+        self.label = label
+
+    def lines(self) -> list[str]:
+        if self.machine is None:
+            return [f"{self.label}: none (recorded before ideas had machines). The new idea needs one."]
+        return [f"{self.label}:", *(f"  {line}" for line in self.machine.describe().splitlines())]
+
+
 class MutationPrompt:
     """One child's prompt: the parent block, the task, and the child's draw."""
 
-    def __init__(self, entry: PlannedIdea, deck_set: DeckSet, taken: tuple[str, ...] = ()) -> None:
+    def __init__(self, entry: PlannedIdea, deck_set: DeckSet, taken: tuple[Idea, ...] = ()) -> None:
         if entry.kind is MutationKind.CARRIED:
             raise ValueError("a carried parent is copied, not prompted")
         self.entry = entry
@@ -64,8 +79,10 @@ class MutationPrompt:
                 "different idea in the same collision that answers its strongest objection."
             ]
             if self.taken:
-                lines.append("Already taken (go elsewhere: a different subject or a different behavior):")
-                lines += [f"- {statement}" for statement in self.taken]
+                lines.append("Already taken (go elsewhere: a different subject, behavior or machine):")
+                for idea in self.taken:
+                    lines.append(f"- {idea.statement}")
+                    lines += [f"  {line}" for line in MachineBlock(idea.machine, "Its machine").lines()]
             return lines
         new = self.deck_set.card(entry.new_card or "")
         old = self.deck_set.card(entry.lineage.replaced_card or "")

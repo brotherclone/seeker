@@ -12,6 +12,7 @@ from seeker.models import ScriptedModel
 from seeker.mutate.cli import MutateCommand
 from seeker.mutate.plan import MutationPlan
 from seeker.ontology import Generation, MutationKind
+from tests.machine_fixtures import MachinistModel
 from tests.test_generator import answer
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,25 +53,27 @@ def children_script(plan_size: int = 12, start: int = 0) -> ScriptedModel:
 
 def test_dry_run_needs_no_key(config: Path, tmp_path: Path, capsys) -> None:
     model = ScriptedModel(())
-    assert MutateCommand(model).run([str(tmp_path / "debates" / RUN.name), "--dry-run", "--config", str(config)]) == 0
+    assert MutateCommand(model, MachinistModel()).run([str(tmp_path / "debates" / RUN.name), "--dry-run", "--config", str(config)]) == 0
     out = capsys.readouterr().out
-    assert out.count("=== child ") == 12 and out.count(", no call: ") == 3
-    assert "round 2, 12 children from 3 survivors" in out and model.requests == []
+    assert out.count("=== child ") == 12 and out.count(", no call: ") == 0
+    assert out.count("no machine, so not carried") == 3 and "=== machinist system (claude-sonnet-5-5" in out
+    assert "round 2, 12 children from 3 survivors, 0 carried, 3 retired" in out and model.requests == []
 
 
 def test_out_writes_a_mutated_generation(config: Path, tmp_path: Path, capsys) -> None:
     out = tmp_path / "generations" / "round-2.yaml"
     model = children_script()
-    assert MutateCommand(model).run([str(tmp_path / "debates" / RUN.name), "--out", str(out), "--config", str(config)]) == 0
+    assert MutateCommand(model, MachinistModel()).run([str(tmp_path / "debates" / RUN.name), "--out", str(out), "--config", str(config)]) == 0
     record = GenerationFile(out).read()
     assert record.mutation.parent_run_path == f"debates/{RUN.name}" and record.round == 2
-    assert [i.lineage.mutation_kind for i in record.ideas[12:]] == [MutationKind.CARRIED] * 3
+    assert MutationKind.CARRIED not in [i.lineage.mutation_kind for i in record.ideas]
+    assert record.retired_parents == (10, 6, 3)
     printed = capsys.readouterr().out
-    assert "card swap of #10" in printed and "round 2 · 15 ideas" in printed and model.remaining == 0
+    assert "card swap of #10" in printed and "round 2 · 12 ideas" in printed and model.remaining == 0
 
 
 def test_scratch_lands_in_ignored_folder(config: Path, tmp_path: Path) -> None:
-    assert MutateCommand(children_script()).run([str(tmp_path / "debates" / RUN.name), "--scratch", "--config", str(config)]) == 0
+    assert MutateCommand(children_script(), MachinistModel()).run([str(tmp_path / "debates" / RUN.name), "--scratch", "--config", str(config)]) == 0
     (written,) = (tmp_path / "generations" / "scratch").glob("*-round-2-from-*.yaml")
     assert Generation.model_validate(yaml.safe_load(written.read_text())).round == 2
     relative = Path("generations/scratch") / written.name
@@ -84,13 +87,13 @@ def test_unfinished_run_exits_one(config: Path, tmp_path: Path, capsys) -> None:
     raw["stop_reason"] = "budget"
     path.write_text(yaml.safe_dump(raw, sort_keys=False))
     model = ScriptedModel(())
-    assert MutateCommand(model).run([str(path), "--out", str(tmp_path / "r2.yaml"), "--config", str(config)]) == 1
+    assert MutateCommand(model, MachinistModel()).run([str(path), "--out", str(tmp_path / "r2.yaml"), "--config", str(config)]) == 1
     assert "'budget'" in capsys.readouterr().err and model.requests == []
 
 
 def test_a_target_is_required(config: Path, tmp_path: Path) -> None:
     with pytest.raises(SystemExit):
-        MutateCommand(ScriptedModel(())).run([str(tmp_path / "debates" / RUN.name), "--config", str(config)])
+        MutateCommand(ScriptedModel(()), MachinistModel()).run([str(tmp_path / "debates" / RUN.name), "--config", str(config)])
 
 
 def test_missing_key_fails_before_any_call(config: Path, tmp_path: Path, capsys) -> None:
@@ -102,12 +105,12 @@ def test_budget_stop_exits_three_and_resumes(config: Path, tmp_path: Path, capsy
     out = tmp_path / "generations" / "round-2.yaml"
     run = str(tmp_path / "debates" / RUN.name)
     first = children_script(3)
-    status = MutateCommand(first).run([run, "--out", str(out), "--budget", "0.004", "--config", str(config)])
+    status = MutateCommand(first, MachinistModel()).run([run, "--out", str(out), "--budget", "0.007", "--config", str(config)])
     assert status == 3
     printed = capsys.readouterr().out
-    assert "not yet made" in printed and "stopped at the $0.00 budget" in printed
+    assert "not yet made" in printed and "stopped at the $0.01 budget" in printed
     assert GenerationFile(out).read().stop_reason.value == "budget"
     second = children_script(start=3)
-    status = MutateCommand(second).run([run, "--out", str(out), "--budget", "1", "--config", str(config)])
+    status = MutateCommand(second, MachinistModel()).run([run, "--out", str(out), "--budget", "1", "--config", str(config)])
     assert status == 0 and second.remaining == 0 and len(second.requests) == 9
     assert GenerationFile(out).read().stop_reason is None

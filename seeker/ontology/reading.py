@@ -40,3 +40,7 @@ class RoleName(DescribedStrEnum):
         "mutator",
         "Breeds new ideas from a debated survivor, by reworking it or swapping one of its cards.",
     )
+    MACHINIST = (
+        "machinist",
+        "Checks that an idea's machine computes, carries the idea, and grows rather than reskins its source.",
+    )

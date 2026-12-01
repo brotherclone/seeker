@@ -13,6 +13,7 @@ from seeker.models import ModelCallFailed, ModelReply, ScriptedModel, SearchResu
 from seeker.ontology import DefenseOutcome, Generation, Reading, RoleName, SearchError, SearchTool, Usage
 from seeker.works.catalog import WorkNotes
 from vault_fixtures import repo_decks
+from tests.machine_fixtures import CHECK_CALL, MachinistModel, check_reply, machine, machine_body, machinist
 
 ROOT = Path(__file__).resolve().parent.parent
 GENERATION = Generation.model_validate(
@@ -46,9 +47,12 @@ def reply(text: str, *urls: str) -> ModelReply:
     return ModelReply(output_json=text, usage=CALL, search_results=tuple(SearchResult(url=u, title="t") for u in urls))
 
 
-def debater(model: ScriptedModel, vault: Path) -> Debater:
+def debater(model: ScriptedModel, vault: Path, checks: MachinistModel | None = None) -> Debater:
     works = WorkNotes(folder=vault, deck_set=repo_decks())
-    return Debater(ROLES, model, repo_decks(), works, Reading.LITERAL, date(2026, 11, 12))
+    config = SeekerConfig.load(ROOT / "seeker.yaml")
+    return Debater(
+        ROLES, model, repo_decks(), works, Reading.LITERAL, date(2026, 11, 12), machinist(repo_decks(), config, checks)
+    )
 
 
 def test_full_round(tmp_path: Path) -> None:
@@ -200,3 +204,106 @@ def test_a_url_no_call_returned_is_still_rejected(tmp_path: Path) -> None:
     failure = debater(model, tmp_path)._prosecute(IDEA, DRAW)
     assert failure.role_name is RoleName.PROSECUTOR and len(model.requests) == 2
     assert PAPER in failure.failure_reason and "not among" in failure.failure_reason
+
+
+# -- require-idea-machine 5.1-5.2: critics see the machine; revisions keep a checked one --------
+
+MACHINED = IDEA.model_copy(update={"machine": machine()})
+
+
+def revised(machine_json: dict | None) -> str:
+    body = {
+        "replies": [{"answers": r, "move": "concede", "argument": "Fair."} for r in ("prosecutor", "skeptic", "taste_critic")],
+        "outcome": "revised",
+        "statement": "A webcomic whose drum of panels turns as you scroll because reading is rotation.",
+        "subject": "a webcomic",
+        "behavior": "turns a drum of panels as you scroll",
+        "rationale": "reading is rotation",
+    }
+    if machine_json is not None:
+        body["machine"] = machine_json
+    return json.dumps(body)
+
+
+def critiques() -> tuple[ModelReply, ...]:
+    return (reply(PROSECUTION, PAPER), reply(SKEPTIC), reply(TASTE))
+
+
+def test_critics_see_the_machine_and_never_a_check(tmp_path: Path) -> None:
+    model = ScriptedModel((*critiques(), reply(DEFENSE)))
+    debater(model, tmp_path).debate(MACHINED, DRAW)
+    for request in model.requests[:3]:
+        assert "Substrate: a stepper-driven drum" in request.prompt
+        assert "strip_a_frame_1 --distance--> strip_b_frame_1 / frame" in request.prompt
+        assert "rotation: the drum turning one frame" in request.prompt
+        assert "machinist" not in request.prompt.lower() and "findings" not in request.prompt.lower()
+
+
+def test_an_older_idea_is_shown_without_a_machine(tmp_path: Path) -> None:
+    model = ScriptedModel((*critiques(), reply(DEFENSE)))
+    debater(model, tmp_path).debate(IDEA, DRAW)
+    assert all("Machine: none. This idea was recorded before ideas had machines" in r.prompt for r in model.requests[:3])
+
+
+def test_a_machine_critique_is_accepted(tmp_path: Path) -> None:
+    on_machine = critique_json(
+        "The capacitive strip can't resolve sixty-four table positions through a winter glove at gallery distance.",
+        target="machine",
+    )
+    model = ScriptedModel((reply(PROSECUTION, PAPER), reply(on_machine), reply(TASTE), reply(DEFENSE)))
+    debate = debater(model, tmp_path).debate(MACHINED, DRAW).debate
+    assert debate.critiques[1].target.value == "machine"
+
+
+def test_a_machine_critique_of_an_idea_without_one_is_retried(tmp_path: Path) -> None:
+    on_machine = critique_json(
+        "The capacitive strip can't resolve sixty-four table positions through a winter glove at gallery distance.",
+        target="machine",
+    )
+    model = ScriptedModel((reply(PROSECUTION, PAPER), reply(on_machine), reply(SKEPTIC), reply(TASTE), reply(DEFENSE)))
+    debater(model, tmp_path).debate(IDEA, DRAW)
+    assert "no machine, so machine can't be the target" in model.requests[2].retry.feedback
+
+
+def test_a_revision_restates_a_checked_machine(tmp_path: Path) -> None:
+    checks = MachinistModel()
+    model = ScriptedModel((*critiques(), reply(revised(machine_body()))))
+    outcome = debater(model, tmp_path, checks).debate(MACHINED, DRAW)
+    revision = outcome.debate.defense.revision
+    assert revision.machine == machine() and revision.machine_check.machine_passed
+    assert outcome.debate.defense.usage == CALL + CHECK_CALL and revision.machine_check.usage == CHECK_CALL
+    assert "drum of panels turns as you scroll" in checks.requests[0].prompt
+
+
+def test_a_revision_that_drops_the_machine_is_retried(tmp_path: Path) -> None:
+    model = ScriptedModel((*critiques(), reply(revised(None)), reply(revised(machine_body()))))
+    outcome = debater(model, tmp_path).debate(MACHINED, DRAW)
+    assert "restate the idea's machine" in model.requests[4].retry.feedback
+    assert outcome.debate.defense.revision.machine is not None
+
+
+def test_a_reskinned_revision_is_retried_then_fails(tmp_path: Path) -> None:
+    checks = MachinistModel((check_reply(("reskin", "Same ring counter.")), check_reply(("reskin", "Still the same."))))
+    model = ScriptedModel((*critiques(), reply(revised(machine_body())), reply(revised(machine_body()))))
+    outcome = debater(model, tmp_path, checks).debate(MACHINED, DRAW)
+    assert "reskin: Same ring counter." in model.requests[4].retry.feedback
+    assert outcome.debate is None
+    (failure,) = outcome.failures
+    assert failure.role_name is RoleName.ADVOCATE and "reskin: Still the same." in failure.failure_reason
+    assert failure.usage == CALL + CALL + CHECK_CALL + CHECK_CALL
+
+
+def test_a_revision_of_an_older_idea_needs_no_machine(tmp_path: Path) -> None:
+    checks = MachinistModel()
+    model = ScriptedModel((*critiques(), reply(revised(None))))
+    outcome = debater(model, tmp_path, checks).debate(IDEA, DRAW)
+    assert outcome.debate.defense.revision.machine is None and checks.requests == []
+
+
+def test_revision_checks_are_priced_at_the_machinists_model(tmp_path: Path) -> None:
+    from seeker.debate.meter import RunCost
+
+    model = ScriptedModel((*critiques(), reply(revised(machine_body()))))
+    defense = debater(model, tmp_path).debate(MACHINED, DRAW).debate.defense
+    charges = RunCost.defense_charges(defense)
+    assert [(c.model, c.usage) for c in charges] == [("claude-opus-5-5", CALL), ("claude-sonnet-5-5", CHECK_CALL)]

@@ -100,6 +100,19 @@ class ModelId(LinkMLString):
     EXAMPLES = ("claude-opus-5-5",)
 
 
+class MachineName(LinkMLString):
+    """The name of a state, input or output in an idea's machine: lower snake
+    case, starting with a letter, at most 40 characters."""
+
+    TYPE_URI = "seeker:MachineName"
+    PATTERN = "^[a-z][a-z0-9_]{0,39}$"
+    DESCRIPTION = (
+        "The name of a state, input or output in an idea's machine: lower snake "
+        "case, starting with a letter, at most 40 characters."
+    )
+    EXAMPLES = ("strip_select", "frame_3")
+
+
 class GitCommit(LinkMLString):
     """A full git commit hash, suffixed with -dirty when the working tree had
     uncommitted changes, pinning the code, decks and prompts a run used."""

@@ -19,6 +19,8 @@ from test_debate_cli import judgment
 from test_debate_runner import one_round
 from test_mutate_cli import RUN, children_script
 
+from tests.machine_fixtures import MachinistModel
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -54,27 +56,29 @@ def schema_check(path: Path, target: str) -> None:
 
 def test_mutate_debate_report(config: Path, tmp_path: Path) -> None:
     generation = tmp_path / "generations" / "round-2.yaml"
-    assert MutateCommand(children_script()).run(
+    assert MutateCommand(children_script(), MachinistModel()).run(
         [str(tmp_path / "debates" / RUN.name), "--out", str(generation), "--config", str(config)]
     ) == 0
     assert GenerationFile(generation).read().round == 2
 
     out = tmp_path / "debates" / "round-2.yaml"
-    # Round 1's prosecutions predate search reports, so its three carried ideas are debated again.
-    model = ScriptedModel(one_round() * 15 + tuple(judgment() for _ in range(120)))
+    # Round 1's survivors predate machines, so they are retired: 12 children compete, round robin.
+    model = ScriptedModel(one_round() * 12 + tuple(judgment() for _ in range(132)))
     assert DebateCommand(model).run(["run", str(generation), "--out", str(out), "--config", str(config)]) == 0
     assert model.remaining == 0
     run = DebateFile(out).read()
     assert run.stop_reason is StopReason.FINISHED
-    assert run.tournament.both_orders and len(run.tournament.entrants) == 15
-    assert [d.carried_from for d in run.debates[12:]] == [None, None, None]
+    assert run.tournament.both_orders and len(run.tournament.entrants) == 12
+    assert all(d.carried_from is None for d in run.debates)
+    assert GenerationFile(generation).read().retired_parents == (10, 6, 3)
 
     assert DebateCommand(ScriptedModel(())).run(["report", str(out), "--config", str(config)]) == 0
     report = (tmp_path / "reports" / "round-2.md").read_text()
     survivors = report.count("\n### ")
     rows = report.split("## The rest, by promise", 1)[1].split("\n## ", 1)[0].count("\n| ") - 1
-    assert survivors + rows == 15
-    assert "## Lineage" in report and "**#13 (was #10):**" in report and "carried #10, debated again" in report
+    assert survivors + rows == 12
+    assert "## Lineage" in report and "reworking of #10" in report and "carried #" not in report
+    assert report.count("- **Machine:** a stepper-driven drum") == survivors
     assert "## Judge health" in report and "pairs split between the two orders" in report
 
     schema_check(generation, "Generation")

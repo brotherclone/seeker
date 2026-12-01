@@ -14,6 +14,9 @@ from seeker.decks import DeckValidationFailed
 from seeker.generate.generator import GenerationError
 from seeker.generate.prompt import SystemPrompt
 from seeker.generate.record import GenerationFile
+from seeker.generate.cli import GenerateCommand
+from seeker.generate.machinist import MachinistRoleError
+from seeker.generate.provenance import GitRepo
 from seeker.generate.role_file import LoadedRole, RoleFileError
 from seeker.models import AnthropicModel, LanguageModel
 from seeker.mutate.job import MutationJob
@@ -27,8 +30,9 @@ class MutateCommand:
     """The ``seeker-mutate`` command line. ``model`` can be injected (tests);
     otherwise the real Anthropic model is built, which needs an API key."""
 
-    def __init__(self, model: LanguageModel | None = None) -> None:
+    def __init__(self, model: LanguageModel | None = None, machinist_model: LanguageModel | None = None) -> None:
         self.model = model
+        self.machinist_model = machinist_model
         self.parser = argparse.ArgumentParser(
             prog="seeker-mutate",
             description=(
@@ -57,20 +61,25 @@ class MutateCommand:
             job = MutationJob(config, args.run, seed=args.seed)
             plan = job.plan
             if args.dry_run:
-                return self._dry_run(plan, job.role, job.deck_set, job.reading)
+                return self._dry_run(plan, job.role, job.check_role, job.deck_set, job.reading)
             model = self.model or AnthropicModel(api_key=config.api_key())
             budget = args.budget if args.budget is not None else config.budget_usd
             sink = GenerationFile(args.out or self._scratch(config, job.parent.label, plan))
             if sink.exists():
                 print(f"resuming {sink.path}: {len(sink.read().ideas)} of {plan.batch.size} positions have ideas")
-            result = job.run(model, sink, budget)
+            mutator = job.mutator(model, budget, self.machinist_model)
+            record = sink.read() if sink.exists() else None
+            result = mutator.mutate(
+                plan, job.reading, record=record, sink=sink, git_commit=GitRepo(config.root).commit()
+            )
         except DeckValidationFailed as failed:
             for problem in failed.report.errors:
                 print(problem, file=sys.stderr)
             return 1
-        except (ConfigError, RoleFileError, GenerationError, MutationError, OSError) as error:
+        except (ConfigError, RoleFileError, GenerationError, MutationError, MachinistRoleError, OSError) as error:
             print(error, file=sys.stderr)
             return 1
+        GenerateCommand.print_rejected(mutator.rejected)
         self._print(plan, result)
         print(f"wrote {sink.path}")
         if result.stop_reason is StopReason.BUDGET:
@@ -84,18 +93,26 @@ class MutateCommand:
         return config.paths.generations / "scratch" / f"{date.today().isoformat()}-round-{plan.origin.round}-from-{stem}.yaml"
 
     @staticmethod
-    def _dry_run(plan: MutationPlan, role: LoadedRole, deck_set: DeckSet, reading: Reading) -> int:
+    def _dry_run(
+        plan: MutationPlan, role: LoadedRole, check_role: LoadedRole, deck_set: DeckSet, reading: Reading
+    ) -> int:
         print(f"=== system ({role.role.model}, {reading.value}, role {role.digest[:12]}) ===")
         print(SystemPrompt(role.role, reading).render())
+        print(f"\n=== machinist system ({check_role.role.model}, {reading.value}, role {check_role.digest[:12]}) ===")
+        print(SystemPrompt(check_role.role, reading).render())
         for entry in plan.children:
-            taken = ("(the earlier reworking's statement, once written)",) if plan.siblings_before(entry) else ()
             print(f"\n=== child {entry.position}: {MutateCommand._kind(entry)} ===")
-            print(MutationPrompt(entry, deck_set, taken).render())
+            if plan.siblings_before(entry):
+                print("(the prompt will also show the earlier reworking and its machine, once written)")
+            print(MutationPrompt(entry, deck_set).render())
         for entry in plan.carried:
             print(f"\n=== {entry.position}: carried #{entry.parent.position}, no call: {entry.parent.debate.final_statement}")
+        for position in plan.retired:
+            print(f"\n=== retired #{position}: no machine, so not carried; its children are made above")
+        survivors = len(plan.carried) + len(plan.retired)
         print(
-            f"\ndry run: round {plan.origin.round}, {len(plan.children)} children from {len(plan.carried)} survivors, "
-            f"{len(plan.carried)} carried, seed {plan.origin.mutation_seed}; no API calls"
+            f"\ndry run: round {plan.origin.round}, {len(plan.children)} children from {survivors} survivors, "
+            f"{len(plan.carried)} carried, {len(plan.retired)} retired, seed {plan.origin.mutation_seed}; no API calls"
         )
         return 0
 

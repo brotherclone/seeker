@@ -12,6 +12,7 @@ from seeker.debate.findings import CapturedWork, ProsecutorFindings
 from seeker.debate.prompts import AdvocatePrompt, CriticPrompt, ProsecutorPrompt
 from seeker.debate.roles import DebateRoles
 from seeker.generate.draft import DraftProblem
+from seeker.generate.machinist import MachineCandidate, Machinist, MachinistFailed
 from seeker.generate.prompt import SystemPrompt
 from seeker.generate.role_file import LoadedRole
 from seeker.models import (
@@ -32,6 +33,7 @@ from seeker.ontology import (
     DeckSet,
     Draw,
     Idea,
+    MachineCheck,
     Reading,
     RoleName,
     SearchReport,
@@ -89,8 +91,48 @@ class Attempt(SeekerModel):
         return critique if self.search is None else critique.model_copy(update={"search": self.search})
 
 
+class RevisionCheck:
+    """The machinist's checks of one defense's revisions, kept across the advocate's two tries.
+
+    A revision's machine is checked only once the rest of the defense is valid. A rejection
+    becomes the advocate's retry feedback. ``spent`` is every machinist call made."""
+
+    def __init__(self, machinist: Machinist, idea: Idea, draw: Draw, reading: Reading) -> None:
+        self.machinist = machinist
+        self.idea = idea
+        self.draw = draw
+        self.reading = reading
+        self.spent = Usage.zero()
+        self.passed: MachineCheck | None = None
+
+    def problems(self, draft: DefenseDraft) -> tuple[DraftProblem, ...]:
+        self.passed = None
+        local = draft.machine_problems(self.idea)
+        if local or draft.machine.is_empty:
+            return local
+        candidate = MachineCandidate(
+            statement=draft.statement,
+            subject=draft.subject,
+            behavior=draft.behavior,
+            rationale=draft.rationale,
+            card_readings=self.idea.card_readings,
+            machine=draft.machine.machine(),
+        )
+        try:
+            check = self.machinist.check(candidate, self.draw, self.reading)
+        except MachinistFailed as failed:
+            self.spent = self.spent + failed.usage
+            return (DraftProblem(field="machine", message=f"could not be checked: {failed.reason}"),)
+        self.spent = self.spent + check.usage
+        if not check.machine_passed:
+            return tuple(DraftProblem(field="machine", message=str(finding)) for finding in check.machine_findings)
+        self.passed = check.model_copy(update={"usage": self.spent})
+        return ()
+
+
 class Debater:
-    """Runs one round of debate per idea against a model, the decks and the works catalog."""
+    """Runs one round of debate per idea against a model, the decks and the works catalog.
+    An advocate's revision of an idea with a machine is checked by ``machinist``."""
 
     def __init__(
         self,
@@ -100,6 +142,7 @@ class Debater:
         works: WorkNotes,
         reading: Reading,
         today: date,
+        machinist: Machinist,
     ) -> None:
         self.roles = roles
         self.model = model
@@ -107,6 +150,7 @@ class Debater:
         self.works = works
         self.reading = reading
         self.today = today
+        self.machinist = machinist
 
     def system(self, name: RoleName) -> str:
         return SystemPrompt(self.roles.role(name).role, self.reading).render()
@@ -173,17 +217,21 @@ class Debater:
     def _defend(self, idea: Idea, draw: Draw, critiques: tuple[Critique, ...]) -> Defense | DebateFailure:
         loaded = self.roles.role(RoleName.ADVOCATE)
         foreign = self._foreign_cards(draw)
+        machines = RevisionCheck(self.machinist, idea, draw, self.reading)
 
         def check(reply: ModelReply) -> tuple[DraftProblem, ...]:
             parsed, problems = DefenseDraft.parse(reply.output_json)
-            return problems if parsed is None else parsed.problems_for(critiques, foreign)
+            if parsed is None:
+                return problems
+            return parsed.problems_for(critiques, foreign) or machines.problems(parsed)
 
         prompt = AdvocatePrompt(idea, draw, self.deck_set, critiques).render()
         attempt = self._ask(loaded, prompt, DefenseDraft.output_spec(), check)
+        attempt = attempt.model_copy(update={"usage": attempt.usage + machines.spent})
         if attempt.reply is None:
             return self._failure(idea, loaded, attempt)
         parsed, _ = DefenseDraft.parse(attempt.reply.output_json)
-        return parsed.to_defense(loaded.role.model, attempt.usage)
+        return parsed.to_defense(loaded.role.model, attempt.usage, machines.passed)
 
     # -- calls -------------------------------------------------------------------------
 

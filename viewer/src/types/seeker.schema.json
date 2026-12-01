@@ -438,6 +438,7 @@
                 "behavior",
                 "rationale",
                 "card_reading",
+                "machine",
                 "constraint"
             ],
             "title": "CritiqueTarget",
@@ -939,6 +940,14 @@
             "additionalProperties": false,
             "description": "One generator pass over a draw batch: the ideas and failures it produced, every input pinned (batch, reading, model, role digest, commit), and its token usage and estimated cost.",
             "properties": {
+                "check_role_digest": {
+                    "description": "SHA-256 of the machinist's role file, pinned beside the generator's or mutator's. Absent on generations made before machines were required.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "draw_batch": {
                     "$ref": "#/$defs/DrawBatch",
                     "description": "The batch the ideas were generated from, embedded so the record stands alone."
@@ -1001,6 +1010,16 @@
                     "$ref": "#/$defs/Reading",
                     "description": "How freely the cards may be interpreted."
                 },
+                "retired_parents": {
+                    "description": "Positions, in the parent debate run, of survivors not carried because they have no machine. Their children are still made.",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "role_digest": {
                     "description": "SHA-256 of the role file's bytes, so any prompt edit is visible.",
                     "pattern": "^[0-9a-f]{64}$",
@@ -1043,6 +1062,17 @@
             "additionalProperties": false,
             "description": "A draw for which no valid idea was produced, even after a retry.",
             "properties": {
+                "machine_check": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/MachineCheck"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The machinist's check of the machine."
+                },
                 "position": {
                     "description": "The draw's 1-based position within its batch.",
                     "minimum": 1,
@@ -1092,6 +1122,28 @@
                         }
                     ],
                     "description": "Where the idea came from, when it belongs to a mutated generation. Absent for ideas generated straight from a draw."
+                },
+                "machine": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/StateMachine"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "What the idea computes. Required of new ideas; absent on ideas recorded before machines were required."
+                },
+                "machine_check": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/MachineCheck"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The machinist's check of the machine."
                 },
                 "position": {
                     "description": "The draw's 1-based position within its batch.",
@@ -1276,6 +1328,28 @@
                 "behavior": {
                     "description": "The Y of the statement, meaning what the thing does.",
                     "type": "string"
+                },
+                "machine": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/StateMachine"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "What the idea computes. Required of new ideas; absent on ideas recorded before machines were required."
+                },
+                "machine_check": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/MachineCheck"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The machinist's check of the machine."
                 },
                 "rationale": {
                     "description": "The Z of the statement, meaning why the idea works or matters, as a real reason rather than a restatement.",
@@ -1514,6 +1588,132 @@
                 "mutation_kind"
             ],
             "title": "LineageLink",
+            "type": "object"
+        },
+        "MachineCheck": {
+            "additionalProperties": false,
+            "description": "The machinist's answer on one machine: whether it passed, each fault found, and the model and tokens the check used.",
+            "properties": {
+                "machine_findings": {
+                    "description": "Each fault the machinist found, empty when the machine passed.",
+                    "items": {
+                        "$ref": "#/$defs/MachineFinding"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "machine_passed": {
+                    "description": "Whether the machine passed; true exactly when there are no findings.",
+                    "type": "boolean"
+                },
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "usage": {
+                    "$ref": "#/$defs/Usage",
+                    "description": "Tokens consumed by the model calls this record accounts for."
+                }
+            },
+            "required": [
+                "machine_passed",
+                "model",
+                "usage"
+            ],
+            "title": "MachineCheck",
+            "type": "object"
+        },
+        "MachineFault": {
+            "description": "What the machinist found wrong with an idea's machine. A machine with any fault fails its check.",
+            "enum": [
+                "incoherent",
+                "not_load_bearing",
+                "trivial",
+                "human_executed",
+                "reskin",
+                "artifact_as_subject"
+            ],
+            "title": "MachineFault",
+            "type": "string"
+        },
+        "MachineFinding": {
+            "additionalProperties": false,
+            "description": "One fault the machinist found in a machine, in one sentence.",
+            "properties": {
+                "fault": {
+                    "$ref": "#/$defs/MachineFault",
+                    "description": "Which fault the finding names."
+                },
+                "finding": {
+                    "description": "The fault in this machine, in one sentence.",
+                    "examples": [
+                        "The drum is still a ring counter of memorial frames; only the drawing changed."
+                    ],
+                    "type": "string"
+                }
+            },
+            "required": [
+                "fault",
+                "finding"
+            ],
+            "title": "MachineFinding",
+            "type": "object"
+        },
+        "MachineSignal": {
+            "additionalProperties": false,
+            "description": "One input or output of an idea's machine: its name, and where it comes from (a sensor, a performer, a clock, a die) or what it drives.",
+            "properties": {
+                "meaning": {
+                    "description": "What a state is in the piece, where an input comes from, or what an output drives.",
+                    "examples": [
+                        "a dancer's distance from the drum, read by an ultrasonic sensor"
+                    ],
+                    "type": "string"
+                },
+                "signal_name": {
+                    "description": "The signal's name, unique among the machine's inputs and outputs.",
+                    "examples": [
+                        "distance"
+                    ],
+                    "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "signal_name",
+                "meaning"
+            ],
+            "title": "MachineSignal",
+            "type": "object"
+        },
+        "MachineState": {
+            "additionalProperties": false,
+            "description": "One state of an idea's machine, with what it means in the piece.",
+            "properties": {
+                "meaning": {
+                    "description": "What a state is in the piece, where an input comes from, or what an output drives.",
+                    "examples": [
+                        "a dancer's distance from the drum, read by an ultrasonic sensor"
+                    ],
+                    "type": "string"
+                },
+                "state_name": {
+                    "description": "The state's name, unique among the machine's states.",
+                    "examples": [
+                        "strip_2_frame_5"
+                    ],
+                    "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "state_name",
+                "meaning"
+            ],
+            "title": "MachineState",
             "type": "object"
         },
         "MutationKind": {
@@ -1820,7 +2020,8 @@
                 "taste_critic",
                 "advocate",
                 "judge",
-                "mutator"
+                "mutator",
+                "machinist"
             ],
             "title": "RoleName",
             "type": "string"
@@ -2453,6 +2654,73 @@
             "title": "SourceRecord",
             "type": "object"
         },
+        "StateMachine": {
+            "additionalProperties": false,
+            "description": "What an idea computes: the substrate that runs it, its states, the inputs that move it and the outputs it drives. A primitive machine counts; a person following rules does not.",
+            "properties": {
+                "initial_state": {
+                    "description": "The state the machine starts in; one of its states.",
+                    "examples": [
+                        "idle"
+                    ],
+                    "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                    "type": "string"
+                },
+                "inputs": {
+                    "description": "What moves the machine, 1 to 12, each saying where it comes from.",
+                    "items": {
+                        "$ref": "#/$defs/MachineSignal"
+                    },
+                    "maxItems": 12,
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "outputs": {
+                    "description": "What the machine drives, 1 to 12, each saying what it drives.",
+                    "items": {
+                        "$ref": "#/$defs/MachineSignal"
+                    },
+                    "maxItems": 12,
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "states": {
+                    "description": "The machine's states, 2 to 16.",
+                    "items": {
+                        "$ref": "#/$defs/MachineState"
+                    },
+                    "maxItems": 16,
+                    "minItems": 2,
+                    "type": "array"
+                },
+                "substrate": {
+                    "description": "What carries out the machine's transitions, mechanical, electrical or software.",
+                    "examples": [
+                        "an RP2040 reading a capacitive strip"
+                    ],
+                    "type": "string"
+                },
+                "transitions": {
+                    "description": "The machine's moves, at most one per state and input, at most 48.",
+                    "items": {
+                        "$ref": "#/$defs/Transition"
+                    },
+                    "maxItems": 48,
+                    "minItems": 1,
+                    "type": "array"
+                }
+            },
+            "required": [
+                "substrate",
+                "states",
+                "initial_state",
+                "inputs",
+                "outputs",
+                "transitions"
+            ],
+            "title": "StateMachine",
+            "type": "object"
+        },
         "StopReason": {
             "description": "Why a debate run stopped before or after finishing.",
             "enum": [
@@ -2542,6 +2810,59 @@
                 "max_comparisons"
             ],
             "title": "Tournament",
+            "type": "object"
+        },
+        "Transition": {
+            "additionalProperties": false,
+            "description": "One move of an idea's machine: from a state, on an input, to a state, with the outputs it emits.",
+            "properties": {
+                "emits": {
+                    "description": "The outputs the transition emits, possibly none.",
+                    "examples": [
+                        [
+                            "frame_flash"
+                        ]
+                    ],
+                    "items": {
+                        "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "from_state": {
+                    "description": "The state the transition leaves.",
+                    "examples": [
+                        "idle"
+                    ],
+                    "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                    "type": "string"
+                },
+                "on_input": {
+                    "description": "The input that fires the transition.",
+                    "examples": [
+                        "rotation"
+                    ],
+                    "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                    "type": "string"
+                },
+                "to_state": {
+                    "description": "The state the transition enters.",
+                    "examples": [
+                        "frame_2"
+                    ],
+                    "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "from_state",
+                "on_input",
+                "to_state"
+            ],
+            "title": "Transition",
             "type": "object"
         },
         "Usage": {

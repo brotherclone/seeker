@@ -20,9 +20,10 @@ def test_mutator_loads_with_the_generators_voice() -> None:
     assert "Reworking" in mutator.system_prompt and "Card swap" in mutator.system_prompt
 
 
-def test_generator_file_still_matches_round_one() -> None:
-    """Round-1 generations pin the generator's digest; adding the mutator must not change it."""
+def test_generator_file_no_longer_matches_round_one() -> None:
+    """require-idea-machine changed the generator's prompt on purpose, so a round-1 generation
+    can't be resumed with it: the role-digest check refuses."""
     import yaml
 
     record = yaml.safe_load((PROMPTS.parent / "generations" / "2026-11-04-round-1-literal.yaml").read_text())
-    assert LoadedRole.load(PROMPTS / "generator.yaml").digest == record["role_digest"]
+    assert LoadedRole.load(PROMPTS / "generator.yaml").digest != record["role_digest"]

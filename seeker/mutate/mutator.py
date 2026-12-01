@@ -5,12 +5,13 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from seeker.config import PriceTable
-from seeker.generate.draft import DraftProblem, IdeaDraft
-from seeker.generate.generator import MAX_ATTEMPTS, ResumeMismatch, UnpricedModel
+from seeker.generate.attempts import DraftAttempts, RejectedDraft
+from seeker.generate.errors import ResumeMismatch, UnpricedModel
+from seeker.generate.machinist import Machinist
 from seeker.generate.prompt import SystemPrompt
 from seeker.generate.record import GenerationSink
 from seeker.generate.role_file import LoadedRole
-from seeker.models import LanguageModel, ModelCallFailed, ModelRequest, RetryContext
+from seeker.models import LanguageModel
 from seeker.mutate.plan import MutationPlan, PlannedIdea
 from seeker.mutate.prompt import MutationPrompt
 from seeker.ontology import (
@@ -38,16 +39,19 @@ class IdeaMutator:
         model: LanguageModel,
         deck_set: DeckSet,
         prices: PriceTable,
+        machinist: Machinist,
         budget_usd: float | None = None,
     ) -> None:
         if prices.price_for(role.role.model) is None:
             raise UnpricedModel(role.role.model)
+        machinist.check_independent_of(role)
         self.role = role
         self.model = model
         self.deck_set = deck_set
         self.prices = prices
+        self.machinist = machinist
         self.budget_usd = budget_usd
-        self.output = IdeaDraft.output_spec()
+        self.rejected: tuple[RejectedDraft, ...] = ()
 
     def reached(self, current: Generation) -> bool:
         """Whether the generation's recorded spend has reached the budget."""
@@ -69,6 +73,7 @@ class IdeaMutator:
         current = record or self._empty(plan, reading, git_commit)
         current = current.model_copy(update={"stop_reason": None})
         system = self.system(reading)
+        attempts = DraftAttempts(self.role, self.model, self.machinist, reading)
         for entry in plan.entries:
             if current.idea_at(entry.position) is not None:
                 continue
@@ -80,7 +85,8 @@ class IdeaMutator:
                     if sink is not None:
                         sink.save(current)
                     return current
-                outcome = self._one(entry, system, self.taken(entry, plan, current))
+                outcome = self._one(attempts, entry, system, self.taken(entry, plan, current))
+                self.rejected = tuple(attempts.rejected)
             current = self._with(current, outcome)
             if sink is not None:
                 sink.save(current)
@@ -94,41 +100,21 @@ class IdeaMutator:
         )
 
     @staticmethod
-    def taken(entry: PlannedIdea, plan: MutationPlan, current: Generation) -> tuple[str, ...]:
-        """Statements of this parent's earlier reworkings already written."""
+    def taken(entry: PlannedIdea, plan: MutationPlan, current: Generation) -> tuple[Idea, ...]:
+        """This parent's earlier reworkings already written."""
         found = (current.idea_at(sibling.position) for sibling in plan.siblings_before(entry))
-        return tuple(idea.statement for idea in found if idea is not None)
+        return tuple(idea for idea in found if idea is not None)
 
     # -- one child ---------------------------------------------------------------------
 
-    def _one(self, entry: PlannedIdea, system: str, taken: tuple[str, ...]) -> Idea | GenerationFailure:
+    def _one(
+        self, attempts: DraftAttempts, entry: PlannedIdea, system: str, taken: tuple[Idea, ...]
+    ) -> Idea | GenerationFailure:
         prompt = MutationPrompt(entry, self.deck_set, taken).render()
-        spent = Usage.zero()
-        retry: RetryContext | None = None
-        problems: tuple[DraftProblem, ...] = ()
-        for _attempt in range(MAX_ATTEMPTS):
-            request = ModelRequest(
-                model=self.role.role.model,
-                system=system,
-                prompt=prompt,
-                output=self.output,
-                max_tokens=self.role.role.max_output_tokens,
-                effort=self.role.role.effort,
-                retry=retry,
-            )
-            try:
-                reply = self.model.reply(request)
-            except ModelCallFailed as exc:
-                return GenerationFailure(position=entry.position, reason=f"model call failed: {exc}", usage=spent)
-            spent = spent + reply.usage
-            draft, problems = IdeaDraft.parse(reply.output_json)
-            if draft is not None:
-                problems = draft.problems_for(entry.draw)
-                if not problems:
-                    return draft.to_idea(entry.position, spent).model_copy(update={"lineage": entry.lineage})
-            retry = RetryContext(previous_output=reply.output_json, feedback=DraftProblem.feedback(problems))
-        reason = "; ".join(str(problem) for problem in problems)
-        return GenerationFailure(position=entry.position, reason=f"invalid after retry: {reason}", usage=spent)
+        outcome = attempts.one(entry.position, entry.draw, system, prompt)
+        if isinstance(outcome, Idea):
+            return outcome.model_copy(update={"lineage": entry.lineage})
+        return outcome
 
     # -- records -----------------------------------------------------------------------
 
@@ -139,11 +125,13 @@ class IdeaMutator:
             role_name=self.role.role.role_name,
             model=self.role.role.model,
             role_digest=self.role.digest,
+            check_role_digest=self.machinist.digest,
             git_commit=git_commit,
             generated_at=datetime.now(timezone.utc),
             usage=Usage.zero(),
             estimated_cost_usd=0.0,
             mutation=plan.origin,
+            retired_parents=plan.retired,
         )
 
     def _with(self, current: Generation, outcome: Idea | GenerationFailure) -> Generation:
@@ -156,15 +144,15 @@ class IdeaMutator:
         ideas = tuple(sorted(ideas, key=lambda idea: idea.position))
         failures = tuple(sorted(failures, key=lambda failure: failure.position))
         total = Usage.total(tuple(r.usage for r in (*ideas, *failures)))
-        return Generation.model_validate(
+        updated = Generation.model_validate(
             {
                 **current.model_dump(),
                 "ideas": [i.model_dump() for i in ideas],
                 "failures": [f.model_dump() for f in failures],
                 "usage": total.model_dump(),
-                "estimated_cost_usd": round(self.prices.cost(self.role.role.model, total), 6),
             }
         )
+        return updated.model_copy(update={"estimated_cost_usd": self.prices.generation_cost(updated)})
 
     def _check_resume(self, record: Generation, plan: MutationPlan, reading: Reading) -> None:
         recorded = record.mutation
@@ -176,6 +164,7 @@ class IdeaMutator:
             ("deck-set digest", record.draw_batch.deck_set_digest[:12], plan.deck_set_digest[:12]),
             ("reading", record.reading.value, reading.value),
             ("role digest", record.role_digest[:12], self.role.digest[:12]),
+            ("machinist digest", (record.check_role_digest or "none")[:12], self.machinist.digest[:12]),
             ("model", str(record.model), str(self.role.role.model)),
         )
         for field, was, now in checks:

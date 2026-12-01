@@ -100,3 +100,37 @@ def test_tie_or_outside_choice_is_rejected() -> None:
 def test_failed_comparison_record() -> None:
     failed = JudgmentDraft.failed(PAIR, "claude-sonnet-5-5", USAGE)
     assert failed.failed and failed.verdicts == ()
+
+
+# -- require-idea-machine 5.3: the judge sees each final machine, never the machinist -------
+
+
+def test_the_judge_sees_both_machines_and_nothing_of_the_machinist() -> None:
+    from seeker.ontology import IdeaRevision, MachineCheck, MachineFinding
+    from tests.machine_fixtures import CHECK_CALL, machine, machinist_role
+
+    a, b = entrant(3), entrant(7)
+    unrevised = a.model_copy(update={"idea": a.idea.model_copy(update={"machine": machine()})})
+    revised_machine = machine().model_copy(update={"substrate": "a Raspberry Pi reading a piezo disc"})
+    check = MachineCheck(machine_passed=True, model="claude-sonnet-5-5", usage=CHECK_CALL)
+    revision = IdeaRevision(
+        statement=b.idea.statement, subject=b.idea.subject, behavior=b.idea.behavior, rationale=b.idea.rationale,
+        machine=revised_machine, machine_check=check,
+    )
+    defense = b.debate.defense.model_copy(update={"outcome": DefenseOutcome.REVISED, "revision": revision})
+    revised = b.model_copy(
+        update={
+            "idea": b.idea.model_copy(update={"machine": machine()}),
+            "debate": b.debate.model_copy(update={"defense": defense}),
+        }
+    )
+    text = JudgePrompt(PAIR, unrevised, revised, 7).render()
+    assert "Substrate: a stepper-driven drum" in text and "Substrate: a Raspberry Pi reading a piezo disc" in text
+    persona = machinist_role().role.persona[:60]
+    assert "machinist" not in text.lower() and persona not in text and "machine_passed" not in text
+    rejected = MachineFinding(fault="reskin", finding="Unique finding text that must not leak.")
+    assert rejected.finding not in text
+
+
+def test_an_older_entrant_has_no_machine() -> None:
+    assert render().count("- machine: none (recorded before ideas had machines)") == 2

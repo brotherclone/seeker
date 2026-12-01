@@ -23,7 +23,18 @@ from seeker.generate import (
     UnpricedModel,
 )
 from seeker.models import ModelCallFailed, ModelReply, ScriptedModel
-from seeker.ontology import DeckSet, Draw, DrawBatch, Reading, Usage
+from seeker.generate.machinist import MACHINIST_ANSWER_INVALID, Machinist, MachinistRoleError
+from seeker.ontology import DeckSet, Draw, DrawBatch, MachineFault, Reading, Usage
+from tests.machine_fixtures import (
+    CHECK_CALL,
+    MACHINIST_PATH,
+    MachinistModel,
+    check_reply,
+    contradictory_reply,
+    machine_body,
+    machinist,
+    machinist_role,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 ROLE_PATH = ROOT / "prompts" / "generator.yaml"
@@ -50,19 +61,28 @@ def role() -> LoadedRole:
     return LoadedRole.load(ROLE_PATH)
 
 
-def answer(draw: Draw, statement: str | None = None, cards: tuple[str, ...] | None = None) -> ModelReply:
+def answer(
+    draw: Draw, statement: str | None = None, cards: tuple[str, ...] | None = None, machine: dict | None = None
+) -> ModelReply:
     body = {
         "statement": statement or f"A thing for draw {draw.position} that hums because paper is a speaker.",
         "subject": "a thing",
         "behavior": "hums",
         "rationale": "paper is a speaker",
         "card_readings": [{"card": c, "interpretation": f"read {c}"} for c in (cards or draw.drawn_cards)],
+        "machine": machine or machine_body(),
     }
     return ModelReply(output_json=json.dumps(body), usage=CALL)
 
 
-def generator(role: LoadedRole, model: ScriptedModel, deck_set: DeckSet, config: SeekerConfig) -> IdeaGenerator:
-    return IdeaGenerator(role, model, deck_set, config.prices)
+def generator(
+    role: LoadedRole,
+    model: ScriptedModel,
+    deck_set: DeckSet,
+    config: SeekerConfig,
+    checks: MachinistModel | None = None,
+) -> IdeaGenerator:
+    return IdeaGenerator(role, model, deck_set, config.prices, machinist(deck_set, config, checks))
 
 
 # --- 4.1 role file ---------------------------------------------------------------
@@ -173,8 +193,11 @@ def test_twelve_ideas(role, config, deck_set, batch) -> None:
     assert [i.position for i in result.ideas] == list(range(1, 13))
     assert result.failures == () and result.reading is Reading.LITERAL
     assert result.usage == Usage.total(tuple(i.usage for i in result.ideas))
-    price = config.prices.price_for("claude-opus-5-5")
-    assert result.estimated_cost_usd == pytest.approx(price.cost(result.usage))
+    assert all(i.usage == CALL + CHECK_CALL for i in result.ideas)
+    assert all(i.machine is not None and i.machine_check.machine_passed for i in result.ideas)
+    opus, sonnet = config.prices.price_for("claude-opus-5-5"), config.prices.price_for("claude-sonnet-5-5")
+    expected = 12 * (opus.cost(CALL) + sonnet.cost(CHECK_CALL))
+    assert result.estimated_cost_usd == pytest.approx(expected)
     assert all(r.output.name == "idea_draft" for r in model.requests)
 
 
@@ -183,7 +206,7 @@ def test_recovers_on_retry_and_counts_both_calls(role, config, deck_set, batch) 
     replies = (answer(first, statement="Two. Sentences."), *(answer(d) for d in batch.draws))
     model = ScriptedModel(replies)
     result = generator(role, model, deck_set, config).generate(batch)
-    assert result.idea_at(1).usage == CALL + CALL
+    assert result.idea_at(1).usage == CALL + CALL + CHECK_CALL
     retry = model.requests[1].retry
     assert retry is not None and "one sentence" in retry.feedback
     assert retry.previous_output == replies[0].output_json
@@ -199,7 +222,7 @@ def test_double_failure_is_recorded_and_the_batch_continues(role, config, deck_s
     result = generator(role, ScriptedModel(tuple(replies)), deck_set, config).generate(batch)
     (failure,) = result.failures
     assert failure.position == 4 and "one sentence" in failure.reason
-    assert failure.usage == CALL + CALL
+    assert failure.usage == CALL + CALL and failure.machine_check is None
     assert [i.position for i in result.ideas] == [p for p in range(1, 13) if p != 4]
     assert result.usage == Usage.total(tuple(r.usage for r in (*result.ideas, *result.failures)))
 
@@ -216,7 +239,7 @@ def test_unpriced_model_makes_no_calls(role, config, deck_set, tmp_path) -> None
     path.write_text(text)
     model = ScriptedModel(())
     with pytest.raises(UnpricedModel, match="claude-unpriced-9"):
-        IdeaGenerator(LoadedRole.load(path), model, deck_set, config.prices)
+        IdeaGenerator(LoadedRole.load(path), model, deck_set, config.prices, machinist(deck_set, config))
     assert model.requests == []
 
 
@@ -302,3 +325,150 @@ def test_search_tool_without_searches_is_refused(tmp_path: Path) -> None:
     with pytest.raises(RoleFileError) as exc:
         LoadedRole.load(broken)
     assert str(broken) in str(exc.value) and "search_tool" in str(exc.value)
+
+
+# --- require-idea-machine 3.1-3.4: the machine and the machinist ----------------------------
+
+
+def test_no_machine_is_invalid_naming_machine(batch: DrawBatch) -> None:
+    body = json.loads(answer(batch.draws[0]).output_json)
+    del body["machine"]
+    draft, problems = IdeaDraft.parse(json.dumps(body))
+    assert draft is None and [p.field for p in problems] == ["machine"]
+
+
+def test_machine_problems_join_the_draft_problems(batch: DrawBatch) -> None:
+    draw = batch.draws[0]
+    broken = machine_body()
+    broken["transitions"][0]["emits"] = ["strobe"]
+    draft = IdeaDraft.model_validate_json(answer(draw, machine=broken).output_json)
+    (problem,) = draft.problems_for(draw)
+    assert problem.field == "machine.transitions" and "strobe" in problem.message
+
+
+def test_local_machine_problems_use_the_retry_and_skip_the_machinist(role, config, deck_set, batch) -> None:
+    first = batch.draws[0]
+    broken = machine_body()
+    broken["states"].append({"state_name": "fade", "meaning": "dimming"})
+    model = ScriptedModel((answer(first, machine=broken), *(answer(d) for d in batch.draws)))
+    checks = MachinistModel()
+    result = generator(role, model, deck_set, config, checks).generate(batch)
+    assert "unreachable from strip_a_frame_1: fade" in model.requests[1].retry.feedback
+    assert len(checks.requests) == 12 and result.idea_at(1).usage == CALL + CALL + CHECK_CALL
+
+
+def test_the_machinist_sees_the_idea_the_cards_and_the_reading(role, config, deck_set, batch) -> None:
+    checks = MachinistModel()
+    generator(role, ScriptedModel(tuple(answer(d) for d in batch.draws)), deck_set, config, checks).generate(
+        batch, Reading.LOOSE
+    )
+    request = checks.requests[0]
+    draw = batch.draws[0]
+    assert request.model == "claude-sonnet-5-5" and request.output.name == "machine_check"
+    assert "A thing for draw 1 that hums" in request.prompt and "Y (behavior): hums" in request.prompt
+    assert "strip_a_frame_1 --distance--> strip_b_frame_1 / frame" in request.prompt
+    for card_id in draw.drawn_cards:
+        card = deck_set.card(card_id)
+        assert f"(id: {card.id})" in request.prompt and (not card.note or card.note in request.prompt)
+    assert "Reading: loose." in request.system and machinist_role().role.guidance_for(Reading.LOOSE).strip() in request.system
+
+
+def test_rejected_machine_recovered_on_retry(role, config, deck_set, batch) -> None:
+    first = batch.draws[0]
+    model = ScriptedModel((answer(first), *(answer(d) for d in batch.draws)))
+    checks = MachinistModel((check_reply(("reskin", "The ring counter is unchanged.")),))
+    made = generator(role, model, deck_set, config, checks)
+    result = made.generate(batch)
+    retry = model.requests[1].retry
+    assert retry is not None and "reskin: The ring counter is unchanged." in retry.feedback
+    idea = result.idea_at(1)
+    assert idea.machine_check.machine_passed and idea.machine_check.usage == CHECK_CALL + CHECK_CALL
+    assert idea.usage == CALL + CALL + CHECK_CALL + CHECK_CALL
+    assert [d.position for d in made.rejected] == [1] and made.rejected[0].findings[0].fault is MachineFault.RESKIN
+
+
+def test_rejected_twice_keeps_the_second_check(role, config, deck_set, batch) -> None:
+    replies = []
+    for draw in batch.draws:
+        replies += [answer(draw)] * (2 if draw.position == 6 else 1)
+    reskin = check_reply(("reskin", "Same ring counter."))
+    human = check_reply(("human_executed", "Sidesmen crank it."))
+    checks = MachinistModel((*[check_reply()] * 5, reskin, human))
+    result = generator(role, ScriptedModel(tuple(replies)), deck_set, config, checks).generate(batch)
+    (failure,) = result.failures
+    assert failure.position == 6 and failure.reason.startswith("machine rejected after retry: human_executed")
+    assert failure.machine_check.machine_findings[0].fault is MachineFault.HUMAN_EXECUTED
+    assert failure.machine_check.usage == CHECK_CALL + CHECK_CALL
+    assert [i.position for i in result.ideas] == [p for p in range(1, 13) if p != 6]
+    opus, sonnet = config.prices.price_for("claude-opus-5-5"), config.prices.price_for("claude-sonnet-5-5")
+    assert result.estimated_cost_usd == pytest.approx(13 * opus.cost(CALL) + 13 * sonnet.cost(CHECK_CALL))
+
+
+def test_contradictory_answers_fail_the_check(role, config, deck_set, batch) -> None:
+    checks = MachinistModel((contradictory_reply(), contradictory_reply()))
+    one = DrawBatch(seed=batch.seed, deck_set_digest=batch.deck_set_digest, draws=batch.draws[:1])
+    result = generator(role, ScriptedModel((answer(batch.draws[0]),)), deck_set, config, checks).generate(one)
+    (failure,) = result.failures
+    assert failure.reason == MACHINIST_ANSWER_INVALID and failure.usage == CALL + CHECK_CALL + CHECK_CALL
+    assert "exactly when" in checks.requests[1].retry.feedback
+
+
+def test_one_contradictory_answer_is_retried(role, config, deck_set, batch) -> None:
+    checks = MachinistModel((contradictory_reply(),))
+    one = DrawBatch(seed=batch.seed, deck_set_digest=batch.deck_set_digest, draws=batch.draws[:1])
+    result = generator(role, ScriptedModel((answer(batch.draws[0]),)), deck_set, config, checks).generate(one)
+    assert result.ideas[0].machine_check.usage == CHECK_CALL + CHECK_CALL
+
+
+def test_generation_pins_the_machinist_digest(role, config, deck_set, batch) -> None:
+    result = generator(role, ScriptedModel(tuple(answer(d) for d in batch.draws)), deck_set, config).generate(batch)
+    assert result.check_role_digest == machinist_role().digest
+
+
+def test_machinist_change_refuses_a_resume(role, config, deck_set, batch, tmp_path) -> None:
+    one = DrawBatch(seed=batch.seed, deck_set_digest=batch.deck_set_digest, draws=batch.draws[:1])
+    record = generator(role, ScriptedModel((answer(batch.draws[0]),)), deck_set, config).generate(one)
+    edited = tmp_path / "machinist.yaml"
+    edited.write_text(MACHINIST_PATH.read_text() + "# tweak\n")
+    changed = Machinist(LoadedRole.load(edited), MachinistModel(), deck_set, config.prices)
+    with pytest.raises(ResumeMismatch, match="machinist digest"):
+        IdeaGenerator(role, ScriptedModel(()), deck_set, config.prices, changed).generate(
+            batch, record=record.model_copy(update={"draw_batch": batch})
+        )
+
+
+def test_machinist_role_loads() -> None:
+    loaded = machinist_role().role
+    assert loaded.role_name == "machinist" and loaded.max_searches == 0
+    assert {g.reading for g in loaded.reading_guidance} == set(Reading)
+    text = " ".join(loaded.system_prompt.split())
+    for case in ("ring counter", "wavetable", "Kriegsspiel umpire", "is not load-bearing", "is trivial"):
+        assert case in text
+
+
+def test_unpriced_machinist_makes_no_calls(config, deck_set, tmp_path) -> None:
+    path = tmp_path / "machinist.yaml"
+    path.write_text(MACHINIST_PATH.read_text().replace("model: claude-sonnet-5-5", "model: claude-unpriced-9"))
+    checks = MachinistModel()
+    with pytest.raises(UnpricedModel, match="claude-unpriced-9"):
+        Machinist(LoadedRole.load(path), checks, deck_set, config.prices)
+    assert checks.requests == []
+
+
+def test_machinist_may_not_be_the_generator_again(role, config, deck_set, tmp_path) -> None:
+    path = tmp_path / "machinist.yaml"
+    text = MACHINIST_PATH.read_text().replace("model: claude-sonnet-5-5", "model: claude-opus-5-5")
+    persona_start, persona_end = text.index("persona: >-"), text.index("system_prompt:")
+    generator_text = ROLE_PATH.read_text()
+    generator_persona = generator_text[generator_text.index("persona: >-") : generator_text.index("system_prompt:")]
+    path.write_text(text[:persona_start] + generator_persona + text[persona_end:])
+    twin = Machinist(LoadedRole.load(path), MachinistModel(), deck_set, config.prices)
+    with pytest.raises(MachinistRoleError, match="both its model and its persona"):
+        IdeaGenerator(role, ScriptedModel(()), deck_set, config.prices, twin)
+
+
+def test_literal_prompt_names_the_rule_and_the_mechanism(role: LoadedRole) -> None:
+    system = SystemPrompt(role.role, Reading.LITERAL).render()
+    assert "It is never the idea's subject" in system
+    assert "Oramics is an optical waveform drawn on film and read by a photocell" in system
+    assert role.role.max_output_tokens == 6000

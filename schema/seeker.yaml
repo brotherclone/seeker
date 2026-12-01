@@ -94,6 +94,17 @@ types:
     examples:
       - value: 5085562a1b2c3d4e5f60718293a4b5c6d7e8f90a
 
+  MachineName:
+    typeof: string
+    uri: seeker:MachineName
+    description: >-
+      The name of a state, input or output in an idea's machine: lower snake
+      case, starting with a letter, at most 40 characters.
+    pattern: "^[a-z][a-z0-9_]{0,39}$"
+    examples:
+      - value: strip_select
+      - value: frame_3
+
   WorkId:
     typeof: string
     uri: seeker:WorkId
@@ -182,6 +193,8 @@ enums:
         description: Compares two debated ideas blind and picks a winner on each axis.
       mutator:
         description: Breeds new ideas from a debated survivor, by reworking it or swapping one of its cards.
+      machinist:
+        description: Checks that an idea's machine computes, carries the idea, and grows rather than reskins its source.
 
   WorkKind:
     description: >-
@@ -235,6 +248,8 @@ enums:
         description: The reason (the Z) is false, circular or does not matter.
       card_reading:
         description: One card was read in a way the idea does not earn.
+      machine:
+        description: The idea's state machine fails, cannot be built, or does not do what the idea says.
       constraint:
         description: The idea does not satisfy its constraint card.
   Severity:
@@ -329,6 +344,32 @@ enums:
         description: Another scheduled run held the lock; nothing ran.
       failed:
         description: The trigger stopped on an error, which it records.
+  MachineFault:
+    description: >-
+      What the machinist found wrong with an idea's machine. A machine with
+      any fault fails its check.
+    permissible_values:
+      incoherent:
+        description: The transitions do not do what the states, inputs and outputs say.
+      not_load_bearing:
+        description: >-
+          The idea's behavior does not come from the machine, so removing the
+          machine leaves the idea unchanged.
+      trivial:
+        description: The machine is a single switch or a fixed sequence that no input changes.
+      human_executed:
+        description: >-
+          A person carries out the transitions by following rules. People may
+          supply inputs, but a mechanical, electrical or software machine must
+          run the transitions.
+      reskin:
+        description: >-
+          The machine is a source mechanism's own state machine, usually a
+          card's, with only its meanings renamed.
+      artifact_as_subject:
+        description: >-
+          The idea's subject is a historical-artifact card itself, rebuilt,
+          re-staged, screened or performed.
   RoundStatus:
     description: >-
       Where one round of a lineage stands, as read from its records. Inferred,
@@ -1647,6 +1688,156 @@ slots:
     slot_uri: seeker:exportedAt
     description: When the export was written.
 
+  machine:
+    range: StateMachine
+    inlined: true
+    slot_uri: seeker:machine
+    description: >-
+      What the idea computes. Required of new ideas; absent on ideas recorded
+      before machines were required.
+  machine_check:
+    range: MachineCheck
+    inlined: true
+    slot_uri: seeker:machineCheck
+    description: The machinist's check of the machine.
+  substrate:
+    range: string
+    required: true
+    slot_uri: seeker:substrate
+    description: What carries out the machine's transitions, mechanical, electrical or software.
+    examples:
+      - value: an RP2040 reading a capacitive strip
+  states:
+    range: MachineState
+    multivalued: true
+    inlined_as_list: true
+    required: true
+    minimum_cardinality: 2
+    maximum_cardinality: 16
+    slot_uri: seeker:states
+    description: The machine's states, 2 to 16.
+  initial_state:
+    range: MachineName
+    required: true
+    slot_uri: seeker:initialState
+    description: The state the machine starts in; one of its states.
+    examples:
+      - value: idle
+  inputs:
+    range: MachineSignal
+    multivalued: true
+    inlined_as_list: true
+    required: true
+    minimum_cardinality: 1
+    maximum_cardinality: 12
+    slot_uri: seeker:inputs
+    description: What moves the machine, 1 to 12, each saying where it comes from.
+  outputs:
+    range: MachineSignal
+    multivalued: true
+    inlined_as_list: true
+    required: true
+    minimum_cardinality: 1
+    maximum_cardinality: 12
+    slot_uri: seeker:outputs
+    description: What the machine drives, 1 to 12, each saying what it drives.
+  transitions:
+    range: Transition
+    multivalued: true
+    inlined_as_list: true
+    required: true
+    minimum_cardinality: 1
+    maximum_cardinality: 48
+    slot_uri: seeker:transitions
+    description: The machine's moves, at most one per state and input, at most 48.
+  state_name:
+    range: MachineName
+    required: true
+    slot_uri: seeker:stateName
+    description: The state's name, unique among the machine's states.
+    examples:
+      - value: strip_2_frame_5
+  signal_name:
+    range: MachineName
+    required: true
+    slot_uri: seeker:signalName
+    description: The signal's name, unique among the machine's inputs and outputs.
+    examples:
+      - value: distance
+  meaning:
+    range: string
+    required: true
+    slot_uri: seeker:meaning
+    description: >-
+      What a state is in the piece, where an input comes from, or what an
+      output drives.
+    examples:
+      - value: a dancer's distance from the drum, read by an ultrasonic sensor
+  from_state:
+    range: MachineName
+    required: true
+    slot_uri: seeker:fromState
+    description: The state the transition leaves.
+    examples:
+      - value: idle
+  on_input:
+    range: MachineName
+    required: true
+    slot_uri: seeker:onInput
+    description: The input that fires the transition.
+    examples:
+      - value: rotation
+  to_state:
+    range: MachineName
+    required: true
+    slot_uri: seeker:toState
+    description: The state the transition enters.
+    examples:
+      - value: frame_2
+  emits:
+    range: MachineName
+    multivalued: true
+    slot_uri: seeker:emits
+    description: The outputs the transition emits, possibly none.
+    examples:
+      - value: frame_flash
+  machine_passed:
+    range: boolean
+    required: true
+    slot_uri: seeker:machinePassed
+    description: Whether the machine passed; true exactly when there are no findings.
+  machine_findings:
+    range: MachineFinding
+    multivalued: true
+    inlined_as_list: true
+    slot_uri: seeker:machineFindings
+    description: Each fault the machinist found, empty when the machine passed.
+  fault:
+    range: MachineFault
+    required: true
+    slot_uri: seeker:fault
+    description: Which fault the finding names.
+  finding:
+    range: string
+    required: true
+    slot_uri: seeker:finding
+    description: The fault in this machine, in one sentence.
+    examples:
+      - value: The drum is still a ring counter of memorial frames; only the drawing changed.
+  check_role_digest:
+    range: Sha256Digest
+    slot_uri: seeker:checkRoleDigest
+    description: >-
+      SHA-256 of the machinist's role file, pinned beside the generator's or
+      mutator's. Absent on generations made before machines were required.
+  retired_parents:
+    range: integer
+    multivalued: true
+    slot_uri: seeker:retiredParents
+    description: >-
+      Positions, in the parent debate run, of survivors not carried because
+      they have no machine. Their children are still made.
+
 classes:
   Card:
     class_uri: seeker:Card
@@ -1738,6 +1929,8 @@ classes:
       - card_readings
       - usage
       - lineage
+      - machine
+      - machine_check
   GenerationFailure:
     class_uri: seeker:GenerationFailure
     description: >-
@@ -1746,6 +1939,7 @@ classes:
       - position
       - reason
       - usage
+      - machine_check
   ReadingGuidance:
     class_uri: seeker:ReadingGuidance
     description: The prompt text a role uses for one Reading setting.
@@ -1788,6 +1982,8 @@ classes:
       - estimated_cost_usd
       - mutation
       - stop_reason
+      - check_role_digest
+      - retired_parents
   Citation:
     class_uri: seeker:Citation
     description: >-
@@ -1833,6 +2029,8 @@ classes:
       - subject
       - behavior
       - rationale
+      - machine
+      - machine_check
   Defense:
     class_uri: seeker:Defense
     description: >-
@@ -2221,3 +2419,56 @@ classes:
         description: The repository commit the export ran from, when known.
       head_round:
         description: The round of the lineage head the export starts from.
+  StateMachine:
+    class_uri: seeker:StateMachine
+    description: >-
+      What an idea computes: the substrate that runs it, its states, the
+      inputs that move it and the outputs it drives. A primitive machine
+      counts; a person following rules does not.
+    slots:
+      - substrate
+      - states
+      - initial_state
+      - inputs
+      - outputs
+      - transitions
+  MachineState:
+    class_uri: seeker:MachineState
+    description: One state of an idea's machine, with what it means in the piece.
+    slots:
+      - state_name
+      - meaning
+  MachineSignal:
+    class_uri: seeker:MachineSignal
+    description: >-
+      One input or output of an idea's machine: its name, and where it comes
+      from (a sensor, a performer, a clock, a die) or what it drives.
+    slots:
+      - signal_name
+      - meaning
+  Transition:
+    class_uri: seeker:Transition
+    description: >-
+      One move of an idea's machine: from a state, on an input, to a state,
+      with the outputs it emits.
+    slots:
+      - from_state
+      - on_input
+      - to_state
+      - emits
+  MachineCheck:
+    class_uri: seeker:MachineCheck
+    description: >-
+      The machinist's answer on one machine: whether it passed, each fault
+      found, and the model and tokens the check used.
+    slots:
+      - machine_passed
+      - machine_findings
+      - model
+      - usage
+  MachineFinding:
+    class_uri: seeker:MachineFinding
+    description: One fault the machinist found in a machine, in one sentence.
+    slots:
+      - fault
+      - finding

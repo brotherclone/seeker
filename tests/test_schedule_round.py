@@ -17,6 +17,7 @@ from seeker.schedule.round import RoundRunner
 from test_debate_cli import judgment
 from test_debate_runner import one_round
 from tests.schedule_fixtures import workspace
+from tests.machine_fixtures import check_reply
 from tests.test_generator import CALL, answer
 
 TODAY = date(2026, 11, 25)
@@ -35,14 +36,15 @@ def load(tmp_path: Path) -> SeekerConfig:
 
 
 def children(config: SeekerConfig, start: int = 0) -> tuple:
+    """Each child's mutator answer, then the machinist's pass: the round shares one model."""
     head = LineageRecords(config).head()
     plan = MutationJob(config, head.path).plan
-    return tuple(answer(e.draw) for e in plan.children[start:])
+    return tuple(reply for e in plan.children[start:] for reply in (answer(e.draw), check_reply()))
 
 
 def whole_round(config: SeekerConfig) -> ScriptedModel:
-    # 12 children plus round 3's carried Kriegsspiel requiem, whose round-2 prior art was never checked.
-    return ScriptedModel(children(config) + one_round() * 13 + tuple(judgment() for _ in range(JUDGMENTS)))
+    # 12 children; round 3's survivors have no machines, so they are retired, not carried.
+    return ScriptedModel(children(config) + one_round() * 12 + tuple(judgment() for _ in range(JUDGMENTS)))
 
 
 def test_a_full_round_writes_three_files(tmp_path: Path) -> None:
@@ -109,7 +111,7 @@ def test_cap_reached_during_mutation(tmp_path: Path) -> None:
     assert len(model.requests) == 4
     assert GenerationFile(result.generation).read().stop_reason is StopReason.BUDGET
 
-    resumed = ScriptedModel(children(config, start=4) + one_round() * 13 + tuple(judgment() for _ in range(JUDGMENTS)))
+    resumed = ScriptedModel(children(config, start=4) + one_round() * 12 + tuple(judgment() for _ in range(JUDGMENTS)))
     again = RoundRunner(config, resumed, TODAY).advance(LineageRecords(config).state(), 5.0)
     assert again.outcome is ScheduleOutcome.ADVANCED
     assert GenerationFile(again.generation).read().stop_reason is None

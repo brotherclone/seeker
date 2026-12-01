@@ -184,3 +184,30 @@ def test_round_two_says_search_was_not_recorded() -> None:
     text = SurvivorReport(run, generation, DECKS, CONFIG.prices).render()
     assert "Prior-art search: search outcomes were not recorded for this run." in text
     assert "*Search:" not in text
+
+
+# -- require-idea-machine 5.4: the report shows each survivor's machine ---------------------
+
+
+def test_survivor_with_a_machine(round_one) -> None:
+    from tests.machine_fixtures import machine
+
+    run, generation = round_one
+    top = run.tournament.survivors[0]
+    debate = run.debate_at(top)
+    revision = debate.defense.revision.model_copy(update={"machine": machine()})
+    revised = debate.model_copy(update={"defense": debate.defense.model_copy(update={"revision": revision})})
+    run = run.model_copy(update={"debates": tuple(revised if d.position == top else d for d in run.debates)})
+    text = SurvivorReport(run, generation, DECKS, CONFIG.prices).render()
+    section = text.split(f"### 1. #{top}:")[1].split("### 2.")[0]
+    assert "- **Machine:** a stepper-driven drum with an RP2040 moving the slit, starting in `strip_a_frame_1`" in section
+    assert sum(1 for line in section.splitlines() if "--" in line and "-->" in line) == 6
+    assert "  strip_a_frame_1 --distance--> strip_b_frame_1 / frame" in section
+    assert "`distance`: a dancer's distance, from an ultrasonic sensor" in section
+    assert text.count("- **Machine:** none (recorded before ideas had machines)") == 2
+
+
+def test_older_run_marks_every_survivor_as_without_a_machine(round_one) -> None:
+    run, generation = round_one
+    text = SurvivorReport(run, generation, DECKS, CONFIG.prices).render()
+    assert text.count("- **Machine:** none (recorded before ideas had machines)") == len(run.tournament.survivors)

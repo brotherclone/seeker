@@ -25,6 +25,7 @@ from seeker.ontology import (
     ModelId,
     ScoreAxis,
     SeekerModel,
+    StateMachine,
     Usage,
 )
 
@@ -44,6 +45,12 @@ class Entrant(SeekerModel):
     def parts(self) -> tuple[str, str, str]:
         source = self.debate.defense.revision or self.idea
         return (source.subject, source.behavior, source.rationale)
+
+    @property
+    def final_machine(self) -> StateMachine | None:
+        """The machine the idea competes with: its revision's when it was revised."""
+        revision = self.debate.defense.revision
+        return revision.machine if revision is not None else self.idea.machine
 
 
 class BlindEntry:
@@ -66,6 +73,11 @@ class BlindEntry:
             "- card readings:",
         ]
         lines += [f"  - {r.card}: {r.interpretation}" for r in self.entrant.idea.card_readings]
+        machine = self.entrant.final_machine
+        if machine is None:
+            lines.append("- machine: none (recorded before ideas had machines)")
+        else:
+            lines += ["- machine:", *(f"    {line}" for line in machine.describe().splitlines())]
         for number, index in enumerate(self.order, start=1):
             critique = self.entrant.debate.critiques[index]
             lines += self._objection(number, critique)

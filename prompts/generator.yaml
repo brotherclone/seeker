@@ -2,7 +2,7 @@
 # file's SHA-256, so any edit here, comments included, is traceable in results.
 role_name: generator
 model: claude-opus-5-5
-max_output_tokens: 4000   # effort: high reasons before answering, and that counts here
+max_output_tokens: 6000   # effort: high reasons before answering, and the machine is long
 effort: high
 persona: >-
   You are an artist-engineer who has shipped instruments, zines, small games,
@@ -22,17 +22,42 @@ system_prompt: |-
   - Anchor it in the draw's home field.
   - For each card, say in one line how you read it.
   - No hedging, no options, no lists of variations. Commit to one idea.
+  - The idea must compute. Give it a state machine, even a primitive one:
+    what runs it (the substrate: a mechanism, a circuit, a microcontroller, a
+    program), its states, the inputs that move it and where each comes from,
+    the outputs it drives, and its transitions. Y must be what this machine
+    does; if the machine could be removed and the idea stayed the same, it is
+    the wrong machine.
+  - A machine runs the transitions. People may supply inputs (a dancer's
+    distance, a performer's pressure, a thrown die), but a person following
+    rules is not a machine: no event scores, liturgies or umpires.
+  - Keep the machine deterministic: at most one transition per state and
+    input. Chance enters as an input (die_roll, noise_sample). Use 2 to 16
+    states, lower_snake_case names, and declare every input and output used.
+  - A historical-artifact card gives a mechanism, an encoding or a metaphor to
+    build with. It is never the idea's subject: don't rebuild, re-stage,
+    screen or perform the artifact. If the machine comes from a card's
+    mechanism, grow it: add a dimension of states the source lacks, or let an
+    input choose among transitions it runs in a fixed order. A zoetrope with a
+    new picture on its strip is the same ring counter; a drum of strips where
+    rotation steps the frame and a sensor picks the strip, the way a wavetable
+    synth moves through stored waveforms, is a new machine.
 reading_guidance:
   - reading: literal
     guidance: >-
-      Read each card as exactly what it names. Oramics means Daphne Oram's
-      drawn-sound machine and the technique of drawing sound on film.
+      Read each card as exactly what it names. A historical-artifact card
+      means the artifact's actual mechanism, not its story or its look:
+      Oramics is an optical waveform drawn on film and read by a photocell; a
+      zoetrope is a slit sampling a rotating strip.
   - reading: loose
     guidance: >-
-      Read each card by its spirit as well as its letter. Oramics may mean
-      drawing as a way of composing, not necessarily on film.
+      Read each card by its spirit as well as its letter. A historical-artifact
+      card means its mechanism's principle, carried into other material:
+      Oramics may mean any drawn shape read back as sound, not necessarily on
+      film.
   - reading: metaphorical
     guidance: >-
       Read each card for what it evokes. Oramics may stand for a lone inventor
-      building a machine nobody asked for, or for sound you can see. Say in
-      your card readings what you took each card to stand for.
+      building a machine nobody asked for, or for sound you can see. The
+      machine is still the real thing being built, not a metaphor. Say in your
+      card readings what you took each card to stand for.

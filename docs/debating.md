@@ -30,7 +30,7 @@ The skeptic's gear list and the taste critic's persona are Gabe's own. Edit them
 ## Named failures
 
 Every critique names:
-- the part of the idea that fails: `subject`, `behavior`, `rationale`, `card_reading` (with the card) or `constraint`;
+- the part of the idea that fails: `subject`, `behavior`, `rationale`, `machine`, `card_reading` (with the card) or `constraint`;
 - a severity: `fatal`, `serious` or `minor`;
 - the failure, in one sentence.
 
@@ -38,10 +38,13 @@ These rules are checked in code:
 - **The failure is one sentence of 8 to 40 words.** "This might be hard to build" is too short to name anything.
 - **It says something the idea doesn't.** It is rejected when its content words overlap the statement's by 70% or more, or when it adds no word beyond the statement and the card names.
 - **A `card_reading` target names a card from the draw.**
+- **A `machine` target needs a machine.** An idea recorded before machines were required has none, and its critics are told so.
+
+Critics see the idea's machine: its substrate and every state, input, output and transition. They never see the machinist's check.
 
 A rejected answer is sent back once with the problems listed. A second failure is recorded as a `DebateFailure`.
 
-The advocate must answer every critique exactly once. If it concedes a `fatal` critique, it can't keep the idea as stated: it must revise or withdraw. A revision keeps the "a/an X that does Y because Z" form and the draw's three cards. It's checked by the generator's own sentence rules, and it may not name a card from outside the draw. A revised idea competes in its revised form, and the record keeps the original.
+The advocate must answer every critique exactly once. If it concedes a `fatal` critique, it can't keep the idea as stated: it must revise or withdraw. A revision keeps the "a/an X that does Y because Z" form and the draw's three cards. It's checked by the generator's own sentence rules, and it may not name a card from outside the draw. When the idea has a machine, the revision restates it in full, changed or not, and the machine is checked like a new idea's: locally, then by the machinist. A rejected machine uses the advocate's one retry; a second rejection is recorded as the advocate's `DebateFailure`. The passing `MachineCheck` is kept on the revision, and its tokens are priced at the machinist's model. A revised idea competes in its revised form, machine included, and the record keeps the original.
 
 ## The prosecutor: catalog first, then search
 
@@ -95,7 +98,7 @@ The works catalog is allowed to change, because the run's own captures change it
 ## The tournament and survivors
 
 - **Who competes.** Ideas whose debate ended `defended` or `revised`. Withdrawn ideas, and ideas whose advocate failed, sit out.
-- **Blind.** The judge sees two ideas labelled only A and B, each with its objections in a seeded shuffled order and the replies to them. Role names, models, personas and severities are stripped. Severities are self-reported, and the judge should read the arguments, not count labels.
+- **Blind.** The judge sees two ideas labelled only A and B, each with its final machine (or that it has none), its objections in a seeded shuffled order and the replies to them. Its feasibility axis weighs building the machine. Role names, models, personas and severities are stripped, and the machinist's findings never reach it. Severities are self-reported, and the judge should read the arguments, not count labels.
 - **Pairings.** A round robin while it fits in `tournament.max_comparisons`, which counts judge calls. Above that, every idea gets the same number of seeded opponents, with no pair repeated. The tournament seed sets the pairing, the A/B order and the objection order. It defaults to the generation's batch seed; set it with `--seed`.
 - **Both orders.** With `tournament.both_orders: true` (the default), each pair is judged twice, back to back: first in the seeded A/B order, then reversed. Each judgment is one Elo game, so a judge that prefers whichever idea is shown first can't decide the ratings. The default of 132 calls is round robin for 12 ideas; a 15-entrant round 2 gets 8 opponents each (120 calls). A run keeps the setting it started with, so the round-1 run (single order) still resumes as recorded.
 - **Ratings.** One Elo ladder per axis: novelty, feasibility and promise. Every idea starts at 1500 and K is 32. The axes are never blended. Ratings can be recomputed exactly from the stored comparisons. A failed comparison changes nothing.
@@ -104,7 +107,7 @@ The works catalog is allowed to change, because the run's own captures change it
 ## The report
 
 `seeker-debate report RUN` writes `reports/<run>.md` without calling any model. It holds:
-- each survivor, with its three ratings and its cards, its original statement if it was revised, and every critique with the advocate's reply and linked citations;
+- each survivor, with its three ratings and its cards, its original statement if it was revised, its final machine (substrate, one line per transition, and what each name means, or "none" for an idea from before machines), and every critique with the advocate's reply and linked citations;
 - a table of the rest, by promise;
 - for a mutated round, each idea's lineage (`reworking`, `card swap` or `carried`, with ↑, ↓ or = against its parent's promise rating; `carried #N, debated again` when the parent's prior art was unchecked, see `mutating.md`), and a section per parent listing its children;
 - the ideas that weren't ranked, and why;
