@@ -25,7 +25,7 @@
 
 - [ ] 4.1 Edit `prompts/mutator.yaml` as the generator; show the parent's machine and the critiques that targeted it in reworking prompts, and the first reworking's machine in the second's.
 - [ ] 4.2 Run children through the same checks and pin `check_role_digest`.
-- [ ] 4.3 Retire parents without a machine into `retired_parents`. Verify against round 4: 12 children, no carried parents, three retired.
+- [ ] 4.3 Retire parents without a machine into `retired_parents`. Verify against round 4 (committed): 12 children, no carried parents, three retired. Then dry-run mutation on round 6 in the schedule workspace and check that it plans 12 children and retires its three survivors.
 
 ## 5. Debate and tournament
 
@@ -43,4 +43,4 @@
 ## 7. Prove it
 
 - [ ] 7.1 Run a 12-draw scratch generation on the Mac and read it: how many drafts the machinist rejected and for what, and whether any zoetrope idea is a reskin.
-- [ ] 7.2 Let the next scheduled round run on the merged change and compare its survivors with round 4's.
+- [ ] 7.2 With Gabe's go-ahead, resume the paused schedule (`uv run seeker-schedule install`) after `workspace update` picks up the merged change. Compare round 7's survivors with round 6's.
