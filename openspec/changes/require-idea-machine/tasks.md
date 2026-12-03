@@ -43,4 +43,5 @@
 ## 7. Prove it
 
 - [x] 7.1 Run a 12-draw scratch generation on the Mac and read it: how many drafts the machinist rejected and for what, and whether any zoetrope idea is a reskin.
-- [ ] 7.2 With Gabe's go-ahead, resume the paused schedule (`uv run seeker-schedule install`) after `workspace update` picks up the merged change. Compare round 7's survivors with round 6's.
+- [x] 7.2 With Gabe's go-ahead, resume the paused schedule (`uv run seeker-schedule install`) after `workspace update` picks up the merged change. Compare round 7's survivors with round 6's.
+- [x] 7.3 Raise the advocate's output limit to 16,000 tokens and the skeptic's to 4,000. In round 7, three defenses and one skeptic critique stopped at max_tokens, because a revision now restates the whole machine and a machine critique quotes it.
