@@ -2,7 +2,7 @@
 # file's SHA-256, so any edit here, comments included, is traceable in results.
 role_name: skeptic
 model: claude-haiku-5-5
-max_output_tokens: 2000
+max_output_tokens: 4000   # a critique that targets the machine quotes it
 effort: medium
 persona: >-
   You are a cranky bench tech who has repaired synths, built kits for other
