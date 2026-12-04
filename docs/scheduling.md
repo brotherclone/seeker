@@ -23,15 +23,17 @@ When a schedule workspace is configured, `run`, `status`, `approve`, `discard` a
 
 ## One-time setup
 
-1. Put the API key in the login Keychain. `security` prompts for it, so it never lands in shell history:
-
-   ```
-   security add-generic-password -s seeker -a anthropic -w
-   ```
-
-   Seeker reads the key from `ANTHROPIC_API_KEY` first, then this Keychain item, then `.env`. It never appears in the plist, the logs, any record or any note.
+1. Log in to Claude Code once with `claude`, using your Claude account. The scheduled run calls `claude -p` on that login, not an API key (see [The model backend](generating.md#the-model-backend)). If the 02:00 run can't read the login from the Keychain, run `claude setup-token` and put `CLAUDE_CODE_OAUTH_TOKEN=...` in `.env`.
 2. Run `uv run seeker-schedule status` and check the head and the gate.
-3. Run `uv run seeker-schedule install`. Running it again after a config change rewrites and reloads the agent.
+3. Run `uv run seeker-schedule install`. It finds `claude` the same way a run does and puts its folder on the agent's `PATH`, so reinstall after moving Claude Code. Running it again after a config change rewrites and reloads the agent. No key or token is ever written into the plist.
+
+With `model_backend: api` instead, put the API key in the login Keychain. `security` prompts for it, so it never lands in shell history:
+
+```
+security add-generic-password -s seeker -a anthropic -w
+```
+
+Seeker reads the key from `ANTHROPIC_API_KEY` first, then this Keychain item, then `.env`. It never appears in the plist, the logs, any record or any note.
 
 ## What a trigger does
 

@@ -46,6 +46,10 @@ def isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.delenv("SEEKER_VAULT", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("SEEKER_CONFIG", raising=False)
+    claude = tmp_path / "claude-cli" / "claude"
+    claude.parent.mkdir()
+    claude.write_text("#!/bin/sh\n")
+    monkeypatch.setenv("CLAUDE_BIN", str(claude))
     monkeypatch.chdir(tmp_path)
 
 
@@ -76,10 +80,11 @@ def test_run_exits_zero_when_waiting_or_too_soon(config: Path, tmp_path: Path, c
     assert model.requests == []
 
 
-def test_run_exits_one_when_failed(config: Path, tmp_path: Path, capsys) -> None:
+def test_run_exits_one_when_failed(config: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
     assert command(tmp_path).run(["--config", str(config), "approve", ROUND_3]) == 0
+    monkeypatch.setenv("CLAUDE_BIN", str(tmp_path / "missing" / "claude"))
     assert command(tmp_path).run(["--config", str(config), "run"]) == 1
-    assert "no API key" in capsys.readouterr().err
+    assert "claude CLI was not found" in capsys.readouterr().err
 
 
 def advanced_record(tmp_path: Path, paths: tuple[str, ...], day: int = 24) -> Path:
@@ -215,10 +220,27 @@ def test_install_writes_and_loads_the_plist(config: Path, tmp_path: Path) -> Non
     assert plist["WorkingDirectory"] == str(tmp_path.resolve())
     assert plist["StartCalendarInterval"] == {"Hour": 2, "Minute": 0}
     assert plist["StandardOutPath"] == str(tmp_path / "logs" / "seeker-schedule.out.log")
-    assert plist["EnvironmentVariables"]["PATH"].startswith("/opt/tools/bin:")
+    assert plist["EnvironmentVariables"]["PATH"].startswith(f"/opt/tools/bin:{tmp_path / 'claude-cli'}:")
     assert "ANTHROPIC" not in path.read_text() and "sk-" not in path.read_text()
     assert ("bootstrap", "gui/501", str(path)) in launchctl.calls and launchctl.is_loaded
     assert (tmp_path / "logs").is_dir()
+
+
+def test_install_needs_the_claude_cli(config: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+    monkeypatch.setenv("CLAUDE_BIN", str(tmp_path / "missing" / "claude"))
+    assert command(tmp_path).run(["--config", str(config), "install"]) != 0
+    assert "claude CLI was not found" in capsys.readouterr().err
+    assert not (tmp_path / "agents" / f"{LABEL}.plist").exists()
+
+
+def test_the_api_backend_installs_without_the_claude_cli(
+    config: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CLAUDE_BIN", str(tmp_path / "missing" / "claude"))
+    config.write_text(config.read_text() + "model_backend: api\n")
+    assert command(tmp_path).run(["--config", str(config), "install"]) == 0
+    plist = plistlib.loads((tmp_path / "agents" / f"{LABEL}.plist").read_bytes())
+    assert "missing" not in plist["EnvironmentVariables"]["PATH"]
 
 
 def test_a_changed_config_changes_the_plist(config: Path, tmp_path: Path) -> None:

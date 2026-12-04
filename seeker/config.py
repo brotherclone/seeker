@@ -1,23 +1,29 @@
-"""Local configuration: where things live, what models cost, and the API key.
+"""Local configuration: where things live, what models cost, and how models are called.
 
 Everything location-dependent comes from ``seeker.yaml`` so a run can move
-(local Mac today, the cloud later) by changing config, not code. The API key
-is never read from ``seeker.yaml``: it comes from ``ANTHROPIC_API_KEY`` or a
-git-ignored ``.env`` beside it.
+(local Mac today, the cloud later) by changing config, not code. Models are
+called through ``claude -p`` on the Claude subscription by default
+(``model_backend: claude-cli``). The API is used only when ``seeker.yaml`` says
+``model_backend: api``; an API key in the environment never chooses it. The API
+key is never read from ``seeker.yaml``: it comes from ``ANTHROPIC_API_KEY``, the
+Keychain or a git-ignored ``.env`` beside it.
 """
 
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from datetime import date
+from enum import StrEnum
 from pathlib import Path
 from typing import ClassVar
 
 import yaml
 from pydantic import ConfigDict, Field, SecretStr, ValidationError, field_validator
 
+from seeker.models import AnthropicModel, ClaudeCli, ClaudeCliModel, LanguageModel
 from seeker.ontology import Generation, ModelId, SeekerModel, Usage
 
 CONFIG_NAME = "seeker.yaml"
@@ -29,6 +35,14 @@ PER_MILLION = 1_000_000
 FORBIDDEN_KEYS = ("api_key", "anthropic_api_key")
 KEYCHAIN_SERVICE = "seeker"
 KEYCHAIN_ACCOUNT = "anthropic"
+CLAUDE_BIN_ENV = "CLAUDE_BIN"
+OAUTH_TOKEN_ENV = "CLAUDE_CODE_OAUTH_TOKEN"
+CLAUDE_FALLBACKS = (
+    Path("~/.local/bin/claude"),
+    Path("~/.claude/local/claude"),
+    Path("/opt/homebrew/bin/claude"),
+    Path("/usr/local/bin/claude"),
+)
 
 
 class ConfigError(Exception):
@@ -41,6 +55,14 @@ class MissingApiKey(ConfigError):
             f"no API key: set {KEY_ENV} in the environment, store it in the macOS Keychain "
             f"(security add-generic-password -s {KEYCHAIN_SERVICE} -a {KEYCHAIN_ACCOUNT} -w), "
             f"or add {KEY_ENV}=... to {env_file} (git-ignored)"
+        )
+
+
+class ClaudeNotFound(ConfigError):
+    def __init__(self, env_file: Path) -> None:
+        super().__init__(
+            f"the claude CLI was not found: install Claude Code, or set {CLAUDE_BIN_ENV}=/path/to/claude in "
+            f"{env_file} (git-ignored) or claude_cli.binary in seeker.yaml"
         )
 
 
@@ -249,13 +271,36 @@ class ScheduleConfig(SeekerModel):
     )
 
 
+class ModelBackend(StrEnum):
+    """How Seeker calls Claude."""
+
+    CLAUDE_CLI = "claude-cli"
+    API = "api"
+
+
+class ClaudeCliConfig(SeekerModel):
+    """How the ``claude -p`` backend finds and runs the Claude Code CLI."""
+
+    model_config = ConfigDict(title="ClaudeCliConfig")
+
+    binary: Path | None = Field(
+        default=None,
+        description=(
+            f"The claude executable. {CLAUDE_BIN_ENV} in the environment or .env wins; unset looks on PATH, "
+            "then in the usual install folders."
+        ),
+    )
+    timeout_seconds: int = Field(default=1800, ge=30, description="A call still running after this is stopped.")
+
+
 class SeekerConfig(SeekerModel):
     """The parsed seeker.yaml, with paths resolved against the file's folder."""
 
     model_config = ConfigDict(title="SeekerConfig")
 
     SECTIONS: ClassVar[tuple[str, ...]] = (
-        "paths", "prices", "vault_folders", "budget_usd", "tournament", "mutation", "schedule"
+        "paths", "prices", "vault_folders", "budget_usd", "tournament", "mutation", "schedule",
+        "model_backend", "claude_cli",
     )
 
     root: Path = Field(description="Folder holding seeker.yaml; relative paths resolve against it.")
@@ -268,6 +313,14 @@ class SeekerConfig(SeekerModel):
     tournament: TournamentConfig = Field(default_factory=TournamentConfig)
     mutation: MutationConfig = Field(default_factory=MutationConfig)
     schedule: ScheduleConfig = Field(default_factory=ScheduleConfig)
+    model_backend: ModelBackend = Field(
+        default=ModelBackend.CLAUDE_CLI,
+        description=(
+            "claude-cli runs every call through `claude -p` on the Claude subscription; api bills "
+            "ANTHROPIC_API_KEY. Only this setting chooses the API, never the key's presence."
+        ),
+    )
+    claude_cli: ClaudeCliConfig = Field(default_factory=ClaudeCliConfig)
 
     @classmethod
     def find(cls, start: Path | None = None) -> Path:
@@ -319,12 +372,39 @@ class SeekerConfig(SeekerModel):
         return self.root / ".env"
 
     def api_key(self) -> SecretStr:
-        """The API key from the environment, else the macOS Keychain, else .env; raises MissingApiKey."""
+        """The API key from the environment, else the macOS Keychain, else .env; raises MissingApiKey.
+        Read only by the api backend."""
         value = os.environ.get(KEY_ENV) or Keychain().get() or DotEnv(self.env_file).get(KEY_ENV)
         if not value:
             raise MissingApiKey(self.env_file)
         return SecretStr(value)
 
+
+    def claude_binary(self) -> Path:
+        """The claude executable from $CLAUDE_BIN, else CLAUDE_BIN in .env, else claude_cli.binary,
+        else PATH, else the usual install folders. Raises ClaudeNotFound."""
+        named = os.environ.get(CLAUDE_BIN_ENV) or DotEnv(self.env_file).get(CLAUDE_BIN_ENV)
+        if named:
+            path = Path(named).expanduser()
+        elif self.claude_cli.binary is not None:
+            path = self.claude_cli.binary.expanduser()
+        else:
+            found = shutil.which("claude")
+            candidates = (Path(found),) if found else ()
+            candidates += tuple(fallback.expanduser() for fallback in CLAUDE_FALLBACKS)
+            path = next((candidate for candidate in candidates if candidate.is_file()), Path("claude"))
+        path = path if path.is_absolute() else (self.root / path).resolve()
+        if not path.is_file():
+            raise ClaudeNotFound(self.env_file)
+        return path
+
+    def language_model(self) -> LanguageModel:
+        """The model every role calls: ``claude -p`` on the subscription unless model_backend is api.
+        Raises ClaudeNotFound, or MissingApiKey for the api backend, before any call is made."""
+        if self.model_backend is ModelBackend.API:
+            return AnthropicModel(api_key=self.api_key())
+        token = DotEnv(self.env_file).get(OAUTH_TOKEN_ENV)
+        return ClaudeCliModel(ClaudeCli(self.claude_binary(), self.claude_cli.timeout_seconds, oauth_token=token))
 
     def schedule_workspace(self) -> Path | None:
         """The schedule workspace from $SEEKER_SCHEDULE_WORKSPACE, else the same key in .env, else

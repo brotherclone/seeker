@@ -1,5 +1,7 @@
 # Seeker local configuration. Paths are relative to this file; ~ is expanded.
-# The API key never goes here: set ANTHROPIC_API_KEY or put it in .env (git-ignored).
+# Model calls run through `claude -p` on your Claude subscription by default.
+# The API key never goes here: set ANTHROPIC_API_KEY or put it in .env (git-ignored),
+# and it is only used when model_backend is api.
 paths:
   decks: decks
   batches: batches
@@ -39,8 +41,24 @@ prices:
     - {model: claude-sonnet-5-5, input: 2.00, output: 10.00, cache_read: 0.10, cache_write: 2.50}
     - {model: claude-haiku-5-5,  input: 0.10, output: 0.50,  cache_read: 0.01, cache_write: 0.125}
 
-# A run stops cleanly once its estimated spend reaches this, in US dollars.
+# A run stops cleanly once its estimated spend reaches this, in US dollars. On the
+# claude-cli backend nothing is billed per token, but the cap still limits how much
+# of the subscription's usage one run can take, at these list prices.
 budget_usd: 5.00
+
+# How Seeker calls Claude.
+# - claude-cli (default): `claude -p` on the Claude subscription you are logged in to.
+#   ANTHROPIC_API_KEY is removed from its environment, and a call that would still
+#   bill an API key is stopped before it is sent.
+# - api: the Messages API, billed to ANTHROPIC_API_KEY. Only this setting picks it;
+#   having a key set never does.
+model_backend: claude-cli
+
+# Where the claude-cli backend finds Claude Code. CLAUDE_BIN in .env or the
+# environment wins; unset looks on PATH, then ~/.local/bin and Homebrew.
+claude_cli:
+  binary: null
+  timeout_seconds: 1800
 
 # Debate tournament: the most judge calls one run schedules. With both_orders,
 # every pair is judged twice (A/B, then B/A), so 132 = round robin for 12.

@@ -114,14 +114,14 @@ def test_a_dead_process_leaves_the_lock_free(config: SeekerConfig) -> None:
 # -- failures -----------------------------------------------------------------------------
 
 
-def test_missing_key_is_recorded_as_failed(config: SeekerConfig) -> None:
+def test_missing_claude_is_recorded_as_failed(config: SeekerConfig) -> None:
     sign_off(config)
     record = Scheduler(config).trigger(NOW)
     assert record.schedule_outcome is ScheduleOutcome.FAILED
-    assert "no API key" in record.failure_message and record.head_round == 3
+    assert "claude CLI was not found" in record.failure_message and record.head_round == 3
     assert RunLog(config.paths.runs).last() == record
     (note,) = notes(config)
-    assert "failed" in note.name and "no API key" in note.read_text()
+    assert "failed" in note.name and "claude CLI was not found" in note.read_text()
 
 
 def test_two_heads_are_recorded_as_failed(config: SeekerConfig) -> None:

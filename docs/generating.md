@@ -76,6 +76,15 @@ Prices are data, so update them there when they change. A role whose model has n
 
 A 12-draw batch on Opus was estimated at around $0.15 before machines; the machine roughly doubles the generator's answer, and the machinist adds one Sonnet call per idea (two when it rejects).
 
-## The API key
+## The model backend
 
-Set `ANTHROPIC_API_KEY`, or put `ANTHROPIC_API_KEY=...` in `.env` next to `seeker.yaml`. That file is git-ignored. Never put the key in `seeker.yaml`: the config refuses it.
+Every role calls Claude through `claude -p` on the Claude subscription you are logged in to (`model_backend: claude-cli`, the default). Install Claude Code and run `claude` once to log in with your Claude account. Each call is one headless process run in an empty temporary folder, with no settings, plugins, hooks, MCP servers or saved session, and no tools except web search for the prosecutor. The answer shape is passed with `--json-schema`, the role's effort with `--effort`, and its output limit as `CLAUDE_CODE_MAX_OUTPUT_TOKENS`.
+
+Claude Code bills an API key in preference to your login whenever one reaches it. So `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` and the Bedrock, Vertex and Foundry switches are removed from the process's environment, and if Claude Code still reports an API key (for example a Claude Code login to a Console account), the call is stopped before its request is sent and fails with `ApiKeyInUse`.
+
+- **Finding `claude`:** `CLAUDE_BIN` in the environment or `.env`, else `claude_cli.binary` in `seeker.yaml`, else `PATH`, else `~/.local/bin`, `~/.claude/local` and Homebrew.
+- **Logging in without the Keychain:** put `CLAUDE_CODE_OAUTH_TOKEN=...` from `claude setup-token` in `.env`. It is passed to the process only.
+- **Cost:** recorded usage and `estimated_cost_usd` are still priced from the table in `seeker.yaml`, now counting every model call the process made, the web search's own included. Nothing is billed per token, but `budget_usd` still caps how much of the subscription one run uses.
+- **Differences from the API:** the search tool version (`search_tool`) can't be chosen, since Claude Code picks its own, and `max_searches` is not a hard limit: the prosecutor's call gets a turn limit of its searches plus four. A retry sends the rejected answer and the feedback after the prompt in one message.
+
+To bill the API on purpose, set `model_backend: api`. Then set `ANTHROPIC_API_KEY`, or put `ANTHROPIC_API_KEY=...` in `.env` next to `seeker.yaml` (git-ignored), or in the Keychain. Never put the key in `seeker.yaml`: the config refuses it.

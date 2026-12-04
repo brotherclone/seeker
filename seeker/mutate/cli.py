@@ -18,7 +18,7 @@ from seeker.generate.cli import GenerateCommand
 from seeker.generate.machinist import MachinistRoleError
 from seeker.generate.provenance import GitRepo
 from seeker.generate.role_file import LoadedRole, RoleFileError
-from seeker.models import AnthropicModel, LanguageModel
+from seeker.models import LanguageModel
 from seeker.mutate.job import MutationJob
 from seeker.mutate.plan import MutationError, MutationPlan, PlannedIdea
 from seeker.mutate.prompt import MutationPrompt
@@ -28,7 +28,7 @@ from seeker.ontology import DeckSet, Generation, MutationKind, Reading, StopReas
 
 class MutateCommand:
     """The ``seeker-mutate`` command line. ``model`` can be injected (tests);
-    otherwise the real Anthropic model is built, which needs an API key."""
+    otherwise the configured model is built (claude -p by default)."""
 
     def __init__(self, model: LanguageModel | None = None, machinist_model: LanguageModel | None = None) -> None:
         self.model = model
@@ -62,7 +62,7 @@ class MutateCommand:
             plan = job.plan
             if args.dry_run:
                 return self._dry_run(plan, job.role, job.check_role, job.deck_set, job.reading)
-            model = self.model or AnthropicModel(api_key=config.api_key())
+            model = self.model or config.language_model()
             budget = args.budget if args.budget is not None else config.budget_usd
             sink = GenerationFile(args.out or self._scratch(config, job.parent.label, plan))
             if sink.exists():
