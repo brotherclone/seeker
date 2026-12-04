@@ -66,6 +66,11 @@ class ClaudeNotFound(ConfigError):
         )
 
 
+class ClaudeNotExecutable(ConfigError):
+    def __init__(self, path: Path) -> None:
+        super().__init__(f"the claude CLI at {path} is not executable: fix its permissions or point {CLAUDE_BIN_ENV} at another")
+
+
 class VaultNotConfigured(ConfigError):
     def __init__(self, env_file: Path) -> None:
         super().__init__(
@@ -382,7 +387,8 @@ class SeekerConfig(SeekerModel):
 
     def claude_binary(self) -> Path:
         """The claude executable from $CLAUDE_BIN, else CLAUDE_BIN in .env, else claude_cli.binary,
-        else PATH, else the usual install folders. Raises ClaudeNotFound."""
+        else PATH, else the usual install folders. Raises ClaudeNotFound, or ClaudeNotExecutable for a
+        named file that can't be run."""
         named = os.environ.get(CLAUDE_BIN_ENV) or DotEnv(self.env_file).get(CLAUDE_BIN_ENV)
         if named:
             path = Path(named).expanduser()
@@ -392,11 +398,17 @@ class SeekerConfig(SeekerModel):
             found = shutil.which("claude")
             candidates = (Path(found),) if found else ()
             candidates += tuple(fallback.expanduser() for fallback in CLAUDE_FALLBACKS)
-            path = next((candidate for candidate in candidates if candidate.is_file()), Path("claude"))
+            path = next((candidate for candidate in candidates if self._runnable(candidate)), Path("claude"))
         path = path if path.is_absolute() else (self.root / path).resolve()
         if not path.is_file():
             raise ClaudeNotFound(self.env_file)
+        if not self._runnable(path):
+            raise ClaudeNotExecutable(path)
         return path
+
+    @staticmethod
+    def _runnable(path: Path) -> bool:
+        return path.is_file() and os.access(path, os.X_OK)
 
     def language_model(self) -> LanguageModel:
         """The model every role calls: ``claude -p`` on the subscription unless model_backend is api.

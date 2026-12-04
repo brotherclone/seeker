@@ -49,6 +49,7 @@ def isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     claude = tmp_path / "claude-cli" / "claude"
     claude.parent.mkdir()
     claude.write_text("#!/bin/sh\n")
+    claude.chmod(0o755)
     monkeypatch.setenv("CLAUDE_BIN", str(claude))
     monkeypatch.chdir(tmp_path)
 

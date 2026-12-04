@@ -9,7 +9,13 @@ from pathlib import Path
 
 import pytest
 
-from seeker.config import ClaudeNotFound, MissingApiKey, ModelBackend, SeekerConfig
+from seeker.config import (
+    ClaudeNotExecutable,
+    ClaudeNotFound,
+    MissingApiKey,
+    ModelBackend,
+    SeekerConfig,
+)
 from seeker.models import (
     AnthropicModel,
     ApiKeyInUse,
@@ -322,6 +328,15 @@ def test_claude_binary_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setenv("PATH", str(tmp_path / "bin") + os.pathsep + os.environ["PATH"])
     (tmp_path / ".env").unlink()
     assert config_at(tmp_path).claude_binary() == configured
+
+
+def test_a_named_claude_must_be_executable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    plain = tmp_path / "claude"
+    plain.write_text("#!/bin/sh\n", encoding="utf-8")
+    plain.chmod(0o644)
+    monkeypatch.setenv("CLAUDE_BIN", str(plain))
+    with pytest.raises(ClaudeNotExecutable, match="not executable"):
+        config_at(tmp_path).claude_binary()
 
 
 @pytest.mark.skipif(os.environ.get("SEEKER_LIVE") != "1", reason="live claude -p smoke test; set SEEKER_LIVE=1")
