@@ -47,6 +47,7 @@ Each trigger works through these checks in order, and stops at the first that ap
 | A round is in progress (a generation already mutated from the head) | resumes it under a fresh cap, whatever the cadence | yes | yes |
 | The head is at a review point with no sign-off | `awaiting_review` | none | yes |
 | The last `advanced` round ended less than `cadence_days` ago, less 12 hours | `too_soon` | none | no |
+| A note in the vault's works folder has a problem (checked only when the trigger is about to resume or start a round) | `failed`, naming every note, slot and value | none | yes |
 | Otherwise | mutates, debates and reports: `advanced`, or `budget` if the cap stops it | yes | yes |
 
 Any error is recorded as `failed` with its message, the vault note says why, and the command exits 1.
@@ -85,6 +86,12 @@ All of these come from `seeker.yaml`, so moving a run is a config change.
 | The schedule workspace | `SEEKER_SCHEDULE_WORKSPACE` in `.env`, else `schedule.workspace` | unset (the repo root) | — |
 
 With a workspace configured, every folder above is the workspace's own.
+
+**The works preflight.** Before it builds the model, a trigger that is about to resume or start a round loads the works folder against the decks, the same check as `seeker-works validate`. One bad note fails the trigger at $0.00, before mutation spends anything. (On 2026-12-02 two clipped notes with `kind: Installation` and `kind: RPG` failed round 7 only at the debate, after $2.79 of mutation. Case and `WorkKind` aliases are now read leniently, see `docs/works.md`, but a value matching nothing still fails.) The record, `status` and the vault note list each problem, for example `The Floating Cinema.md: kind: 'zine-ish': …`. To go on:
+1. Fix the named notes, and check with `uv run seeker-works validate`.
+2. Wait for the next trigger, or run `uv run seeker-schedule run`. An in-progress round is untouched by the failure and resumes; a round that was due starts.
+
+Triggers that skip (`awaiting_review`, `too_soon`) never read the works folder.
 
 The job never commits, branches or pushes. `status` lists the uncommitted round outputs, so they can go onto a `feature/` branch at review time, as gitflow requires (see [Committing a review's rounds](#committing-a-reviews-rounds)).
 

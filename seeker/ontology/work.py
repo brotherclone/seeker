@@ -17,16 +17,56 @@ class WorkKind(DescribedStrEnum):
     """What sort of thing a captured work is. Coarse on purpose: the cards a
     work links say what it is about, the kind says what form it takes."""
 
-    PIECE = "piece", "A finished artwork, composition or comic not better described by another kind."
-    RECORDING = "recording", "A released or archived audio or video recording."
-    INSTRUMENT = "instrument", "A musical instrument or sound-making machine, built or designed."
-    SOFTWARE = "software", "A program, plugin, tool or code library."
-    GAME = "game", "A board, card, tabletop or electronic game."
-    PUBLICATION = "publication", "A book, zine, magazine, album booklet or other edition."
-    PERFORMANCE = "performance", "A live performance, concert or happening."
-    INSTALLATION = "installation", "A site-specific or gallery installation."
-    PAPER = "paper", "A research paper, thesis or technical report."
-    PRODUCT = "product", "A commercial device or kit."
+    PIECE = (
+        "piece",
+        "A finished artwork, composition or comic not better described by another kind.",
+        ("artwork", "artwork piece", "composition", "comic"),
+    )
+    RECORDING = (
+        "recording",
+        "A released or archived audio or video recording.",
+        ("album", "record", "track", "video"),
+    )
+    INSTRUMENT = (
+        "instrument",
+        "A musical instrument or sound-making machine, built or designed.",
+        ("synth", "synthesizer"),
+    )
+    SOFTWARE = (
+        "software",
+        "A program, plugin, tool or code library.",
+        ("app", "plugin", "tool", "library", "code"),
+    )
+    GAME = (
+        "game",
+        "A board, card, tabletop or electronic game.",
+        ("rpg", "ttrpg", "tabletop", "board game", "card game", "video game"),
+    )
+    PUBLICATION = (
+        "publication",
+        "A book, zine, magazine, album booklet or other edition.",
+        ("book", "zine", "magazine"),
+    )
+    PERFORMANCE = (
+        "performance",
+        "A live performance, concert or happening.",
+        ("concert", "happening", "show"),
+    )
+    INSTALLATION = (
+        "installation",
+        "A site-specific or gallery installation.",
+        ("exhibition", "sculpture"),
+    )
+    PAPER = (
+        "paper",
+        "A research paper, thesis or technical report.",
+        ("thesis", "report", "article"),
+    )
+    PRODUCT = (
+        "product",
+        "A commercial device or kit.",
+        ("kit", "device"),
+    )
     OTHER = "other", "Anything else; the capture default until refined by hand."
 
 
@@ -35,7 +75,10 @@ class CaptureSource(DescribedStrEnum):
     apart from ones agents found or imported in bulk."""
 
     GABE = "gabe", "Captured by hand, usually with the Web Clipper template."
-    PROSECUTOR = "prosecutor", "Found by the prior-art prosecutor during a debate and cached."
+    PROSECUTOR = (
+        "prosecutor",
+        "Found by the prior-art prosecutor during a debate and cached.",
+    )
     IMPORT = "import", "Imported in bulk from another catalog."
 
 
@@ -143,7 +186,9 @@ class Work(SeekerModel):
         for card in self.cards:
             if card in seen:
                 raise PydanticCustomError(
-                    "repeated_card", "card '{card}' is linked more than once", {"card": str(card)}
+                    "repeated_card",
+                    "card '{card}' is linked more than once",
+                    {"card": str(card)},
                 )
             seen.add(card)
         return self

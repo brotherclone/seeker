@@ -1,6 +1,7 @@
 """The Obsidian Web Clipper template matches the Work ontology."""
 
 import json
+import re
 from pathlib import Path
 
 from seeker.config import VaultFolders
@@ -34,8 +35,25 @@ def test_path_is_the_default_works_folder() -> None:
 def test_fixed_values_are_valid_enum_values() -> None:
     fixed = {prop["name"]: prop["value"] for prop in properties()}
     assert fixed["type"] == "work"
-    assert WorkKind(fixed["kind"]) is WorkKind.OTHER
     assert CaptureSource(fixed["captured_by"]) is CaptureSource.GABE
+
+
+KIND_PROMPT = re.compile(r'^\{\{"(?P<prompt>[^"]+)"(?P<filters>(\|[a-z_]+)+)\}\}$')
+
+
+def test_kind_is_an_interpreter_prompt_over_exactly_the_work_kinds() -> None:
+    kind = next(prop["value"] for prop in properties() if prop["name"] == "kind")
+    match = KIND_PROMPT.match(kind)
+    assert match, kind
+    assert match["filters"].split("|")[1:] == ["lower", "trim"]
+    prompt = match["prompt"]
+    listed = prompt.split(":", 1)[1].split("?", 1)[0]
+    named = [word.strip() for word in listed.split(",")]
+    assert named == [member.value for member in WorkKind]
+    # No alias of any kind is offered as an answer, and each value appears once in the list.
+    words = set(re.findall(r"[a-z]+", listed))
+    assert not words & {alias for member in WorkKind for alias in member.aliases}
+    assert "other if unsure" in prompt
 
 
 def test_a_freshly_clipped_note_validates(tmp_path: Path) -> None:

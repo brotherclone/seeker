@@ -203,24 +203,34 @@ enums:
     permissible_values:
       piece:
         description: A finished artwork, composition or comic not better described by another kind.
+        aliases: [artwork, artwork piece, composition, comic]
       recording:
         description: A released or archived audio or video recording.
+        aliases: [album, record, track, video]
       instrument:
         description: A musical instrument or sound-making machine, built or designed.
+        aliases: [synth, synthesizer]
       software:
         description: A program, plugin, tool or code library.
+        aliases: [app, plugin, tool, library, code]
       game:
         description: A board, card, tabletop or electronic game.
+        aliases: [rpg, ttrpg, tabletop, board game, card game, video game]
       publication:
         description: A book, zine, magazine, album booklet or other edition.
+        aliases: [book, zine, magazine]
       performance:
         description: A live performance, concert or happening.
+        aliases: [concert, happening, show]
       installation:
         description: A site-specific or gallery installation.
+        aliases: [exhibition, sculpture]
       paper:
         description: A research paper, thesis or technical report.
+        aliases: [thesis, report, article]
       product:
         description: A commercial device or kit.
+        aliases: [kit, device]
       other:
         description: Anything else; the capture default until refined by hand.
   CaptureSource:

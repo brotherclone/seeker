@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import ClassVar
+from typing import ClassVar, Self
 
 from pydantic import BaseModel, ConfigDict, GetCoreSchemaHandler, GetJsonSchemaHandler
 from pydantic.json_schema import JsonSchemaValue
@@ -72,12 +72,33 @@ class LinkMLString(str):
 class DescribedStrEnum(StrEnum):
     """Base for enums mirroring a LinkML enum. Members are declared as
     ``NAME = "value", "description"`` so every permissible value carries its
-    schema description."""
+    schema description, or ``NAME = "value", "description", ("alias", ...)``
+    when the permissible value declares LinkML ``aliases``.
+
+    Construction stays strict: ``Enum("Value")`` raises. ``from_text`` is the
+    one lenient lookup, for reading hand-written text such as note frontmatter."""
 
     description: str
+    aliases: tuple[str, ...]
 
-    def __new__(cls, value: str, description: str) -> DescribedStrEnum:
+    def __new__(
+        cls, value: str, description: str, aliases: tuple[str, ...] = ()
+    ) -> DescribedStrEnum:
         member = str.__new__(cls, value)
         member._value_ = value
         member.description = description
+        member.aliases = aliases
         return member
+
+    @classmethod
+    def from_text(cls, text: str) -> Self | None:
+        """The member whose value, or failing that whose alias, matches ``text``
+        ignoring letter case and surrounding whitespace; None when none does."""
+        folded = text.strip().casefold()
+        for member in cls:
+            if member.value.casefold() == folded:
+                return member
+        for member in cls:
+            if any(alias.casefold() == folded for alias in member.aliases):
+                return member
+        return None

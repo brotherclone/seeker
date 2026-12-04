@@ -14,7 +14,7 @@ from seeker.config import SeekerConfig
 from seeker.models import ScriptedModel
 from seeker.ontology import ReviewSignOff, ScheduledRun, ScheduleOutcome
 from seeker.schedule.cli import EXIT_STATUS
-from seeker.schedule.lineage import UnreadableRecord
+from seeker.schedule.lineage import LineageRecords, UnreadableRecord
 from seeker.schedule.log import RunLock, RunLog
 from seeker.schedule.trigger import Scheduler
 from seeker.view.exporter import ExportWritten, LineageExporter
@@ -22,6 +22,7 @@ from test_debate_cli import judgment
 from test_debate_runner import one_round
 from tests.schedule_fixtures import workspace
 from tests.test_schedule_round import JUDGMENTS, children
+from vault_fixtures import work_note
 
 NOW = datetime(2026, 11, 25, 2, 0).astimezone()
 ROUND_3 = "debates/2026-11-23-round-3-literal.yaml"
@@ -285,3 +286,54 @@ def test_too_soon_runs_no_export(config: SeekerConfig) -> None:
     record = Scheduler(config, ScriptedModel(())).trigger(NOW)
     assert record.schedule_outcome is ScheduleOutcome.TOO_SOON
     assert not config.paths.views.exists()
+
+
+# -- the works preflight (harden-work-capture 4.1) ----------------------------------------
+
+
+def bad_work(config: SeekerConfig, name: str = "The Floating Cinema", kind: str = "zine-ish") -> Path:
+    path = work_note(config.vault().works, name)
+    path.write_text(path.read_text().replace("kind: recording", f"kind: {kind}"))
+    return path
+
+
+def test_a_bad_note_fails_a_due_trigger_before_any_call(config: SeekerConfig) -> None:
+    sign_off(config)
+    advanced_at(config, NOW - timedelta(hours=46, minutes=50))
+    bad_work(config)
+    model = ScriptedModel(())
+    record = Scheduler(config, model).trigger(NOW)
+    assert record.schedule_outcome is ScheduleOutcome.FAILED
+    assert record.estimated_cost_usd == 0 and model.requests == [] and record.written_paths == ()
+    assert record.failure_message.startswith("WorksInvalid: 1 problem(s)")
+    assert "The Floating Cinema.md: kind: 'zine-ish'" in record.failure_message
+    assert generations(config) == [
+        "2026-11-04-round-1-literal.yaml", "2026-11-16-round-2-literal.yaml", "2026-11-23-round-3-literal.yaml",
+    ]
+
+
+def test_an_in_progress_round_waits_for_the_fix(tmp_path: Path) -> None:
+    config = SeekerConfig.load(workspace(tmp_path, rounds=4))
+    (config.root / "debates" / "2026-11-24-round-4-literal.yaml").unlink()
+    (config.root / "reports" / "2026-11-24-round-4-literal.md").unlink(missing_ok=True)
+    in_progress = config.root / "generations" / "2026-11-24-round-4-literal.yaml"
+    before = in_progress.read_bytes()
+    note = bad_work(config)
+    model = ScriptedModel(())
+    record = Scheduler(config, model).trigger(NOW)
+    assert record.schedule_outcome is ScheduleOutcome.FAILED and record.estimated_cost_usd == 0
+    assert "WorksInvalid" in record.failure_message and model.requests == []
+    assert in_progress.read_bytes() == before
+    assert LineageRecords(config).state().in_progress == in_progress
+
+    # Fixed, the next trigger gets past the preflight to the round (here, to the missing claude CLI).
+    note.write_text(note.read_text().replace("kind: zine-ish", "kind: Installation"))
+    again = Scheduler(config).trigger(NOW + timedelta(days=1))
+    assert again.schedule_outcome is ScheduleOutcome.FAILED and "claude CLI was not found" in again.failure_message
+    assert LineageRecords(config).state().in_progress == in_progress
+
+
+def test_a_trigger_awaiting_review_ignores_bad_notes(config: SeekerConfig) -> None:
+    bad_work(config)
+    record = Scheduler(config, ScriptedModel(())).trigger(NOW)
+    assert record.schedule_outcome is ScheduleOutcome.AWAITING_REVIEW and record.failure_message is None

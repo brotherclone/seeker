@@ -72,7 +72,7 @@ def test_problems_in_two_notes_are_reported_together(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("line", "replacement", "slot"),
     [
-        ("kind: recording", "kind: sculpture", "kind"),
+        ("kind: recording", "kind: zine-ish", "kind"),
         ("captured_on: 2026-11-05", "captured_on: soon", "captured_on"),
         ("type: work", "type: work\nurl: not a url", "url"),
     ],
@@ -131,3 +131,54 @@ class TestDigest:
 
     def test_empty_catalog_digest(self) -> None:
         assert len(WorkCatalog().digest) == 64
+
+
+def kind_note(folder: Path, kind: str, extra: str = "") -> Path:
+    path = work_note(folder, "w", extra=extra)
+    path.write_text(path.read_text().replace("kind: recording", f"kind: {kind}"))
+    return path
+
+
+def test_capitalised_kind_loads_and_note_is_unchanged(tmp_path: Path) -> None:
+    path = kind_note(tmp_path, '"Installation"')
+    before = path.read_bytes()
+    (work,) = notes(tmp_path).catalog().works
+    assert work.kind == "installation"
+    assert path.read_bytes() == before
+
+
+def test_alias_kind_loads_as_its_value(tmp_path: Path) -> None:
+    kind_note(tmp_path, '" RPG "')
+    assert notes(tmp_path).catalog().works[0].kind == "game"
+
+
+def test_capitalised_field_and_capture_source(tmp_path: Path) -> None:
+    path = work_note(tmp_path, "w", extra='fields: ["Music"]\n')
+    path.write_text(path.read_text().replace("captured_by: gabe", "captured_by: Gabe"))
+    (work,) = notes(tmp_path).catalog().works
+    assert [field.value for field in work.fields] == ["music"]
+    assert work.captured_by == "gabe"
+
+
+def test_unmatched_kind_is_named(tmp_path: Path) -> None:
+    kind_note(tmp_path, "zine-ish")
+    (problem,) = notes(tmp_path).load().problems
+    assert (problem.note, problem.slot, problem.value) == (Path("w.md"), "kind", "zine-ish")
+
+
+def test_case_does_not_change_the_digest(tmp_path: Path) -> None:
+    kind_note(tmp_path / "upper", "Installation")
+    kind_note(tmp_path / "lower", "installation")
+    assert notes(tmp_path / "upper").catalog().digest == notes(tmp_path / "lower").catalog().digest
+
+
+def test_works_invalid_names_every_problem(tmp_path: Path) -> None:
+    kind_note(tmp_path, "zine-ish")
+    other = work_note(tmp_path, "All’s Fair")
+    other.write_text(other.read_text().replace("kind: recording", "kind: larp-ish"))
+    with pytest.raises(WorksInvalid) as caught:
+        notes(tmp_path).catalog()
+    message = str(caught.value)
+    assert message.startswith("2 problem(s) in ")
+    assert "All’s Fair.md: kind: 'larp-ish'" in message
+    assert "w.md: kind: 'zine-ish'" in message

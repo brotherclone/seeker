@@ -724,14 +724,17 @@ seeker:WorkId a rdfs:Datatype ;
 seeker:WorkKind\#game a owl:Class ;
 	rdfs:label "game" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "board game" , "card game" , "rpg" , "tabletop" , "ttrpg" , "video game" ;
 	skos:definition "A board, card, tabletop or electronic game." .
 seeker:WorkKind\#installation a owl:Class ;
 	rdfs:label "installation" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "exhibition" , "sculpture" ;
 	skos:definition "A site-specific or gallery installation." .
 seeker:WorkKind\#instrument a owl:Class ;
 	rdfs:label "instrument" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "synth" , "synthesizer" ;
 	skos:definition "A musical instrument or sound-making machine, built or designed." .
 seeker:WorkKind\#other a owl:Class ;
 	rdfs:label "other" ;
@@ -740,30 +743,37 @@ seeker:WorkKind\#other a owl:Class ;
 seeker:WorkKind\#paper a owl:Class ;
 	rdfs:label "paper" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "article" , "report" , "thesis" ;
 	skos:definition "A research paper, thesis or technical report." .
 seeker:WorkKind\#performance a owl:Class ;
 	rdfs:label "performance" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "concert" , "happening" , "show" ;
 	skos:definition "A live performance, concert or happening." .
 seeker:WorkKind\#piece a owl:Class ;
 	rdfs:label "piece" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "artwork piece" , "artwork" , "comic" , "composition" ;
 	skos:definition "A finished artwork, composition or comic not better described by another kind." .
 seeker:WorkKind\#product a owl:Class ;
 	rdfs:label "product" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "device" , "kit" ;
 	skos:definition "A commercial device or kit." .
 seeker:WorkKind\#publication a owl:Class ;
 	rdfs:label "publication" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "book" , "magazine" , "zine" ;
 	skos:definition "A book, zine, magazine, album booklet or other edition." .
 seeker:WorkKind\#recording a owl:Class ;
 	rdfs:label "recording" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "album" , "record" , "track" , "video" ;
 	skos:definition "A released or archived audio or video recording." .
 seeker:WorkKind\#software a owl:Class ;
 	rdfs:label "software" ;
 	rdfs:subClassOf seeker:WorkKind ;
+	skos:altLabel "app" , "code" , "library" , "plugin" , "tool" ;
 	skos:definition "A program, plugin, tool or code library." .
 seeker:WorkKind a owl:Class ;
 	rdfs:label "WorkKind" ;
