@@ -2,7 +2,9 @@
 
 Every path in the plist (repository root, ``uv``, logs) is worked out at install time from
 the config's location and the ``uv`` on PATH, so moving a run is a config change and a
-reinstall, never a code change. The API key is never written into the plist."""
+reinstall, never a code change. With the claude-cli backend the plist's PATH also holds the
+folder of the ``claude`` found at install time, so an npm-installed CLI finds its ``node``. No
+API key or login token is ever written into the plist."""
 
 from __future__ import annotations
 
@@ -14,7 +16,7 @@ from pathlib import Path
 
 from pydantic import ConfigDict, Field
 
-from seeker.config import ConfigError, SeekerConfig
+from seeker.config import ConfigError, ModelBackend, SeekerConfig
 from seeker.ontology import SeekerModel
 
 LABEL = "com.seeker.scheduled-run"
@@ -94,7 +96,8 @@ class LaunchAgent:
         uv = self.uv()
         root = self.config.root.resolve()
         logs = self.config.paths.logs
-        search_path = ":".join(dict.fromkeys((str(uv.parent), *BASE_PATH)))
+        claude = (str(self.config.claude_binary().parent),) if self.config.model_backend is ModelBackend.CLAUDE_CLI else ()
+        search_path = ":".join(dict.fromkeys((str(uv.parent), *claude, *BASE_PATH)))
         body = {
             "Label": LABEL,
             "ProgramArguments": [str(uv), "run", "--project", str(root), "seeker-schedule", "run"],

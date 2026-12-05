@@ -21,7 +21,7 @@ from seeker.generate.prompt import DrawPrompt, SystemPrompt
 from seeker.generate.provenance import GitRepo
 from seeker.generate.record import GenerationFile
 from seeker.generate.role_file import LoadedRole, RoleFileError
-from seeker.models import AnthropicModel, LanguageModel
+from seeker.models import LanguageModel
 from seeker.ontology import DeckSet, DrawBatch, Generation, Reading
 
 ROLE_FILE = "generator.yaml"
@@ -31,7 +31,7 @@ LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
 
 class GenerateCommand:
     """The ``seeker-generate`` command line. ``model`` (and, apart from it, ``machinist_model``)
-    can be injected (tests); otherwise the real Anthropic model is built, which needs an API key."""
+    can be injected (tests); otherwise the configured model is built (claude -p by default)."""
 
     def __init__(self, model: LanguageModel | None = None, machinist_model: LanguageModel | None = None) -> None:
         self.model = model
@@ -86,7 +86,7 @@ class GenerateCommand:
             check_role = LoadedRole.load(config.paths.prompts / MACHINIST_FILE)
             if args.dry_run:
                 return self._dry_run(role, check_role, deck_set, batch, reading)
-            model = self.model or AnthropicModel(api_key=config.api_key())
+            model = self.model or config.language_model()
             machinist = Machinist(check_role, self.machinist_model or model, deck_set, config.prices)
             generator = IdeaGenerator(role, model, deck_set, config.prices, machinist)
             sink = self._sink(args, config, batch, reading)

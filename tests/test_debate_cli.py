@@ -112,9 +112,9 @@ def test_a_target_is_required(config, generation) -> None:
         DebateCommand(ScriptedModel(())).run([str(generation), "--config", str(config)])
 
 
-def test_missing_key_fails_before_any_call(config, generation, tmp_path, capsys) -> None:
+def test_missing_claude_fails_before_any_call(config, generation, tmp_path, capsys) -> None:
     assert DebateCommand().run([str(generation), "--out", str(tmp_path / "r.yaml"), "--config", str(config)]) == 1
-    assert "ANTHROPIC_API_KEY" in capsys.readouterr().err
+    assert "CLAUDE_BIN" in capsys.readouterr().err
 
 
 def test_report_from_a_finished_run(config, generation, tmp_path, capsys) -> None:

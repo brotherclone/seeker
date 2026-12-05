@@ -14,7 +14,7 @@ uv run pytest            # the test suite
 
 Run any Seeker command through `uv run` (for example `uv run seeker-draw batch --seed 7`), or activate `.venv` first and drop the prefix. `make setup|test|lint|validate|schema` wraps the common ones.
 
-For real model calls, put `ANTHROPIC_API_KEY=...` in `.env`, which is git-ignored. To use the works catalog, add `SEEKER_VAULT=/path/to/your/vault` there too (see [docs/works.md](docs/works.md)).
+Real model calls run through `claude -p` on your Claude subscription, so install [Claude Code](https://docs.claude.com/en/docs/claude-code) and log in once with `claude`. No API key is needed or used; see [The model backend](docs/generating.md#the-model-backend). To use the works catalog, add `SEEKER_VAULT=/path/to/your/vault` there too (see [docs/works.md](docs/works.md)).
 
 The pipeline:
 - `seeker-draw` draws card triples;

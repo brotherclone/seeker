@@ -96,9 +96,9 @@ def test_a_target_is_required(config: Path, tmp_path: Path) -> None:
         MutateCommand(ScriptedModel(()), MachinistModel()).run([str(tmp_path / "debates" / RUN.name), "--config", str(config)])
 
 
-def test_missing_key_fails_before_any_call(config: Path, tmp_path: Path, capsys) -> None:
+def test_missing_claude_fails_before_any_call(config: Path, tmp_path: Path, capsys) -> None:
     status = MutateCommand().run([str(tmp_path / "debates" / RUN.name), "--out", str(tmp_path / "r2.yaml"), "--config", str(config)])
-    assert status == 1 and "ANTHROPIC_API_KEY" in capsys.readouterr().err
+    assert status == 1 and "CLAUDE_BIN" in capsys.readouterr().err
 
 
 def test_budget_stop_exits_three_and_resumes(config: Path, tmp_path: Path, capsys) -> None:

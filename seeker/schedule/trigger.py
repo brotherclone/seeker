@@ -14,7 +14,7 @@ from seeker.debate.job import ReportJob
 from seeker.debate.meter import CostMeter
 from seeker.debate.record import DebateFile
 from seeker.generate.record import GenerationFile
-from seeker.models import AnthropicModel, LanguageModel
+from seeker.models import LanguageModel
 from seeker.ontology import DebateRun, ScheduledRun, ScheduleOutcome
 from seeker.schedule.cadence import Cadence
 from seeker.schedule.guard import OutputGuard
@@ -30,8 +30,8 @@ EXPORTS_AFTER = (ScheduleOutcome.ADVANCED, ScheduleOutcome.BUDGET)
 class Scheduler:
     """Decides whether this trigger may work, does one round if so, and records what happened.
 
-    ``model`` can be injected (tests); otherwise the Anthropic model is built only when a round
-    actually runs, so a skipped trigger needs no API key."""
+    ``model`` can be injected (tests); otherwise the configured model is built only when a round
+    actually runs, so a skipped trigger needs no claude CLI or API key."""
 
     def __init__(self, config: SeekerConfig, model: LanguageModel | None = None) -> None:
         self.config = config
@@ -77,7 +77,7 @@ class Scheduler:
                 if not self.cadence.due(last.ended_at if last else None, started):
                     return self._finish(started, ScheduleOutcome.TOO_SOON, state, written)
             spend_before = self._spent(state)
-            model = self.model or AnthropicModel(api_key=self.config.api_key())
+            model = self.model or self.config.language_model()
             result = RoundRunner(self.config, model, started.date()).advance(state, self.config.budget_usd)
             return self._finish(started, result.outcome, state, written + result.written, result.cost_usd, result=result)
         except Exception as error:  # noqa: BLE001 - the trigger must record every failure

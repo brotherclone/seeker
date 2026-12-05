@@ -21,7 +21,7 @@ from seeker.debate.schedule import Schedule
 from seeker.decks import DeckValidationFailed
 from seeker.generate.prompt import SystemPrompt
 from seeker.generate.role_file import LoadedRole, RoleFileError
-from seeker.models import AnthropicModel, LanguageModel
+from seeker.models import LanguageModel
 from seeker.ontology import DebateRun, DeckSet, RoleName, ScoreAxis, StopReason
 from seeker.works.catalog import WorkNotes, WorksInvalid
 from seeker.works.check import DrawPriorArt
@@ -33,7 +33,7 @@ CALLS_PER_DEBATE = 4
 
 class DebateCommand:
     """The ``seeker-debate`` command line. ``model`` (and, apart from it, ``machinist_model``) can be
-    injected (tests); otherwise the real Anthropic model is built, which needs an API key."""
+    injected (tests); otherwise the configured model is built (claude -p by default)."""
 
     def __init__(self, model: LanguageModel | None = None, machinist_model: LanguageModel | None = None) -> None:
         self.model = model
@@ -90,7 +90,7 @@ class DebateCommand:
         if args.out is None and not args.scratch:
             self.parser.error("give --out PATH or --scratch, so the run can be saved and resumed")
         works = job.works()
-        model = self.model or AnthropicModel(api_key=config.api_key())
+        model = self.model or config.language_model()
         sink = DebateFile(args.out or config.paths.debates / "scratch" / f"{date.today().isoformat()}-{args.generation.stem}.yaml")
         if sink.exists():
             print(f"resuming {sink.path}: {len(sink.read().debates)} debates recorded")
