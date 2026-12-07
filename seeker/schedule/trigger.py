@@ -13,6 +13,7 @@ from seeker.config import SeekerConfig
 from seeker.debate.job import ReportJob
 from seeker.debate.meter import CostMeter
 from seeker.debate.record import DebateFile
+from seeker.decks import DeckDirectory
 from seeker.generate.record import GenerationFile
 from seeker.models import LanguageModel
 from seeker.ontology import DebateRun, ScheduledRun, ScheduleOutcome
@@ -23,6 +24,7 @@ from seeker.schedule.log import RunLock, RunLog, RunRecord
 from seeker.schedule.note import RunNote
 from seeker.schedule.round import RoundResult, RoundRunner
 from seeker.view.exporter import LineageExporter
+from seeker.works.catalog import WorkNotes
 
 EXPORTS_AFTER = (ScheduleOutcome.ADVANCED, ScheduleOutcome.BUDGET)
 
@@ -77,6 +79,7 @@ class Scheduler:
                 if not self.cadence.due(last.ended_at if last else None, started):
                     return self._finish(started, ScheduleOutcome.TOO_SOON, state, written)
             spend_before = self._spent(state)
+            self._check_works()
             model = self.model or self.config.language_model()
             result = RoundRunner(self.config, model, started.date()).advance(state, self.config.budget_usd)
             return self._finish(started, result.outcome, state, written + result.written, result.cost_usd, result=result)
@@ -84,6 +87,12 @@ class Scheduler:
             cost = max(0.0, self._spent(state) - spend_before) if state is not None else 0.0
             message = f"{type(error).__name__}: {error}"
             return self._finish(started, ScheduleOutcome.FAILED, state, written, cost, failure=message)
+
+    def _check_works(self) -> None:
+        """Load the vault's works folder against the decks the round will use, before any model
+        call, so a bad note fails the trigger at $0 instead of after mutation has spent.
+        Raises WorksInvalid (or VaultNotConfigured) for the caller to record as ``failed``."""
+        WorkNotes(folder=self.config.vault().works, deck_set=DeckDirectory(self.config.paths.decks).load()).catalog()
 
     def _spent(self, state: LineageState | None) -> float:
         """What the round after the head has spent so far, by its records; 0 when there is none."""

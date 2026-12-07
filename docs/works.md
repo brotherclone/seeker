@@ -43,12 +43,16 @@ Everything else is yours: other properties (a `rating`, say), and anything you w
 
 ## Capturing a work
 
-1. In the Obsidian Web Clipper, go to **Settings → Templates → Import** and choose `capture/seeker-work.clipper.json`.
-2. On a page you want to keep, clip it with the **Seeker work** template. The note lands in `Works/`.
+1. In the Obsidian Web Clipper, go to **Settings → Templates → Import** and choose `capture/seeker-work.clipper.json`. Import it again whenever the template changes; the import replaces the old **Seeker work** template.
+2. Turn on the Clipper's interpreter (**Settings → Interpreter**). The template uses it for `kind` and for the body.
+3. On a page you want to keep, clip it with the **Seeker work** template. The note lands in `Works/`.
    - The template fills in `title`, `url`, `creators` (the page author, as a wikilink), `year` (the published date) and `summary` (the page description).
-   - It sets `type: work`, `kind: other`, `captured_by: gabe` and today's `captured_on`.
-   - The Clipper's interpreter writes three sentences about the work into the body. That gives card matching more to go on.
-3. Fix `kind` by hand if `other` is wrong: `piece`, `recording`, `instrument`, `software`, `game`, `publication`, `performance`, `installation`, `paper` or `product`.
+   - It sets `type: work`, `captured_by: gabe` and today's `captured_on`.
+   - The interpreter picks `kind` from exactly the `WorkKind` values (`piece`, `recording`, `instrument`, `software`, `game`, `publication`, `performance`, `installation`, `paper`, `product`, `other`), and the answer is lowercased and trimmed.
+   - The interpreter also writes three sentences about the work into the body. That gives card matching more to go on.
+4. Check `kind` and change it by hand if it's wrong. With the interpreter off, `kind` comes out empty and the note fails validation until you fill it in.
+
+Capitals and common names are fine when you type `kind` yourself: `Installation`, `RPG` or `board game` all read correctly (see [Validating](#validating)).
 
 A work note looks like this:
 
@@ -91,6 +95,8 @@ uv run seeker-works validate
 ```
 
 This prints the number of works and the catalog digest, or every problem at once, each naming the note and the property: bad frontmatter, an unknown card, or two notes that reduce to the same id. The digest covers the `Work` fields only, so editing a note's body never changes it.
+
+Enum values are read leniently: `kind`, `fields` and `captured_by` ignore letter case and surrounding spaces, so `Installation` reads as `installation`. `kind` also accepts the aliases declared on each `WorkKind` value in `schema/seeker.yaml`, so `RPG`, `tabletop` and `board game` all read as `game`. The note is never rewritten; Seeker just reads the canonical value, and the digest is the same either way. A value that matches no value or alias, such as `zine-ish`, is still a problem.
 
 ## Checking draws
 

@@ -17,6 +17,7 @@ from seeker.schedule.lineage import UnreadableRecord
 from seeker.schedule.log import RunLog
 from seeker.view.exporter import ExportWritten, LineageExporter
 from tests.schedule_fixtures import workspace
+from vault_fixtures import work_note
 
 ROUND_3 = "debates/2026-11-23-round-3-literal.yaml"
 UV = Path("/opt/tools/bin/uv")
@@ -312,3 +313,22 @@ def test_a_missing_workspace_stops_every_command_but_uninstall(tmp_path: Path, c
         assert str(ws.parent.resolve()) in err and "seeker-schedule workspace create" in err
     assert model.requests == [] and not (main.parent / "runs").exists()
     assert command(tmp_path).run(["--config", str(main), "uninstall"]) == 0
+
+
+def test_status_and_note_name_each_bad_work(config: Path, tmp_path: Path, capsys) -> None:
+    """harden-work-capture 4.2: a works failure names every note, slot and value."""
+    (tmp_path / ROUND_3).unlink()  # round 3 in progress, so the review gate doesn't skip the trigger
+    works = tmp_path / "vault" / "Works"
+    for name, kind in (("The Floating Cinema", "zine-ish"), ("All’s Fair", "larp-ish")):
+        path = work_note(works, name)
+        path.write_text(path.read_text().replace("kind: recording", f"kind: {kind}"))
+    model = ScriptedModel(())
+    assert command(tmp_path, model=model).run(["--config", str(config), "run"]) == 1
+    assert model.requests == []
+    capsys.readouterr()
+    assert command(tmp_path).run(["--config", str(config), "status"]) == 0
+    out = capsys.readouterr().out
+    expected = ("The Floating Cinema.md: kind: 'zine-ish'", "All’s Fair.md: kind: 'larp-ish'")
+    assert all(text in out for text in expected), out
+    (note,) = (tmp_path / "vault").rglob("*failed.md")
+    assert all(text in note.read_text() for text in expected)

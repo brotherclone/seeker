@@ -10,7 +10,7 @@
     {"name": "creators", "value": "{{author|wikilink}}", "type": "multitext"},
     {"name": "year", "value": "{{published|date:\"YYYY\"}}", "type": "number"},
     {"name": "url", "value": "{{url}}", "type": "text"},
-    {"name": "kind", "value": "other", "type": "text"},
+    {"name": "kind", "value": "{{\"Which one of these best describes the work: piece, recording, instrument, software, game, publication, performance, installation, paper, product, other? Answer with that single word only, or other if unsure.\"|lower|trim}}", "type": "text"},
     {"name": "fields", "value": "", "type": "multitext"},
     {"name": "cards", "value": "", "type": "multitext"},
     {"name": "summary", "value": "{{description}}", "type": "text"},

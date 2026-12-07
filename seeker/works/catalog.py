@@ -15,7 +15,17 @@ from pathlib import Path
 from pydantic import ConfigDict, Field, ValidationError
 from pydantic_core import ErrorDetails
 
-from seeker.ontology import DeckSet, SeekerModel, Sha256Digest, Work, WorkId
+from seeker.ontology import (
+    CaptureSource,
+    CreativeField,
+    DeckSet,
+    DescribedStrEnum,
+    SeekerModel,
+    Sha256Digest,
+    Work,
+    WorkId,
+    WorkKind,
+)
 from seeker.works.note import Frontmatter, FrontmatterEntry, NoteFile, NoteFormatError
 
 WORK_TYPE = "work"
@@ -121,7 +131,8 @@ class WorksInvalid(Exception):
 
     def __init__(self, report: WorksReport) -> None:
         self.report = report
-        super().__init__(f"{len(report.problems)} problem(s) in {report.folder}")
+        listed = "; ".join(str(problem) for problem in report.problems)
+        super().__init__(f"{len(report.problems)} problem(s) in {report.folder}: {listed}")
 
 
 class WorkNotes(SeekerModel):
@@ -187,7 +198,8 @@ class WorkNotes(SeekerModel):
 
     @staticmethod
     def _normalized(frontmatter: Frontmatter) -> Frontmatter:
-        """Work slots only, empty values dropped, wikilinks reduced to targets."""
+        """Work slots only, empty values dropped, wikilinks reduced to targets,
+        enum values read leniently (case, whitespace and ``WorkKind`` aliases)."""
         slots = set(Work.model_fields) - {"id"}
         entries: list[FrontmatterEntry] = []
         for entry in frontmatter.entries:
@@ -199,8 +211,36 @@ class WorkNotes(SeekerModel):
                 value = [Wikilink.target(item) if isinstance(item, str) else item for item in items if item not in (None, "")]
                 if not value:
                     continue
+            value = WorkNotes._canonical(entry.key, value)
             entries.append(FrontmatterEntry(key=entry.key, value=value))
         return Frontmatter(entries=tuple(entries))
+
+    @staticmethod
+    def _canonical(slot: str, value: object) -> object:
+        """An enum slot's value with each string that names a member, ignoring
+        case and whitespace or by alias, replaced by the member's value. Text
+        that matches nothing passes through for validation to report."""
+        enum = WorkNotes._enum_for(slot)
+        if enum is None:
+            return value
+
+        def canonical(item: object) -> object:
+            member = enum.from_text(item) if isinstance(item, str) else None
+            return item if member is None else member.value
+
+        if isinstance(value, list):
+            return [canonical(item) for item in value]
+        return canonical(value)
+
+    @staticmethod
+    def _enum_for(slot: str) -> type[DescribedStrEnum] | None:
+        if slot == "kind":
+            return WorkKind
+        if slot == "fields":
+            return CreativeField
+        if slot == "captured_by":
+            return CaptureSource
+        return None
 
     @staticmethod
     def _from_pydantic(where: Path, error: ErrorDetails) -> WorkProblem:

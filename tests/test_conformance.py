@@ -177,6 +177,22 @@ def test_named_type_matches_schema_type(type_name: str) -> None:
     assert [e.value for e in schema_type.examples] == list(named.EXAMPLES)
 
 
+def enum_aliases(enum_name: str) -> dict[str, tuple[str, ...]]:
+    enum = VIEW.get_enum(enum_name)
+    return {name: tuple(pv.aliases or ()) for name, pv in enum.permissible_values.items()}
+
+
+def alias_problems(enum_name: str, model: type) -> list[str]:
+    """Each permissible value's aliases that the schema and the Python member disagree on."""
+    model_aliases = {member.value: member.aliases for member in model}
+    problems = []
+    for value, aliases in enum_aliases(enum_name).items():
+        have = model_aliases.get(value, ())
+        problems += [f"{enum_name}.{value}: alias {a!r} missing in Python" for a in aliases if a not in have]
+        problems += [f"{enum_name}.{value}: alias {a!r} not in schema" for a in have if a not in aliases]
+    return problems
+
+
 @pytest.mark.parametrize("enum_name", sorted(VIEW.all_enums(imports=False)))
 def test_enums_match_schema(enum_name: str) -> None:
     enum = VIEW.get_enum(enum_name)
@@ -185,6 +201,32 @@ def test_enums_match_schema(enum_name: str) -> None:
     schema_values = {name: norm(pv.description) for name, pv in enum.permissible_values.items()}
     model_values = {member.value: norm(member.description) for member in model}
     assert model_values == schema_values
+    assert alias_problems(enum_name, model) == []
+
+
+@pytest.mark.parametrize("enum_name", sorted(VIEW.all_enums(imports=False)))
+def test_enum_aliases_are_unambiguous(enum_name: str) -> None:
+    aliases = enum_aliases(enum_name)
+    values = {value.casefold() for value in aliases}
+    seen: dict[str, str] = {}
+    for value, names in aliases.items():
+        for alias in names:
+            folded = alias.casefold()
+            assert alias == folded, f"{enum_name}.{value}: alias {alias!r} is not lowercase"
+            assert folded not in values, f"{enum_name}.{value}: alias {alias!r} equals a value"
+            assert folded not in seen, f"{enum_name}: alias {alias!r} on both {seen.get(folded)} and {value}"
+            seen[folded] = value
+
+
+def test_conformance_catches_a_dropped_alias() -> None:
+    from seeker.ontology.base import DescribedStrEnum
+
+    members = {
+        member.name: (member.value, member.description, tuple(a for a in member.aliases if a != "rpg"))
+        for member in ontology.WorkKind
+    }
+    WorkKind = DescribedStrEnum("WorkKind", members)
+    assert alias_problems("WorkKind", WorkKind) == ["WorkKind.game: alias 'rpg' missing in Python"]
 
 
 def test_every_schema_enum_is_exported_and_back() -> None:
