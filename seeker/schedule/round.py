@@ -62,15 +62,20 @@ class RoundRunner:
         generation_path = self.generation_path(state)
         round_ = state.head.round + 1
 
-        mutation = MutationJob(self.config, state.head.path)
+        mutation = MutationJob(self.config, state.head.path)  # also supplies the deck set; no API call
         sink = GenerationFile(generation_path)
-        mutation_before = sink.read().estimated_cost_usd if sink.exists() else 0.0
-        generation = mutation.run(self.model, sink, budget_usd=mutation_before + cap_usd)
-        mutation_spent = max(0.0, generation.estimated_cost_usd - mutation_before)
-        if generation.stop_reason is StopReason.BUDGET:
-            return RoundResult(
-                outcome=ScheduleOutcome.BUDGET, round=round_, generation=generation_path, cost_usd=mutation_spent
-            )
+        if state.in_progress_run is None:
+            mutation_before = sink.read().estimated_cost_usd if sink.exists() else 0.0
+            generation = mutation.run(self.model, sink, budget_usd=mutation_before + cap_usd)
+            mutation_spent = max(0.0, generation.estimated_cost_usd - mutation_before)
+            if generation.stop_reason is StopReason.BUDGET:
+                return RoundResult(
+                    outcome=ScheduleOutcome.BUDGET, round=round_, generation=generation_path, cost_usd=mutation_spent
+                )
+        else:
+            # A debate was started on this generation: it is frozen, failed children included,
+            # so the debate run's generation digest still matches (fix-round-resume).
+            mutation_spent = 0.0
 
         debate = DebateJob(self.config, generation_path, deck_set=mutation.deck_set)
         run_sink = DebateFile(self.debate_path(state, generation_path))
