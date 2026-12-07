@@ -11,7 +11,7 @@ from seeker.debate.record import DebateFile
 from seeker.generate import GenerationFile
 from seeker.models import ScriptedModel
 from seeker.mutate.job import MutationJob
-from seeker.ontology import ScheduleOutcome, StopReason
+from seeker.ontology import MutationKind, ScheduleOutcome, StopReason
 from seeker.schedule.lineage import LineageRecords
 from seeker.schedule.round import RoundRunner
 from test_debate_cli import judgment
@@ -115,3 +115,59 @@ def test_cap_reached_during_mutation(tmp_path: Path) -> None:
     again = RoundRunner(config, resumed, TODAY).advance(LineageRecords(config).state(), 5.0)
     assert again.outcome is ScheduleOutcome.ADVANCED
     assert GenerationFile(again.generation).read().stop_reason is None
+
+
+# -- a debated generation is frozen (fix-round-resume) -------------------------------------
+
+
+def children_with_a_failure(config: SeekerConfig) -> tuple[tuple, int]:
+    """Every child's replies, except one card-swap child that reads the replaced card twice
+    and so is recorded as a GenerationFailure. Returns the replies and the failed position."""
+    head = LineageRecords(config).head()
+    plan = MutationJob(config, head.path).plan
+    swap = next(e for e in plan.children if e.kind is MutationKind.CARD_SWAP)
+    wrong = answer(swap.parent.draw)
+    replies = tuple(
+        reply
+        for e in plan.children
+        for reply in ((wrong, wrong) if e is swap else (answer(e.draw), check_reply()))
+    )
+    return replies, swap.position
+
+
+def round_with_a_failure(config: SeekerConfig) -> ScriptedModel:
+    replies, _ = children_with_a_failure(config)
+    return ScriptedModel(replies + one_round() * 11 + tuple(judgment() for _ in range(JUDGMENTS)))
+
+
+def test_a_debated_generation_with_a_failure_resumes_without_mutation(tmp_path: Path) -> None:
+    measured = load(tmp_path / "measure")
+    full = RoundRunner(measured, round_with_a_failure(measured), TODAY).advance(
+        LineageRecords(measured).state(), 5.0
+    )
+    assert full.outcome is ScheduleOutcome.ADVANCED, full
+    full_run = DebateFile(full.debate_run).read()
+    comparisons = len(full_run.tournament.comparisons)
+    sample = full_run.tournament.comparisons[0]
+    judge = measured.prices.cost(sample.model, sample.usage)
+    before_tournament = full.cost_usd - comparisons * judge
+
+    config = load(tmp_path / "capped")
+    _, failed = children_with_a_failure(config)
+    first = RoundRunner(config, round_with_a_failure(config), TODAY).advance(
+        LineageRecords(config).state(), before_tournament + 10.5 * judge
+    )
+    assert first.outcome is ScheduleOutcome.BUDGET
+    generation = GenerationFile(first.generation).read()
+    assert [f.position for f in generation.failures] == [failed]
+    before = first.generation.read_bytes()
+    done = len(DebateFile(first.debate_run).read().tournament.comparisons)
+
+    state = LineageRecords(config).state()
+    assert state.in_progress_run == first.debate_run
+    second_model = ScriptedModel(tuple(judgment() for _ in range(comparisons - done)))
+    second = RoundRunner(config, second_model, date(2026, 11, 26)).advance(state, 5.0)
+    assert second.outcome is ScheduleOutcome.ADVANCED
+    assert len(second_model.requests) == comparisons - done  # no mutator or machinist call
+    assert first.generation.read_bytes() == before
+    assert second.cost_usd == pytest.approx((comparisons - done) * judge)

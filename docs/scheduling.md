@@ -87,6 +87,8 @@ All of these come from `seeker.yaml`, so moving a run is a config change.
 
 With a workspace configured, every folder above is the workspace's own.
 
+**Resuming a round.** A round stopped by the cap during mutation resumes mutation first: positions without an idea are sent to the model again, failed children included. Once the round's debate run exists, its generation is frozen. A resume makes no mutation call and leaves the generation file untouched, so the debate run's recorded generation digest still matches. A child that failed before the debate started stays failed and is not debated. (On 2026-12-04 round 8 stopped mid-debate, and the next three triggers re-mutated its failed children, rewrote the generation and failed with `DebateResumeMismatch`, one of them after $2.92 of mutation.)
+
 **The works preflight.** Before it builds the model, a trigger that is about to resume or start a round loads the works folder against the decks, the same check as `seeker-works validate`. One bad note fails the trigger at $0.00, before mutation spends anything. (On 2026-12-02 two clipped notes with `kind: Installation` and `kind: RPG` failed round 7 only at the debate, after $2.79 of mutation. Case and `WorkKind` aliases are now read leniently, see `docs/works.md`, but a value matching nothing still fails.) The record, `status` and the vault note list each problem, for example `The Floating Cinema.md: kind: 'zine-ish': …`. To go on:
 1. Fix the named notes, and check with `uv run seeker-works validate`.
 2. Wait for the next trigger, or run `uv run seeker-schedule run`. An in-progress round is untouched by the failure and resumes; a round that was due starts.
