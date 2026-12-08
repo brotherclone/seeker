@@ -24,7 +24,7 @@ Only ideas whose `Debate` ended `defended` or `revised` SHALL enter the tourname
 - **THEN** the tournament has 10 entrants
 
 ### Requirement: Comparisons are blind
-The judge SHALL see two debated ideas labelled only `A` and `B`. For each, it sees the final statement, its parts and card readings, its final `StateMachine` (or that it has none), the three objections and the replies to them. Objections SHALL be shown in a seeded shuffled order, with no role names, models or personas. The machinist's findings SHALL NOT be shown. Which idea is `A` SHALL be decided by the tournament seed.
+The judge SHALL see two debated ideas labelled only `A` and `B`. For each, it sees the final statement, its parts and card readings, its final `StateMachine` (or that it has none), the three objections and the replies to them. Objections SHALL be shown in a seeded shuffled order, with no role names, models or personas. No part of the idea's `MachineCheck` SHALL be shown: not its findings, its model or its usage. Which idea is `A` SHALL be decided by the tournament seed.
 
 #### Scenario: No role names reach the judge
 - **WHEN** a comparison prompt is rendered

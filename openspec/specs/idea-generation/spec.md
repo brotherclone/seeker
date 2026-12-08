@@ -18,7 +18,7 @@ The schema SHALL define:
 - **WHEN** the schema is linted and the conformance test runs
 - **THEN** both pass for every new class, enum and type
 
-#### Scenario: Role names cover every debate role
+#### Scenario: Role names cover every role
 - **WHEN** `RoleName` is read from the schema
 - **THEN** its values are `generator`, `prosecutor`, `skeptic`, `taste_critic`, `advocate`, `judge`, `mutator` and `machinist`
 
