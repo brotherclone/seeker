@@ -19,4 +19,4 @@
 ## 3. Integration
 
 - [x] 3.1 Run the full test suite and `ruff check`, and verify both pass.
-- [ ] 3.2 After merge and `seeker-schedule workspace update`, check that `seeker-schedule status` still shows round 8 in progress. Reinstall the LaunchAgent only with Gabe's go-ahead.
+- [x] 3.2 After merge and `seeker-schedule workspace update`, check that `seeker-schedule status` still shows round 8 in progress. Reinstall the LaunchAgent only with Gabe's go-ahead.
