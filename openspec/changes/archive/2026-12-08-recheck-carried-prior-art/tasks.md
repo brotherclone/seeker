@@ -20,5 +20,5 @@
 ## 3. Docs and vault
 
 - [x] 3.1 Update `docs/debating.md` on carried debates.
-- [ ] 3.2 Vault: add `Decisions/2026-11-29 Recheck carried prior art.md`, linking [[Seeker]], [[Debate]], [[SearchReport]] and this change.
-- [ ] 3.3 Run round 5's or 6's dry run on the Mac and check that the Kriegsspiel requiem is listed as debated again.
+- [x] 3.2 Vault: add `Decisions/2026-11-29 Recheck carried prior art.md`, linking [[Seeker]], [[Debate]], [[SearchReport]] and this change.
+- [x] 3.3 Run round 5's or 6's dry run on the Mac and check that the Kriegsspiel requiem is listed as debated again. Superseded (2026-12-08): rounds 5 and 6 ran on `e76eb1d`, before PR #33 merged, and round 7 retired the requiem as a parent without a machine (`require-idea-machine`), so no live run can show it rechecked. The behaviour is covered by the 1.2, 1.4 and 2.1 tests.

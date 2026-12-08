@@ -24,15 +24,19 @@ Only ideas whose `Debate` ended `defended` or `revised` SHALL enter the tourname
 - **THEN** the tournament has 10 entrants
 
 ### Requirement: Comparisons are blind
-The judge SHALL see two debated ideas labelled only `A` and `B`. For each, it sees the final statement, its parts and card readings, the three objections and the replies to them. Objections SHALL be shown in a seeded shuffled order, with no role names, models or personas. Which idea is `A` SHALL be decided by the tournament seed.
+The judge SHALL see two debated ideas labelled only `A` and `B`. For each, it sees the final statement, its parts and card readings, its final `StateMachine` (or that it has none), the three objections and the replies to them. Objections SHALL be shown in a seeded shuffled order, with no role names, models or personas. The machinist's findings SHALL NOT be shown. Which idea is `A` SHALL be decided by the tournament seed.
 
 #### Scenario: No role names reach the judge
 - **WHEN** a comparison prompt is rendered
-- **THEN** it contains none of the role names, `ModelId`s or persona texts of the debate roles
+- **THEN** it contains none of the role names, `ModelId`s or persona texts of the debate roles or the machinist
 
 #### Scenario: Seeded order
 - **WHEN** the same debate run's tournament is rendered twice with the same seed
 - **THEN** every comparison has the same pairs, the same A/B order and the same objection order
+
+#### Scenario: The judge sees both machines
+- **WHEN** a comparison prompt is rendered for two ideas, one revised
+- **THEN** it shows the unrevised idea's machine and the revised idea's revision machine
 
 ### Requirement: The judge rules on each axis separately
 Each `Comparison` SHALL hold exactly one `AxisVerdict` per `ScoreAxis`, naming the winning idea's position and giving a one-sentence reason. Ties SHALL NOT be allowed. An answer that skips an axis, names a position not in the pair, or offers a tie SHALL be retried once. It SHALL then be recorded as a failed comparison that leaves every rating unchanged.
@@ -85,7 +89,7 @@ A finished run SHALL render as a Markdown report in the configured reports folde
 - each critique's failure and its reply;
 - each citation and its link.
 
-It SHALL also list non-survivors' ratings and the run's provenance and cost. For a mutated generation, each entrant SHALL show its `Lineage`, and each child whether it outrated its parent on promise. Rendering SHALL call no API.
+It SHALL also list non-survivors' ratings and the run's provenance and cost. For a mutated generation, each entrant SHALL show its `Lineage`, and each child whether it outrated its parent on promise. A carried idea that the run debated afresh SHALL be marked as debated again. Rendering SHALL call no API.
 
 #### Scenario: Report from a finished run
 - **WHEN** `seeker-debate report debates/2026-11-12-round-1.yaml` runs
@@ -94,6 +98,10 @@ It SHALL also list non-survivors' ratings and the run's provenance and cost. For
 #### Scenario: Report from a mutated round
 - **WHEN** the report is rendered for a debate of a mutated generation
 - **THEN** every child shows its parent's position, its kind (`reworking` or `card_swap`), and whether its promise rating is above its parent's, and every carried parent is marked `carried`
+
+#### Scenario: Carried idea debated again
+- **WHEN** the report is rendered for a run that debated carried position 13 (parent 10) afresh
+- **THEN** its lineage reads `carried #10, debated again`
 
 ### Requirement: The report shows judge health
 The survivors report SHALL include a judge-health section. It gives the share of comparisons that the idea shown as A won, per `ScoreAxis`, and for a two-order tournament the pairs per axis whose two judgments disagreed. It counts each critic's critiques by `Severity` and the debates by `DefenseOutcome`. It gives prior-art search health from the run's own debates.
@@ -113,3 +121,14 @@ The survivors report SHALL include a judge-health section. It gives the share of
 #### Scenario: Older runs say search was not recorded
 - **WHEN** the report is rendered for `debates/2026-11-16-round-2-literal.yaml`, whose critiques have no `SearchReport`
 - **THEN** the search-health line says search outcomes were not recorded for this run, instead of reporting zero results
+
+### Requirement: The survivors report shows each machine
+The survivors report SHALL show each survivor's final machine: its substrate, then its transitions as one line each, `from_state --on_input--> to_state` followed by any emitted outputs, with state and signal meanings listed under it. A survivor without a machine SHALL be marked as having none. Rendering SHALL still call no API.
+
+#### Scenario: Survivor with a machine
+- **WHEN** the report is rendered for a run whose first survivor has a 4-state machine with 6 transitions
+- **THEN** that survivor's section shows its substrate and the 6 transition lines
+
+#### Scenario: Older run
+- **WHEN** the report is rendered for `debates/2026-11-24-round-4-literal.yaml`
+- **THEN** every survivor is marked as having no machine, and the report is otherwise unchanged

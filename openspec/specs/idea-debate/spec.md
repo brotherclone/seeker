@@ -10,7 +10,7 @@ The schema SHALL define:
 - the classes `Citation`, `Critique`, `Reply`, `Defense`, `IdeaRevision`, `Debate`, `DebateFailure`, `RoleDigest`, `DebateRun`, `SearchReport` and `SearchError`;
 - the enums `CritiqueTarget`, `Severity`, `DefenseMove` and `DefenseOutcome`.
 
-`Debate.carried_from` and `Critique.search` SHALL be optional. Each element SHALL have a description and a matching Python model or enum that passes the conformance test.
+`Debate.carried_from`, `Critique.search`, `IdeaRevision.machine` and `IdeaRevision.machine_check` SHALL be optional. Each element SHALL have a description and a matching Python model or enum that passes the conformance test.
 
 #### Scenario: Ontology lints and conforms
 - **WHEN** the schema is linted and the conformance test runs
@@ -24,6 +24,10 @@ The schema SHALL define:
 - **WHEN** `debates/2026-11-14-round-1-literal.yaml` and `debates/2026-11-16-round-2-literal.yaml` are loaded
 - **THEN** both load, and no critique in them has a `search`
 
+#### Scenario: Revisions without machines still load
+- **WHEN** `debates/2026-11-24-round-4-literal.yaml` is loaded
+- **THEN** it loads, and no revision in it has a machine
+
 ### Requirement: Critic roles are versioned YAML files
 The roles `prosecutor`, `skeptic` and `taste_critic` SHALL each be defined by a YAML file in `prompts/` that validates as a `Role`. No two critic roles SHALL share both `model` and `persona`.
 
@@ -36,11 +40,19 @@ The roles `prosecutor`, `skeptic` and `taste_critic` SHALL each be defined by a 
 - **THEN** the debate is rejected before any call, naming both files
 
 ### Requirement: Every idea faces three critiques
-For each `Idea` in the `Generation` that is not carried from a parent run, the debate SHALL obtain exactly one `Critique` from each of `prosecutor`, `skeptic` and `taste_critic`. Each critic SHALL see the idea's statement, its parts, its card readings, the draw's cards and the `Reading`. It SHALL NOT see the other critiques.
+For each `Idea` in the `Generation` that is not carried from a parent run, the debate SHALL obtain exactly one `Critique` from each of `prosecutor`, `skeptic` and `taste_critic`. Each critic SHALL see the idea's statement, its parts, its card readings, its `StateMachine` when it has one, the draw's cards and the `Reading`. It SHALL NOT see the other critiques or the idea's `MachineCheck`.
 
 #### Scenario: Three independent critiques
 - **WHEN** a debate runs on an idea
 - **THEN** its `Debate` holds one `Critique` per critic role, and no critic's prompt contains another critic's text
+
+#### Scenario: Critics see the machine
+- **WHEN** a critic prompt is rendered for an idea with a machine
+- **THEN** it contains the machine's substrate and every state, input, output and transition, and none of the machinist's findings
+
+#### Scenario: Idea from an older generation
+- **WHEN** a debate runs on a generation recorded before ideas had machines
+- **THEN** each critic prompt says the idea has no machine, and the debate runs as before
 
 #### Scenario: One critic fails
 - **WHEN** the skeptic's critique is recorded as a `DebateFailure`
@@ -52,12 +64,12 @@ For each `Idea` in the `Generation` that is not carried from a parent run, the d
 
 ### Requirement: Critiques name a specific failure
 Each `Critique` SHALL give:
-- a `CritiqueTarget`, saying which part of the idea fails: `subject`, `behavior`, `rationale`, a card reading, or the constraint;
+- a `CritiqueTarget`, saying which part of the idea fails: `subject`, `behavior`, `rationale`, `machine`, a card reading, or the constraint;
 - a `Severity` (`fatal`, `serious` or `minor`);
 - a one-sentence `failure`;
 - an `argument`.
 
-A critique whose `failure` is missing, longer than one sentence, or only restates the idea SHALL be rejected and retried once, then recorded as a `DebateFailure`.
+A critique whose `failure` is missing, longer than one sentence, or only restates the idea SHALL be rejected and retried once, then recorded as a `DebateFailure`. A critique targeting `machine` for an idea with no machine SHALL be rejected the same way.
 
 #### Scenario: Vague critique is retried
 - **WHEN** the skeptic answers with `failure` "This might be hard to build."
@@ -66,6 +78,10 @@ A critique whose `failure` is missing, longer than one sentence, or only restate
 #### Scenario: Retry also fails
 - **WHEN** the retried answer is still invalid
 - **THEN** the debate records a `DebateFailure` for that idea and role, with the reason and the usage spent
+
+#### Scenario: Critique of the machine
+- **WHEN** the skeptic targets `machine`, saying the capacitive strip cannot resolve 64 table positions through a glove
+- **THEN** the critique is accepted with target `machine`
 
 ### Requirement: The prosecutor reads the catalog before searching
 Before calling the model, the prosecutor SHALL run the offline prior-art check for the idea's draw against the vault's works catalog. It SHALL include every hit in its prompt: the `WorkId`, the title, the shared cards, and whether the hit is full.
@@ -149,13 +165,23 @@ After the three critiques, the `advocate` role SHALL produce one `Defense` holdi
 ### Requirement: Revisions keep the idea form and the draw
 An `IdeaRevision` SHALL restate the idea in the same "a/an X that does Y because Z" form, with `subject`, `behavior` and `rationale`. It SHALL be validated by the same rules as a generated `Idea`. The revision SHALL still use the same three cards and satisfy the constraint card.
 
+When the debated idea has a machine, the revision SHALL restate its `StateMachine`, changed or not. That machine SHALL pass the local machine checks and the `machinist`, and the passing `MachineCheck` SHALL be recorded on the revision. A revision whose machine fails either SHALL be rejected and the defense retried once with the problems or findings, then recorded as the advocate's `DebateFailure`. The machinist's usage SHALL be counted on the `Defense` or the failure.
+
 #### Scenario: Revision breaks the form
 - **WHEN** a revision's statement is two sentences
 - **THEN** the defense is rejected and retried with the form rule as feedback
 
 #### Scenario: Revised idea is what gets judged
 - **WHEN** a defense has outcome `revised`
-- **THEN** the debated idea's final statement is the revision's, and the original is kept in the record
+- **THEN** the debated idea's final statement and machine are the revision's, and the original is kept in the record
+
+#### Scenario: Revision drops the machine
+- **WHEN** an idea with a machine is revised and the revision gives none
+- **THEN** the defense is rejected and retried, naming `machine`
+
+#### Scenario: Revision reskins
+- **WHEN** a revision's machine is passed to the machinist and rejected as a `reskin`
+- **THEN** the defense is retried once with that finding, and recorded as the advocate's `DebateFailure` if the retry is rejected too
 
 ### Requirement: Debate runs record their provenance
 A `DebateRun` SHALL record:
@@ -214,17 +240,31 @@ The system SHALL provide a `seeker-debate` command. It takes a recorded `Generat
 ### Requirement: Carried ideas keep their parent's debate
 When a mutated `Generation` holds an `Idea` with `Lineage` of kind `carried`, the debate run SHALL copy that parent's `Debate` from the parent run named in the generation's `MutationOrigin`. The copy is identical except for its position and a `carried_from` slot holding the parent position. Copying SHALL make no model call and add no usage. The parent run's file SHALL match the pinned SHA-256, or the run SHALL be refused before any call.
 
+When the run's prosecutor role searches, a parent `Debate` whose prior art is unchecked SHALL NOT be copied. The run SHALL debate that idea afresh, as it debates a child, with no `carried_from`. Prior art is unchecked when the debate has no prosecutor `Critique`, when that critique has no `SearchReport`, when its `SearchReport` holds a `SearchError`, or when it declares no prior art found from searches that returned no results.
+
 #### Scenario: Parent debate copied
-- **WHEN** `seeker-debate` runs on a mutated generation whose position 13 carries parent 10
+- **WHEN** `seeker-debate` runs on a mutated generation whose position 13 carries parent 10, and parent 10's prosecution has a `SearchReport` with results and no errors
 - **THEN** the run's debate at position 13 has parent 10's critiques, defense and final statement, `carried_from` 10, and no call is made for it
+
+#### Scenario: Parent search never recorded
+- **WHEN** position 14 carries a parent whose prosecutor critique has no `SearchReport`, as the round-2 Kriegsspiel requiem's does
+- **THEN** the run debates position 14 with all three critics and the advocate, its debate has no `carried_from`, and its usage is charged to the run
+
+#### Scenario: Parent search failed
+- **WHEN** a carried parent's prosecutor `SearchReport` holds a `SearchError` with code `max_uses_exceeded`
+- **THEN** that idea is debated afresh rather than copied
 
 #### Scenario: Parent run changed
 - **WHEN** the parent run's file no longer matches the digest in the generation's `MutationOrigin`
 - **THEN** the debate run is refused, naming the parent run digest, and no call is made
 
 #### Scenario: Dry run counts only children
-- **WHEN** `seeker-debate --dry-run` runs on a mutated generation of 12 children and 3 carried parents
+- **WHEN** `seeker-debate --dry-run` runs on a mutated generation of 12 children and 3 carried parents whose prior art was checked
 - **THEN** it renders critic prompts for the 12 children only, and plans the tournament for 15 entrants
+
+#### Scenario: Dry run names carried ideas debated again
+- **WHEN** `seeker-debate --dry-run` runs on a mutated generation of 12 children and 3 carried parents whose prior art is unchecked
+- **THEN** it names each of the 3 as debated again, renders critic prompts for all 15, and counts 15 debates and 0 carried
 
 ### Requirement: Search outcomes are recorded
 Every critique from a role that searches SHALL carry a `SearchReport`. It gives the number of search results the call returned (`results_returned`), and a `SearchError` for each search that failed. Each `SearchError` gives an `error_code` and an `error_message`. A failure SHALL be recorded, never dropped, whether the search tool returned an error or code running the searches stopped with an error. Critiques from roles that do not search SHALL have no `SearchReport`. When a role that searches produces no valid answer, its `DebateFailure` SHALL carry the `SearchReport` of every call it made, the failed call excepted.
