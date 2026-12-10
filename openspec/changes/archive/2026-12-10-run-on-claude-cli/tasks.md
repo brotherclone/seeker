@@ -16,5 +16,5 @@
 ## 3. Docs and vault
 
 - [x] 3.1 Update `seeker.yaml`, `README.md`, `docs/generating.md` and `docs/scheduling.md`.
-- [ ] 3.2 Vault: add `Decisions/2026-12-04 Run on claude -p.md`.
-- [ ] 3.3 On the Mac: `claude` logged in to the Claude account, `uv run seeker-schedule install` again, and the next trigger's run record shows a cost with no API-key usage on the Console.
+- [x] 3.2 Vault: add `Decisions/2026-12-04 Run on claude -p.md`.
+- [x] 3.3 On the Mac: `claude` logged in to the Claude account, `uv run seeker-schedule install` again, and the next trigger's run record shows a cost with no API-key usage on the Console. Done: reinstalled 2026-12-08; the 12-09 and 12-10 triggers recorded est. $5.00 and $4.42, and Gabe approved archiving on 2026-12-10.
