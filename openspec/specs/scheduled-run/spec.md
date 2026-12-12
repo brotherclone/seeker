@@ -144,16 +144,12 @@ On the `api` backend, the API key SHALL be read from `ANTHROPIC_API_KEY`, else t
 - **WHEN** the backend is `claude-cli` and `.env` holds `CLAUDE_CODE_OAUTH_TOKEN`
 - **THEN** each `claude -p` process receives it, and it appears nowhere else
 
-### Requirement: The LaunchAgent is installed from config
-`seeker-schedule install` SHALL write and load a per-user LaunchAgent that runs `seeker-schedule run` through `uv run` daily at `schedule.hour` (default 2). It runs from the configured schedule workspace when one is set, else from the repository root. Its stdout and stderr SHALL go to the configured logs folder. Every path in the plist SHALL be worked out at install time from config, the `uv` on `PATH` and, on the `claude-cli` backend, the `claude` that a run would use, whose folder SHALL be on the agent's `PATH`. On the `claude-cli` backend, `install` SHALL refuse when no `claude` is found. `uninstall` SHALL unload and remove it.
+### Requirement: The LaunchAgent is written from config
+`seeker-schedule install` SHALL write and load a per-user LaunchAgent that runs `seeker-schedule run` through `uv run` daily at `schedule.hour` (default 2). It runs from the configured schedule workspace when one is set, else from the repository root. Its stdout and stderr SHALL go to the configured logs folder. Every path in the plist SHALL be worked out at install time from config and the `uv` on `PATH`. `uninstall` SHALL unload and remove it.
 
 #### Scenario: Install
 - **WHEN** Gabe runs `uv run seeker-schedule install` with no workspace configured
 - **THEN** a LaunchAgent firing daily at 02:00 is loaded, its plist names the repo root, `uv` and the logs folder, its `PATH` holds the folder of `claude`, and it holds no API key or login token
-
-#### Scenario: Install without the CLI
-- **WHEN** the backend is `claude-cli` and no `claude` executable is found
-- **THEN** `install` refuses, explaining where the CLI is looked for, and writes no plist
 
 #### Scenario: Install with a workspace
 - **WHEN** a schedule workspace is configured and exists, and Gabe runs `uv run seeker-schedule install` from the main checkout
@@ -166,6 +162,13 @@ On the `api` backend, the API key SHALL be read from `ANTHROPIC_API_KEY`, else t
 #### Scenario: Moved config
 - **WHEN** `seeker.yaml` sets a different logs folder and `install` runs again
 - **THEN** the reinstalled plist uses the new folder, with no code change
+
+### Requirement: The LaunchAgent finds the claude CLI
+On the `claude-cli` backend, `install` SHALL find the `claude` that a run would use and put its folder on the agent's `PATH`. It SHALL refuse when no `claude` is found.
+
+#### Scenario: Install without the CLI
+- **WHEN** the backend is `claude-cli` and no `claude` executable is found
+- **THEN** `install` refuses, explaining where the CLI is looked for, and writes no plist
 
 ### Requirement: The scheduled run never commits
 A scheduled run SHALL make no git commit, branch or push. Its files stay in the working tree for Gabe to commit on a feature branch.
