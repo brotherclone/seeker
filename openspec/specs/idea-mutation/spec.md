@@ -101,14 +101,15 @@ Each child `Idea` SHALL carry a `Lineage` naming its parent's position in the pa
 - **WHEN** mutation runs on a debate of round-1 generation `generations/2026-11-04-round-1-literal.yaml`
 - **THEN** the mutated generation's `MutationOrigin` has round 2
 
-### Requirement: Parents are carried into the mutated generation
+### Requirement: Parents with a machine are carried
 After the children, the mutated generation SHALL hold each parent that has a `StateMachine` as an `Idea` identical to its parent-generation `Idea`, except for its new position, a `Lineage` of kind `carried`, and zero usage, since its cost was spent in the parent round. Parents take the positions after the children, in survivor order, and their draws are copied unchanged. Carrying a parent SHALL make no model call.
-
-A parent without a machine SHALL NOT be carried. Its position in the parent run SHALL be listed in the generation's `retired_parents`, and its children SHALL still be made. When the parent was revised, the machine that decides is the revision's.
 
 #### Scenario: Carried parents
 - **WHEN** a mutated generation is made from three survivors that all have machines
 - **THEN** positions 13 to 15 hold the three parents in survivor order, each with lineage kind `carried`, and no model call was made for them
+
+### Requirement: Parents without a machine are retired
+A parent without a machine SHALL NOT be carried. Its position in the parent run SHALL be listed in the generation's `retired_parents`, and its children SHALL still be made. When the parent was revised, the machine that decides is the revision's.
 
 #### Scenario: Parents from before machines
 - **WHEN** mutation runs on `debates/2026-11-24-round-4-literal.yaml`, whose survivors have no machines
