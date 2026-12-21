@@ -1,0 +1,807 @@
+# Generation record (schema/seeker.yaml). Inputs are pinned: the embedded draw
+# batch, reading, model, role-file digest and git commit. Rerunning with the same
+# output path resumes, filling in only the positions without an idea.
+draw_batch:
+  seed: 7
+  deck_set_digest: 41909d46fec8ea3d0f3062810e78fd25be91b737e18bab6a19577f9e915a3050
+  draws:
+  - position: 1
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+  - position: 2
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+  - position: 3
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - rhythmicon
+    - liturgy
+  - position: 4
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - cryptography
+  - position: 5
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - zoetrope
+    - liturgy
+  - position: 6
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - zoetrope
+    - liturgy
+  - position: 7
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - rca-mark-ii
+    - liturgy
+  - position: 8
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - zoetrope
+    - ornithology
+  - position: 9
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - beekeeping
+  - position: 10
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - beekeeping
+  - position: 11
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - lumigraph
+    - beekeeping
+  - position: 12
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - knitting-patterns
+  - position: 13
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+  - position: 14
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - zoetrope
+    - liturgy
+  - position: 15
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - beekeeping
+reading: literal
+role_name: mutator
+model: claude-opus-5-5
+role_digest: f5e35fa86a8e37710d5984fc4cfba7bf08c677cd2722dc197d6c1b9b448bc62b
+git_commit: e76eb1d2f4b728ce9790ebf2e8e8e39c171559fb
+generated_at: '2026-11-28T07:00:14.864475Z'
+ideas:
+- position: 1
+  statement: A single-take film shot from inside one hollow Kriegsspiel block during a 1:1 game, scored
+    only by Compline sung live around the table, that ends wherever the umpire's dice kill its block,
+    because the night office's fixed order lets every viewer hear exactly which unsung responses the death
+    took.
+  subject: A single-take real-time film shot from a lens hidden in one Kriegsspiel unit block, with Compline
+    sung live around the map table
+  behavior: A tiny camera sealed inside one hollow brass unit block records a single uncut take at block
+    height while two vestry-separated commanders play an 1824 Kriegsspiel at 1:1 time. Neither commander
+    nor the umpire knows which block holds the lens. Four singers stand around the table and sing Compline
+    straight through, versicle and response, and their voices are the film's only soundtrack. When the
+    umpire's dice remove the camera block, he lifts it off the map and the take, and the film, ends wherever
+    the office has reached. If the block survives, the film ends at the final blessing. There is one attempt
+    and no edit, and whatever that single game produced is the film.
+  rationale: 'Kriegsspiel exists to limit what each piece can know, and a lens at block height turns that
+    limit into the frame: the film sees only what one soldier-sized object sees. Compline''s order is
+    fixed and widely known, ending with the Nunc dimittis and the prayer to be kept through the night,
+    so a viewer feels exactly how much was left unsung when the frame dies. The break needs no explanation
+    because the liturgy itself marks what was lost. No one chose the camera''s fate, so nobody can stage
+    it, and the piece cannot repeat as the lecture-style ritual its parent risked becoming.'
+  card_readings:
+  - card: real-time-only
+    interpretation: One uncut take on a 1:1 game clock, with one attempt only, so the film's length is
+      set live by the game and never by an editor.
+  - card: kriegsspiel
+    interpretation: 'The literal 1824 Prussian wargame: metal blocks on a terrain map, commanders kept
+      apart sending written orders, and an umpire whose casualty dice remove units, here including the
+      one carrying the lens.'
+  - card: liturgy
+    interpretation: Compline, the fixed night office of call and response, sung through in order as the
+      take's soundtrack, so its familiar ending is the yardstick the cut is measured against.
+  usage:
+    input_tokens: 2849
+    output_tokens: 2535
+    cache_read_tokens: 0
+    cache_write_tokens: 1257
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+- position: 2
+  statement: A single-take film of Vespers sung antiphonally by two choir sides that are also Kriegsspiel
+    armies, where each singer is a block silenced by an umpire's tap when the dice kill it, because losses
+    become audible gaps in a prayer and the office ends when one side cannot answer.
+  subject: A single-take, real-time film of sung Vespers in a church chancel, in which the two antiphonal
+    choir sides fight a Kriegsspiel game
+  behavior: Two choir sides sing Vespers antiphonally in one unbroken take. Each side is an army, and
+    each singer stands for one metal block. Side leaders write orders between verses, and servers carry
+    them to an umpire at a hidden map table. When his casualty dice kill a block, he taps that singer's
+    shoulder mid-verse, and the singer stays silent for the rest of the office. The film runs uncut until
+    one side can no longer sing its verse, and only then does the antiphony collapse.
+  rationale: In Kriegsspiel a loss reached the commander as an abstract report. Here a loss is a voice
+    cut off in the middle of a prayer. The singer learns of it by a tap on the shoulder, and the viewer
+    hears it as the harmony thinning, so nothing needs announcing. Antiphony needs two sides to keep answering,
+    so a rout literally ends the office.
+  card_readings:
+  - card: real-time-only
+    interpretation: One unedited take, no retakes, screened at its full running length. The office and
+      the game share one clock, so the film ends when one side falls silent.
+  - card: kriegsspiel
+    interpretation: 'The literal 1824 Prussian wargame: hidden terrain map, metal unit blocks, written
+      orders carried by runners, and an umpire whose casualty dice decide losses.'
+  - card: liturgy
+    interpretation: Sung Vespers in antiphonal form, with decani and cantoris alternating psalm verses
+      across the chancel. Each side's verse is the call the other side must answer.
+  usage:
+    input_tokens: 2969
+    output_tokens: 2705
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+- position: 4
+  statement: A live, unrecorded three-camera film of a First World War Kriegsspiel fought at 1:1 time
+    between a war diary's zero hour and close, where every order and casualty report must be hand-enciphered
+    in Playfair, because at real-time speed the minutes spent at cipher squares become both the film's
+    dead air and the battle's losses.
+  subject: A live, never-recorded three-camera cinema broadcast of a Kriegsspiel game played with WWI
+    field ciphers
+  behavior: A First World War engagement, chosen because its battalion war diary records zero hour and
+    the end of the action, is re-fought freely on an 1824-style Kriegsspiel table at 1:1 time and shot
+    live by three cameras. The feeds are vision-mixed straight to a cinema screen with no pause and no
+    recording. One camera looks down on the umpire's map. The other two hold on two signal clerks seated
+    in separate rooms with the commanders. Every order and every casualty report must be enciphered by
+    hand in Playfair, the field cipher the British Army actually used, under keys set by the umpire, then
+    carried by runner and deciphered at the other end. The umpire never waits. Blocks move and casualty
+    dice fall while messages are still half-written. The audience watches pencils crawl across 5×5 squares
+    while the battle moves on in the top shot. A commander often decrypts his own losses a letter at a
+    time, after the unit is already gone. At the diary's closing hour the transmission cuts mid-word.
+    The final frames before the cut show only undeciphered ciphertext.
+  rationale: Kriegsspiel already hides the battle from the commanders. Adding a real period cipher at
+    real time puts a price on secrecy, paid in minutes, and the umpire spends those minutes as casualties.
+    Film is the right medium for this. The camera cannot skip the cipher work, so the audience sits through
+    the same dead air the signallers did, and the cost of encryption is felt as screen time. Nobody explains
+    the cost. Nothing is explained to the commanders. They discover the price of every order they encipher
+    through losses that arrive too late to act on. Only the diary's start and end hours are needed, and
+    WWI battalion diaries are digitised. Playfair needs nothing but pencils, so one person can stage this
+    with three cameras and a cheap vision mixer.
+  card_readings:
+  - card: real-time-only
+    interpretation: The film is a single live vision-mixed broadcast at 1:1 with the historical engagement.
+      It is never paused, edited or recorded, and it cuts at the war diary's closing hour.
+  - card: kriegsspiel
+    interpretation: 'The literal 1824 Prussian wargame: a map table with unit blocks, commanders kept
+      apart and sending written orders by runner, and an umpire whose dice decide losses and who is the
+      only one who sees the whole board.'
+  - card: cryptography
+    interpretation: The Playfair digraph cipher, enciphered and deciphered by hand with pencil and key
+      square, exactly as WWI signallers used it for tactical messages.
+  usage:
+    input_tokens: 2877
+    output_tokens: 2017
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: liturgy
+- position: 6
+  statement: A curtained prie-dieu zoetrope, cranked live through one unrecorded intercession service,
+    where each worshipper in turn kneels at the slits and voices a petition describing an ambiguously
+    drawn figure, and the unseeing room answers 'Lord, hear our prayer', because a slit drum only admits
+    one viewer at a time and intercession exists to carry one witness's sight to everyone.
+  subject: A small hand-cranked zoetrope inside a curtained prie-dieu, used once for a live, unrecorded
+    Prayers of the People led by its maker
+  behavior: 'A 40 cm card drum turns on a lazy susan inside a curtained prie-dieu in a dim chapel or gallery.
+    It is lit by one candle and turned by the performer''s crank, steadily, for the whole thirty-minute
+    service, which is never filmed. The strip is twelve hand-inked frames of one figure whose raised arm
+    is drawn ambiguously, so it can read as beckoning, waving goodbye, warding off or drowning. The performer
+    leads the Prayers of the People. Each turn, one person is called to kneel at the slits, watch the
+    moving figure, and voice a petition naming only what they see: ''For the one who is waving us away.''
+    The rest of the room, who have never seen the drum, answer ''Lord, hear our prayer.'' Then the next
+    witness kneels. No one may look out of turn. The congregation builds its picture of the figure only
+    from contradictory spoken reports.'
+  rationale: 'A zoetrope can only be watched closely through its slits, so it is a cinema for one. The
+    intercessions are the liturgy''s form for carrying one person''s concern to a whole room. Putting
+    the two together turns film into testimony. The flicker and the ambiguous gesture make each witness
+    see something different, and the responding room must pray for a figure it knows only through disagreeing
+    reports. The piece needs no parish rota or hours of cranking: one person, a small drum and half an
+    hour.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The drum turns without stopping for the length of the service and is never recorded.
+      The motion exists only at the slits, and to everyone else only as live spoken testimony.
+  - card: zoetrope
+    interpretation: A literal slotted card drum with a twelve-frame hand-drawn strip, seen through its
+      slits by one viewer at a time and lit by a single candle.
+  - card: liturgy
+    interpretation: 'The Prayers of the People as call and response: a witness voices a petition, and
+      the room answers ''Lord, hear our prayer.'''
+  usage:
+    input_tokens: 3363
+    output_tokens: 2970
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+- position: 7
+  statement: A hand-cranked replica of the RCA Mark II's punched-paper-tape reader, run unbroken in a
+    parish nave between a war diary's zero and closing hours, punches one memorial name's column into
+    a looping Reveille after each 'Grant them eternal rest', because the prayed-for rest audibly assembles
+    the call that wakes soldiers.
+  subject: A hand-cranked punched-paper-tape reader in a parish nave, built on the pattern of the RCA
+    Mark II and starting with blank tape. Its brush contacts sound oscillators and its lantern gate projects
+    the holes as light, for a single unrecorded Office of the Dead.
+  behavior: 'A parish chooses a memorial engagement whose battalion war diary (WO 95) records both zero
+    hour and the hour the action closed. In the nave stands a hand-cranked reader built on the pattern
+    of the RCA Mark II. It is a wide loop of blank paper tape, one column per name on the memorial, drawn
+    over a drum where spring-brass brushes close a contact wherever a hole passes. Each brush drives one
+    square-wave oscillator from the Mark II''s tuning-fork-derived scale through a small amplifier. Directly
+    after the brushes the tape runs through a lantern gate, so every hole throws a moving point of light
+    onto the chancel wall: a projected strip of punched light. The columns map Reveille, stretched so
+    that each name owns exactly one time-step, and each name is lettered beside its column. At zero hour
+    the loop starts turning blank and silent, cranked in shifts at a steady rate, with nothing recorded.
+    The officiant reads the names at even intervals. After each one the congregation answers ''Grant them
+    eternal rest'', and a warden punches that name''s holes with a hand punch as the column passes. At
+    first, single tones and lone sparks surface at random points in the loop and mean nothing. Hours on,
+    they crowd into fragments of a bugle phrase. The last response completes the call, and for a few minutes
+    Reveille sounds whole and the wall is full of marching light. At the diary''s closing hour the crank
+    stops. The loop coasts and halts with whichever column sits under the brushes, so a single note is
+    held unresolved and one constellation of light stays fixed on the wall.'
+  rationale: 'The RCA Mark II was a machine that could never perform. Composers punched its tape in advance
+    and pressed the result to lacquer. Forcing its reading method to run live and unrecorded turns the
+    tape into the event itself. The parent''s lesson holds: accumulating rather than erasing keeps the
+    early stretch illegible, because scattered tones and sparks don''t read as anything until they fuse.
+    Here the contradiction is audible as well as visible. The words ask for rest while the tape assembles
+    the bugle call that wakes soldiers, so the congregation''s own prayers build a summons to get up.
+    The ending stays contingent on where the coasting loop stops. One person can build it: plywood drum,
+    hub bearing, brass brushes, a handful of oscillators, a lantern, a punch and a paper roll.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The tape loop is cranked without a break from the war diary's zero hour to its closing
+      hour. Nothing is recorded to disc or film, so the call exists only while the loop turns in front
+      of those present.
+  - card: rca-mark-ii
+    interpretation: 'The literal 1957 Columbia-Princeton machine''s method: a wide punched paper roll
+      read by brushes making contact through holes to key oscillators. It is rebuilt here as a hand-cranked
+      reader whose tape is punched live.'
+  - card: liturgy
+    interpretation: The Office of the Dead's call and response. The officiant names a man, the congregation
+      answers 'Grant them eternal rest', and that answer is what punches his column into the tape.
+  usage:
+    input_tokens: 3449
+    output_tokens: 2426
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: zoetrope
+- position: 8
+  statement: A dawn-chorus zoetrope whose 24-frame gull wingbeat gets one frame for each species from
+    a wood's 1970s census heard by ear between civil twilight and the end of the survey window, because
+    missing species leave visible hitches at specific points in the stroke, so whether the bird ever flies
+    depends on that morning.
+  subject: A small turntable-driven card zoetrope run once per dawn by a lone birder at an old census
+    point, filled only by species heard that morning
+  behavior: 'Before dawn the birder sits at a fixed spot in a local wood, at the point used for that wood''s
+    1970s breeding-bird census. They bring a 40 cm card zoetrope with 24 slits, mounted on a battery record-player
+    turntable running at 33 rpm. That gives about 13 frames a second, smooth enough to read as flight.
+    The birder hand-draws a 24-frame wingbeat cycle of a single gull, traced from Marey''s chronophotographs.
+    Each card is lettered at its foot with one of the 24 species most often recorded at that spot in the
+    old census. The species are assigned to the cards in census order, not by wing position. At civil
+    twilight the drum starts turning empty. Through the dawn chorus, the birder listens. The first time
+    each listed species is identified by ear, its card goes into its sleeve while the drum is stopped
+    by a fingertip for two seconds. Species that are not on the list add nothing. At first the slits show
+    a lone wing pose flaring at random. Then fragments ghost and clump together. Gaps leave hitches at
+    particular points in the stroke: a missing cuckoo might stall the downstroke, a missing willow tit
+    the recovery. At sunrise plus two hours the turntable is switched off and the drum coasts to rest
+    on whatever pose faces the slit. Nothing is filmed, photographed or tallied elsewhere. Each morning''s
+    bird exists only in that hour and is emptied out before the next.'
+  rationale: 'A zoetrope cannot fake motion: a missing frame shows as a visible hitch at one specific
+    point in the stroke. Tying each frame to a species from an old census turns a list of birds into the
+    physical question of whether a bird can fly. Because the frames are filled in the order the birds
+    are heard, not in cycle order, the drum stays unreadable flicker for most of the morning. There is
+    no fixed moral to decode in ten minutes, because nobody knows whether this particular dawn will hold
+    enough of the old list to make it fly. The judgement comes from the birder''s ears in the moment rather
+    than from a script. That keeps the parent''s strengths: accumulation, ghosting fragments that fuse,
+    and a chance ending where the drum coasts to a stop. It also fixes the staffing objection, since one
+    person, a turntable and a hand-drawn strip are all it needs.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The drum turns only between civil twilight and the end of the survey window, filled
+      live by what is heard. It is never recorded or replayed and is emptied after each morning.
+  - card: zoetrope
+    interpretation: The literal slotted drum and card strip, viewed through slits, which makes a gull's
+      wingbeat cycle move only when its 24 evenly spaced frames are all present.
+  - card: ornithology
+    interpretation: Literal birding by ear. A breeding-bird census checklist and the dawn chorus decide
+      which frames exist, one identified species per card.
+  usage:
+    input_tokens: 6935
+    output_tokens: 3445
+    cache_read_tokens: 2514
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: liturgy
+- position: 9
+  statement: A single-take, real-time film from the chest of a Kriegsspiel umpire adjudicating a real
+    August robbing raid between two hives, whose beekeepers command blind from sheds by written order,
+    because robbing is genuine war on its own unstoppable clock, so the film catches 1824 staff doctrine
+    lagging a fight nobody can pause or script.
+  subject: A live, single-take documentary shot from a Kriegsspiel umpire's chest camera during a real
+    robbing raid in a small apiary
+  behavior: 'Shooting waits on an August nectar dearth, when a strong colony is already robbing a weak
+    nucleus that the beekeeper would otherwise combine. The moment fighting starts at the nuc''s entrance,
+    the camera rolls and does not cut until the raid ends: the robbers quit, the nuc''s entrance holds,
+    or the nuc is emptied. Each colony is assigned a beekeeper-commander who sits in a separate shed at
+    a table with Reisswitz''s 1824 Kriegsspiel apparatus. That means a map of the apiary bench drawn at
+    the rule''s scale, the game''s lead blocks standing for fighting strength at each entrance, and paper
+    for orders. Commanders see and hear nothing of the hives. The umpire walks between the hives and the
+    sheds with the camera on his chest. He estimates the fight and moves the blocks on each map. He writes
+    dispatches in the game''s terse style, such as ''enemy pressing at the entrance, guards thinning.''
+    He rolls the game''s dice to set how late each written order arrives. The commanders may only order
+    real beekeeping measures: narrow the entrance, fit a robbing screen, throw a wet sheet, smoke the
+    robbers, close the strong hive. A veiled runner carries out each order at the hive as written, even
+    when the bees have already moved on. The film is the umpire''s unbroken view. It shows bees grappling
+    at the landing board, then his pencil and the commanders'' faces in the sheds, then the runner arriving
+    too late. There are no names, no memorial, and no bees standing for anything but themselves.'
+  rationale: 'Kriegsspiel was built to simulate war for men who could not see the battle. A robbing raid
+    is a real war between colonies that keeps its own pace and outcome no matter what the players do.
+    So the umpire is no longer inventing a fight. He is failing to keep up with one. This is the opposite
+    of the parent. The hive is not a mood signal or a memorial, and nothing is told to the bees. The hive
+    is the battlefield, and the commanders'' orders really change who survives. The film gets the one
+    image no spectator of a wargame ever has: the true battle and the dispatch side by side, live, drifting
+    apart. Prussian staff doctrine applied to insects is absurd and exact at once, and that beats reverence.'
+  card_readings:
+  - card: real-time-only
+    interpretation: One unbroken take that starts when real robbing starts and ends when the raid ends,
+      with no pause, because the bees will not wait for a turn.
+  - card: kriegsspiel
+    interpretation: 'The literal 1824 Reisswitz game: scaled map, lead blocks, umpire-only dispatches,
+      written orders and dice, here deciding how late each order arrives.'
+  - card: beekeeping
+    interpretation: 'A real dearth-season robbing raid between two colonies, with the actual beekeeping
+      countermeasures as the only orders a commander may give: entrance reducer, robbing screen, wet sheet,
+      smoke.'
+  usage:
+    input_tokens: 3216
+    output_tokens: 3322
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 15
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+- position: 10
+  statement: A live single-take film of an observation hive's dance floor, projected beside an 1824 Reisswitz
+    Kriegsspiel map of the land around the apiary, where the umpire decodes each waggle dance into the
+    game's only scouting report and commanders march blocks to hold the fields bees are working, because
+    the dances are true, perishable intelligence, so the war exists only today.
+  subject: A live, unrecorded single-take film of an observation hive's dance floor, projected sun-aligned
+    beside a literal 1824 Kriegsspiel table mapped at 1:8000 from the countryside around the apiary
+  behavior: An observation hive sits beside an 1824 Reisswitz Kriegsspiel table. The table holds a 1:8000
+    map of the real land within three kilometres of the apiary, played with the Anleitung's blocks and
+    dice. A camera on the hive's dance floor feeds one unbroken live take, which is projected onto a frosted
+    panel at the map's edge. The panel is rotated so that vertical on the comb lines up with the sun's
+    current bearing on the map. Forage is the objective. Whenever a forager waggles, the umpire lays a
+    protractor on the projected run, times it with a stopwatch, and pins a flag where the bees are actually
+    feeding. That flag is the only scouting report either commander gets. The two sides march blocks under
+    the rules as written to seize and hold those fields. Whoever holds the most flagged ground when the
+    last foragers come home and the dance floor goes still wins. The audience stands around the table
+    watching the projection and the blocks together. Nothing is recorded, and the game cannot be replayed,
+    because tomorrow the bees will dance different fields.
+  rationale: 'Reisswitz built the Kriegsspiel around scarce, late, partial reconnaissance, yet in every
+    game ever played the umpire has made that intelligence up. A honeybee colony runs a real reconnaissance
+    service: its scouts report direction and distance to live targets that open and close by the hour.
+    That makes this the first Kriegsspiel whose intelligence is true, imperfect and perishable on its
+    own terms. The live film is not a stand-in for grief. It is the working instrument everyone reads
+    together. Liveness is forced by the bees rather than worn as a badge, and the uncanny comedy of Prussian
+    staff doctrine chasing clover replaces the memorial hush.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The game runs at 1:1 from the first forage flights to the last, in the Anleitung's
+      own two-minute turns, on one unrecorded live take, because the dances only describe forage that
+      is open right now.
+  - card: kriegsspiel
+    interpretation: The literal 1824 Reisswitz wargame (1:8000 map, lead blocks, casualty dice, separated
+      commanders, an umpire who controls all intelligence), played from the Anleitung as written.
+  - card: beekeeping
+    interpretation: A real glass observation hive whose foragers' waggle dances, read by the beekeeper-umpire
+      with protractor and stopwatch, are the game's reconnaissance.
+  usage:
+    input_tokens: 3354
+    output_tokens: 2595
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 15
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+- position: 11
+  statement: A live, single-take, unrecorded Lumigraph film in which a performer plays Fischinger's light
+    organ to a glass observation hive, using red (invisible to bees) as rest and blue as provocation,
+    because the colony answers late and on its own moods, so the performer must read and placate a living
+    accompanist Fischinger's records never were.
+  subject: A rebuilt Fischinger Lumigraph played at night facing a glass observation hive, shot in one
+    unbroken live take and projected to an audience next door
+  behavior: 'After dark, a performer plays a faithful rebuild of the Lumigraph: an elastic screen pushed
+    by hand into a thin plane of coloured light. The screen faces a glass observation hive a metre away.
+    A contact mic in the comb is the only soundtrack. The performer has no score and plays the colony
+    instead of a record. Bees are blind to red but see blue and green, so red gestures are silent to the
+    hive and blue ones wake it. The miked roar swells, lags and sometimes stays up for reasons of heat,
+    queen or forage. One camera frames the glowing screen with the hive glass in the foreground. Its single
+    unbroken take is projected live to a small audience in the next room and never recorded. The audience
+    watches the performer try to read the comb, overshoot into an agitated roar and spend minutes in red
+    waiting for it to settle. The show ends when the performer chooses to stop, or when the colony will
+    not come down.'
+  rationale: Fischinger played his Lumigraph to finished gramophone records, which never answered back.
+    Here the accompaniment is a colony that sees half the instrument's palette, responds late and has
+    its own weather. That makes the light organ a two-way instrument the player cannot fully read. The
+    parent's working engine, a person acting on a living signal they partly misread, survives without
+    the memorial trappings or the bees-as-grief metaphor. Real time is the only possible form, because
+    a colony's arousal builds and decays on its own clock, so every overshoot has to be lived through
+    on camera.
+  card_readings:
+  - card: real-time-only
+    interpretation: The Lumigraph performance, the hive's response and the projected single-take film
+      all happen live with no pause, retake or recording, because a stirred colony cannot be reset.
+  - card: lumigraph
+    interpretation: 'Oskar Fischinger''s actual light organ, rebuilt to his 1955 patent: the performer
+      pushes an elastic screen into a thin plane of coloured light, and only the pushed shapes glow.'
+  - card: beekeeping
+    interpretation: A real glass observation hive with a contact mic, and the beekeeper's working fact
+      that bees cannot see red light, which is why night inspections use red lamps.
+  usage:
+    input_tokens: 3288
+    output_tokens: 2708
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 15
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: kriegsspiel
+- position: 12
+  statement: A live, unrecorded single-take film of a knitter working a 1915 Red Cross sock chart, projected
+    in each Kriegsspiel commander's shed, where the umpire inks every casualty as a purl stitch, because
+    hand-knitting speed delays each loss by minutes or hours, so commanders press attacks on stale counts
+    the way 1916 runners' dispatches forced them to.
+  subject: A live, unrecorded single-take overhead film of a knitter's hands working a WWI Red Cross sock
+    chart, projected on the wall of each Kriegsspiel commander's shed with the audience seated behind
+    him
+  behavior: A parish's First World War engagement is chosen because its battalion war diary fixes the
+    hours fighting began and ended. It is re-fought at 1:1 time with the literal 1824 Reisswitz rules
+    from the Anleitung, in Leeson's translation. Play uses the rule's own blocks and casualty dice, on
+    a map drawn at the rule's scale from contemporary trench maps. The two commanders sit apart in garden
+    sheds and send written orders by runner, with about a dozen audience members behind each one. The
+    umpire never speaks to them. Each side has a knitter sitting at the umpire's table, working the 1915
+    British Red Cross service-sock pattern from a printed chart. Its rounds are plain knit squares on
+    squared paper. When dice strike a block, the umpire inks a purl symbol into the next unworked square
+    of that side's chart. The knitter reaches it only when her needles get there, at about twenty-five
+    stitches a minute. One locked-off camera films her hands and the growing tube of khaki wool in a single
+    unbroken take, and the image is projected on the commander's shed wall. He decides whether to press
+    or withdraw by counting purl bumps as they surface. Her own dropped stitches and uneven tension blur
+    the count, and the audience watches him read it. At the diary's closing hour she casts off wherever
+    she is, and both projectors go dark. Nothing is recorded.
+  rationale: In the real 1916 fighting, commanders lost battles less to missing information than to late
+    information. Runners took hours, so orders answered a situation that no longer existed. A hand-knitting
+    chart reproduces that lag mechanically rather than symbolically. A purl inked now stays invisible
+    until the needles reach it and a few rows rise over it, so the commander is always reading casualties
+    from the past while the dice keep rolling in the present. Real time is the whole mechanism. Because
+    the pace of a human hand cannot be sped up, the commander has to commit to attacks on a count he knows
+    is stale, and the audience behind him watches him do it. The parent piece showed that the strong part
+    was a man acting on a signal he cannot fully decode. Here the signal stays ambiguous through dropped
+    stitches and lag, but its noise comes from labour and delay rather than from a borrowed bees-as-grief
+    ritual.
+  card_readings:
+  - card: real-time-only
+    interpretation: Game, knitting and projection run on a 1:1 clock between the war diary's opening and
+      closing hours, with no pause, replay or recording. The knitter's actual hand speed sets how fast
+      news can travel.
+  - card: kriegsspiel
+    interpretation: 'The literal 1824 Reisswitz Prussian wargame, played from the Anleitung as written:
+      blocks, scaled terrain map, separated commanders sending written orders, and an umpire whose casualty
+      dice decide losses and who alone controls what the players learn.'
+  - card: knitting-patterns
+    interpretation: 'A literal knitting chart: the 1915 Red Cross service-sock pattern on squared paper.
+      The umpire overwrites knit squares with purl symbols to mark casualties, and the knitter works it
+      stitch by stitch.'
+  usage:
+    input_tokens: 3263
+    output_tokens: 2337
+    cache_read_tokens: 1257
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 15
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: beekeeping
+- position: 13
+  statement: A live-projected Kriegsspiel requiem that re-fights a parish's memorial battle at 1:1 time
+    on an 1824 map table, the umpire's casualty dice calling each dead man's name for the congregation
+    to answer 'Grant them eternal rest,' because chance deciding who is named restores the arbitrariness
+    and complicity a tidy alphabetical war memorial erases.
+  subject: A live, unrecorded overhead projection of a historical Kriegsspiel table, performed as a parish
+    requiem service
+  behavior: A parish's own engagement (one battle from its war memorial) is re-fought on a von Reisswitz-style
+    1824 map table. An overhead camera feeds a projector in the nave directly, with nothing stored. Two
+    parishioners command from separate vestries and send written orders by runner, under the umpire's
+    clock. Moves run at 1:1 with the historical timeline, and the game is never paused. Whenever the umpire's
+    casualty dice strike a block, the officiant reads the next name drawn from the memorial roll, and
+    the congregation answers 'Grant them eternal rest.' When the real engagement's hour of ending arrives,
+    the projector is switched off mid-move. Any names not yet called are then read in silence by each
+    person from a printed roll.
+  rationale: Memorials list the dead alphabetically and by rank, which makes their dying look orderly.
+    Kriegsspiel was built to turn soldiers into calculable losses. When its dice call the requiem, the
+    congregation sees the arithmetic and the randomness together. A real name lands on whichever block
+    the dice happen to hit, and the clock can run out before some names are reached. Parishioners give
+    the orders that 'kill' their own great-grandfathers' names. That gives the mourning stakes and complicity,
+    so it never reads as a mindfulness program.
+  card_readings:
+  - card: real-time-only
+    interpretation: The game runs on a 1:1 clock against the historical battle, with no pause, no replay
+      and no recording, and the service ends at the hour the real fighting stopped.
+  - card: kriegsspiel
+    interpretation: 'The literal 1824 Prussian wargame: a terrain map with metal unit blocks, commanders
+      kept apart and sending written orders, and an umpire whose casualty dice decide losses.'
+  - card: liturgy
+    interpretation: 'An Office of the Dead with call and response: each casualty result is a call, the
+      reading of a real dead man''s name, and the congregation answers with the requiem response.'
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: carried
+    swapped_axis: null
+    replaced_card: null
+- position: 14
+  statement: A candlelit church zoetrope whose soldier's walk cycle has one frame per name on the parish
+    memorial, cranked unbroken from the war diary's zero hour to its closing hour while each name read
+    and answered is lifted from the drum, because the congregation watches its own responses break a man's
+    stride until only a motionless still remains.
+  subject: A large hand-cranked zoetrope stood in a parish nave for a single, unrecorded Office of the
+    Dead
+  behavior: The parish picks the memorial engagement whose battalion war diary (WO 95) fixes both zero
+    hour and the hour the action closed. A two-metre slotted drum stands in the nave, lit from inside
+    by candles. It carries a hand-drawn walk cycle of one soldier in period kit, advancing. The cycle
+    has exactly as many frames as the memorial has names, and each frame is lettered at its foot with
+    one name. Sidesmen take turns cranking the drum at a steady rate from zero hour to the closing hour,
+    without stopping. Nothing is filmed or photographed. The congregation stands around the drum, looking
+    through the slits. The officiant reads names at even intervals across those hours. After each name
+    the congregation answers 'Grant them eternal rest', and a warden lifts that frame out of the moving
+    drum. Nobody announces what the removals will do. At first the man walks smoothly. Then he hitches,
+    limps, jumps and strobes as gaps open in the cycle. At the diary's closing hour one frame is left,
+    the one name never read aloud. The drum keeps turning, and through the slits there is only a man standing
+    still.
+  rationale: A zoetrope makes a living body only while every frame is present and evenly spaced, so each
+    frame that goes is felt in the eye as a stumble before anyone works out the cause. Nobody explains
+    complicity. The congregation watches its own spoken responses take apart a man's stride, one hitch
+    at a time. The ending is the medium itself running backwards, from moving picture to still photograph,
+    and it happens at the hour the war diary says the fighting stopped. The only historical facts needed
+    are two diary hours and a memorial roll, and the parts are paper, a drum, candles and a crank.
+  card_readings:
+  - card: real-time-only
+    interpretation: The drum turns without a break, from the war diary's zero hour to its closing hour,
+      with no pause, recording or replay. The animation exists only while it spins in front of the people
+      present.
+  - card: zoetrope
+    interpretation: The literal 1830s slotted drum and paper strip, viewed through slits, which makes
+      motion out of an unbroken, evenly spaced sequence of frames, here a soldier's walk cycle.
+  - card: liturgy
+    interpretation: The Office of the Dead's call and response. The officiant calls a dead man's name,
+      the congregation answers 'Grant them eternal rest', and that answer is what takes his frame out
+      of the drum.
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: carried
+    swapped_axis: null
+    replaced_card: null
+- position: 15
+  statement: A live, unrecorded single-take film of the inside of an observation hive that runs while
+    a Kriegsspiel re-fights a parish's war-memorial battle at 1:1 time, its umpire telling the bees each
+    struck block's hidden name, because a colony's alarm builds and decays on its own clock, so the commanders'
+    only casualty report is a roar nobody can script or stop.
+  subject: A live, unrecorded single-take film projected from inside a glass observation hive while a
+    Kriegsspiel is played out of the audience's sight in a parish apiary
+  behavior: 'A parish''s First World War engagement is chosen because its battalion war diary (WO 95)
+    fixes the hours fighting began and ended. It is re-fought freely on an 1824-style Kriegsspiel map
+    table at 1:1 time, never paused or recorded. One name from the memorial roll is hidden under each
+    unit block, and the commanders are given nothing beyond the rules. The two commanders sit in separate
+    garden sheds and send written orders by runner. When the umpire''s dice strike a block, he turns it
+    over and carries it to a glass observation hive. Following the old custom of telling the bees, he
+    knocks three times and speaks the name to the hive. A contact mic inside the hive feeds a small speaker
+    in each shed. The commanders get no casualty report: their only report is the hive''s roar swelling.
+    The audience sits in the dark and never sees the game. They watch a single unbroken live projection
+    from an infrared camera inside the hive. Each knock sends a shudder across the comb. An assault stacks
+    knocks faster than the colony can settle. At the diary''s closing hour the umpire drapes the hive
+    in black crepe and the projector is switched off. Nothing is kept.'
+  rationale: Telling the bees was how rural households registered a death, so the custom fits the job,
+    and unlike a reading of names it cannot be scripted. A colony's alarm builds and decays on its own
+    biology. A run of casualties leaves the hive roaring long after the dice go quiet, and neither the
+    umpire nor the artist can stage it or stop it. A commander learns that an order killed men from a
+    sound that will not settle, not from a theme he was told in advance. The audience watching the comb
+    sees the war only as the disturbance it causes. That works as cinema because the footage exists only
+    in the hour it is made.
+  card_readings:
+  - card: real-time-only
+    interpretation: The game, the hive feed and the projection run on a 1:1 clock against the historical
+      engagement's start and end hours, with no pause, no replay and no recording, and the show ends when
+      the real fighting stopped.
+  - card: kriegsspiel
+    interpretation: 'The literal 1824 Prussian wargame: a terrain map with unit blocks, commanders kept
+      apart and sending written orders, and an umpire whose casualty dice decide losses and who alone
+      tells the players what happened.'
+  - card: beekeeping
+    interpretation: A real glass observation hive and the English beekeepers' custom of telling the bees
+      of a death and draping the hive in black crepe.
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 15
+    mutation_kind: carried
+    swapped_axis: null
+    replaced_card: null
+failures:
+- position: 3
+  reason: 'model call failed: no usable answer for idea_draft (stop reason: max_tokens)'
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+- position: 5
+  reason: 'model call failed: no usable answer for idea_draft (stop reason: max_tokens)'
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+usage:
+  input_tokens: 35563
+  output_tokens: 27060
+  cache_read_tokens: 12570
+  cache_write_tokens: 1257
+  web_search_requests: 0
+estimated_cost_usd: 0.692251
+mutation:
+  parent_run_path: debates/2026-11-24-round-4-literal.yaml
+  parent_run_digest: f98bc932abc43da0a732f505b37208bb39af0192907dc111dd7d361678548f81
+  mutation_seed: 7
+  round: 5
+stop_reason: null

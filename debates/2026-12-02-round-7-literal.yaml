@@ -1,0 +1,3747 @@
+# Debate-run record (schema/seeker.yaml: DebateRun). Inputs are pinned: the
+# generation file's digest, every role file's digest and the tournament seed.
+# Rerunning with the same output path resumes where the run stopped.
+generation_path: generations/2026-12-02-round-7-literal.yaml
+generation_digest: 6549b1419153b31615c54fc0c1ea3f6b70629b7991f3562ea0e0cda1573b95a3
+role_digests:
+- role_name: prosecutor
+  role_digest: 875fd83a0330d080609ac23b61a5a9fc7b943436224d7f3581f9d0f5a893bb48
+- role_name: skeptic
+  role_digest: 02c91d6916769310ed04e23b80cd216423c7c77b0c5840e8dd090273655cb947
+- role_name: taste_critic
+  role_digest: 35f2b6ae593e03e958db03c6aa724c70e730ba341a0c259c82c8fd68486c46dd
+- role_name: advocate
+  role_digest: d8d6e64b5c99417cc0c265e1f90f4ac949602639745deadbcf3b435b91b8bb37
+- role_name: judge
+  role_digest: 6912eed7650e2defb3c2783659de5a31eb7d0c2b909cd23808ff8203a5bec408
+catalog_digest: addb50bc5d09bd43226d4e042e00191c6a7e8c8805e7373d748b957b87af6096
+git_commit: dd3432bcdd36979c40ab81b836f06fb710b72888
+tournament_seed: 7
+started_at: '2026-12-02T13:43:33.969471Z'
+budget_usd: 4.889142
+stop_reason: finished
+debates:
+- position: 1
+  critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The Pi, switcher and gate machine is an ordinary live telematic link with a random per-direction
+      mute, so a close neighbour already exists in networked performance, the Kriegsspiel umpire and live
+      liturgy.
+    argument: The literal combination of a dice-ruled umpire box between two churches was not found. Its
+      parts are well documented. Real-time two-site audio-video links for music are standard telematic
+      practice, and the catalog already holds the Kriegsspiel and liturgy pairings with real-time-only.
+      The Raspberry Pi switch-and-gate machine only routes two live feeds under a per-direction mute flag.
+      That is a conventional video switcher with a random drop, so the design is not novel. The asymmetric
+      unseen-cut idea is a close cousin of ordinary one-way dropouts in telematic performance. In those,
+      one side hears silence and the performers have to work out the fault. Antiphony is a long-established
+      two-choir form. The idea's novelty is therefore only the stacking of these known parts.
+    citations:
+    - title: IKS Live - Kriegsspiel Staff Command - Napoleonic Battle of Sedan
+      cited_work: iks-live-kriegsspiel-staff-command-napoleonic-battle-of-sedan
+      relevance: A live Kriegsspiel with an umpire ruling what each separated party learns, so it already
+        covers the umpire-mediated, real-time, hidden-information mechanism.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: Voices of Light
+      cited_work: voices-of-light
+      relevance: A catalog work linking real-time-only with liturgy, so a liturgical live-only work already
+        exists.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    - title: 'Telematic@Popsenteret: A Networked Music-Dance Performance'
+      url: https://www.uio.no/ritmo/english/news-and-events/events/artistic-performances/2024/Telematic@Popsenteret/index.html
+      relevance: Documents two stages joined by live audio-video links where dropouts and jitter shape
+        how performers perceive each other, which is the same medium as the idea's link.
+      embodied_cards:
+      - real-time-only
+    - title: Antiphon
+      url: https://en.wikipedia.org/wiki/Antiphon
+      relevance: Defines antiphonal psalmody as two choirs alternating, which is the liturgical call-and-response
+        form the idea uses.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    - title: Telematic performance
+      url: https://en.wikipedia.org/wiki/Telematic_performance
+      relevance: Describes the field of live performance distributed across sites, including the latency
+        and dropout problems the idea turns into a rule.
+      embodied_cards:
+      - real-time-only
+    none_found: false
+    usage:
+      input_tokens: 2910
+      output_tokens: 1122
+      cache_read_tokens: 3561
+      cache_write_tokens: 20002
+      web_search_requests: 2
+    search:
+      results_returned: 18
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: HDMI switches cannot carry a live picture across a valley, and the IP link that could would
+      buffer frames the real-time-only rule forbids.
+    argument: The machine is specified as two HDMI video switches carrying a live two-way picture between
+      naves across a valley. HDMI over passive copper is reliable only to roughly 10-15 m, and a valley
+      is hundreds of metres. Long-haul HDMI needs fibre extenders or an IP encoder/decoder on the Pi.
+      An IP encoder adds tens to hundreds of milliseconds of buffering, which contradicts the real-time-only
+      reading and the instant cut the rules depend on. The idea never names the transport that can cross
+      the valley without buffering it.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2442
+      output_tokens: 980
+      cache_read_tokens: 0
+      cache_write_tokens: 1343
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: Silence rendered as a black wall and a missing reply reads as a dropped video call, so the
+      fog of war collapses into the familiar reflex of speaking louder and nothing strange or haunting
+      is ever shown.
+    argument: 'Strip the Vespers and Kriegsspiel vocabulary and what remains is a two-way video call that
+      drops out at random until someone shouts. The state machine is four states with a die roll and a
+      loudness threshold, and the threshold is the whole game. Congregations will not experience fog of
+      war. They will experience a bad connection, and everyone knows what to do with one: speak louder,
+      wave, wait. Once a silent wall is read as an outage there is nothing to puzzle out. The ''discovery''
+      is the oldest tech-support reflex there is. Nothing uncanny appears. A real uncanny version would
+      let the faces on the far wall do something wrong, an answer arriving from a church that never sang,
+      a response sung to a verse that was cut, or the lamps burning on after the office. Here every failure
+      is only absence, a black wall and silence, and the machine never produces a wrong presence. It also
+      takes liturgy to be only alternation, a turn-taking protocol. The valley, the dusk and the unbriefed
+      congregants are staging for a mechanism that is a mute button with a dice roll. Meeting the finished
+      thing would feel like a solemn demo of a network fault, with an ending (lamps off at the hour) that
+      is the same on every run. It is clever as an explanation and flat as an experience: nothing is dreamed,
+      nothing is mourned, and no one is haunted.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2442
+      output_tokens: 529
+      cache_read_tokens: 0
+      cache_write_tokens: 1084
+      web_search_requests: 0
+  defense:
+    model: claude-opus-5-5
+    replies:
+    - answers: prosecutor
+      move: rebut
+      argument: 'I concede that telematic links, dropouts, antiphony and the umpire are each well known.
+        The cited works do not hold the shape at issue, though. In telematic practice a dropout is an
+        accident that both sides try to repair together. In the IKS live game the umpire rules troops
+        on a map, not a sung rite. Voices of Light is a score to a silent film, not a link between two
+        live congregations. What none of them does is rule each direction separately so that the cure
+        lies with the one side that cannot see the fault. The revision adds something no dropout produces:
+        the umpire substitutes the waiting church''s own live image for its opponent. A network fault
+        never shows you yourself in the other church''s place. That substitution is the Kriegsspiel umpire''s
+        false report, made from live picture alone.'
+    - answers: skeptic
+      move: concede
+      argument: 'Conceded. HDMI cannot cross a valley, and an IP codec would buffer frames, which breaks
+        the card. The revision names the transport: line-of-sight analog 5.8 GHz FM video-and-audio links
+        of the kind drone pilots use. They have no frame store and the delay is effectively zero. Switching
+        is done locally at each nave by analog composite switches that choose between the incoming radio
+        picture and the nave''s own camera. Only the control bits cross the valley, over LoRa. Control
+        latency delays when a switch flips, but it never buffers a frame of the rite.'
+    - answers: taste_critic
+      move: concede
+      argument: Conceded, and this is the better idea. A black wall reads as a dropped call, and the reflex
+        fix is to shout. The revision makes every cut a wrong presence. The waiting church's wall switches,
+        without a flicker of black, to its own live nave camera. People see a congregation in their own
+        robes, standing mute, that moves when they move. Because Vespers is a fixed text, they can sing
+        the response to a call they never heard, and the far church sings it back in perfect silence.
+        That draws on liturgy as a known order you can keep alone, not just turn-taking. The ending still
+        comes at the fixed hour, as the office demands. But it ends with each congregation looking at
+        itself across a valley it can no longer reach, and which cuts led there differs every night. The
+        mirror is still the live image of the nave, so the haunting comes from the link itself, not from
+        a recording.
+    outcome: revised
+    revision:
+      statement: A live two-church Vespers film whose umpire box, on a die roll at each verse's end, swaps
+        the speaking church's picture on the far wall for that far congregation's own live silent image,
+        because a church answering a call it never heard sings the fixed office to its own faces until
+        the unseen, cut side sings out.
+      subject: 'A live, unrecorded two-church Vespers film: two naves across a valley, each wall showing
+        the other church''s live picture through an umpire box that can turn the wall into a mirror'
+      behavior: 'Two parishes across a valley sing one antiphonal Vespers, versicles from church A and
+        responses from church B. Each nave''s wall normally shows the other church''s live picture and
+        plays its live sound, carried by unbuffered analog radio. When a church''s mic hears the end of
+        its verse, the umpire box rolls a die for that church''s outgoing link. On a low roll, the far
+        nave''s wall silently switches from the other church to its own nave camera. That congregation
+        now faces a church that is itself: same robes, same candles, standing mute, and moving only when
+        they move. Because the office is a fixed text, the people there can still sing the response to
+        a call they never heard, and when they do, the faces on the wall sing it with them, soundlessly.
+        The cut church sees only that the answer comes late or never. Only that church singing past a
+        forte threshold brings its own picture and voice back onto the far wall, dissolving the mirror
+        mid-verse. Nothing is buffered or recorded, and nobody is told the rules. At the fixed hour of
+        the office both walls turn to mirrors for good, and each congregation ends Vespers looking at
+        itself.'
+      rationale: 'The umpire no longer merely withholds the message. Like a Kriegsspiel umpire handing
+        a commander a report that is not what happened, it hands the waiting church a false enemy: itself.
+        The fixed order of the office lets that church answer a call it never heard, so the antiphon goes
+        on into a mirror. The fault stays hidden from the one church that can cure it. Fog of war becomes
+        something seen as a wrong presence on the wall, not just an outage.'
+      machine:
+        substrate: Two Raspberry Pis joined by a LoRa control radio, one with a hardware noise source
+          running a small Python state machine. Each nave has a microphone with level and silence detectors,
+          a nave camera, a GPIO-driven analog composite video switch and audio gate, and a projector.
+          The two naves are linked across the valley by line-of-sight analog 5.8 GHz FM video-and-audio
+          transmitter/receiver pairs, which carry no frame buffer.
+        states:
+        - state_name: both_open
+          meaning: Both directions carry, and each church sees and hears the other
+        - state_name: a_cut
+          meaning: A's voice no longer reaches B. B's wall shows B's own silent image, and A sees B fail
+            to answer
+        - state_name: b_cut
+          meaning: B's voice no longer reaches A. A's wall shows A's own silent image, and B sees A fail
+            to call
+        - state_name: both_cut
+          meaning: Neither direction carries, and each church sings toward its own mute reflection
+        - state_name: ended
+          meaning: The office is over and each wall mirrors its own nave for good
+        initial_state: both_open
+        inputs:
+        - signal_name: a_pass
+          meaning: Church A's nave mic detects the end of its verse and the Pi's hardware noise die rolls
+            3-6
+        - signal_name: a_fail
+          meaning: Church A's nave mic detects the end of its verse and the die rolls 1-2
+        - signal_name: b_pass
+          meaning: Church B's nave mic detects the end of its verse and the die rolls 3-6
+        - signal_name: b_fail
+          meaning: Church B's nave mic detects the end of its verse and the die rolls 1-2
+        - signal_name: a_forte
+          meaning: Church A's nave mic peak passes the forte threshold, at most once per verse
+        - signal_name: b_forte
+          meaning: Church B's nave mic peak passes the forte threshold, at most once per verse
+        - signal_name: office_hour
+          meaning: The Pi's real-time clock reaches the fixed closing hour of the office
+        outputs:
+        - signal_name: a_to_b_open
+          meaning: Sets B's analog video switch to the incoming radio picture from A and opens B's audio
+            gate on A's radio sound
+        - signal_name: b_wall_mirror
+          meaning: Sets B's analog video switch to B's own nave camera and closes B's incoming audio gate,
+            so B's wall shows B itself in silence
+        - signal_name: b_to_a_open
+          meaning: Sets A's analog video switch to the incoming radio picture from B and opens A's audio
+            gate on B's radio sound
+        - signal_name: a_wall_mirror
+          meaning: Sets A's analog video switch to A's own nave camera and closes A's incoming audio gate,
+            so A's wall shows A itself in silence
+        transitions:
+        - from_state: both_open
+          on_input: a_pass
+          to_state: both_open
+          emits:
+          - a_to_b_open
+        - from_state: both_open
+          on_input: a_fail
+          to_state: a_cut
+          emits:
+          - b_wall_mirror
+        - from_state: both_open
+          on_input: b_pass
+          to_state: both_open
+          emits:
+          - b_to_a_open
+        - from_state: both_open
+          on_input: b_fail
+          to_state: b_cut
+          emits:
+          - a_wall_mirror
+        - from_state: both_open
+          on_input: a_forte
+          to_state: both_open
+          emits:
+          - a_to_b_open
+        - from_state: both_open
+          on_input: b_forte
+          to_state: both_open
+          emits:
+          - b_to_a_open
+        - from_state: a_cut
+          on_input: a_pass
+          to_state: a_cut
+          emits:
+          - b_wall_mirror
+        - from_state: a_cut
+          on_input: a_fail
+          to_state: a_cut
+          emits:
+          - b_wall_mirror
+        - from_state: a_cut
+          on_input: b_pass
+          to_state: a_cut
+          emits:
+          - b_to_a_open
+        - from_state: a_cut
+          on_input: b_fail
+          to_state: both_cut
+          emits:
+          - a_wall_mirror
+        - from_state: a_cut
+          on_input: a_forte
+          to_state: both_open
+          emits:
+          - a_to_b_open
+        - from_state: a_cut
+          on_input: b_forte
+          to_state: a_cut
+          emits:
+          - b_to_a_open
+        - from_state: b_cut
+          on_input: a_pass
+          to_state: b_cut
+          emits:
+          - a_to_b_open
+        - from_state: b_cut
+          on_input: a_fail
+          to_state: both_cut
+          emits:
+          - b_wall_mirror
+        - from_state: b_cut
+          on_input: b_pass
+          to_state: b_cut
+          emits:
+          - a_wall_mirror
+        - from_state: b_cut
+          on_input: b_fail
+          to_state: b_cut
+          emits:
+          - a_wall_mirror
+        - from_state: b_cut
+          on_input: a_forte
+          to_state: b_cut
+          emits:
+          - a_to_b_open
+        - from_state: b_cut
+          on_input: b_forte
+          to_state: both_open
+          emits:
+          - b_to_a_open
+        - from_state: both_cut
+          on_input: a_pass
+          to_state: both_cut
+          emits:
+          - b_wall_mirror
+        - from_state: both_cut
+          on_input: a_fail
+          to_state: both_cut
+          emits:
+          - b_wall_mirror
+        - from_state: both_cut
+          on_input: b_pass
+          to_state: both_cut
+          emits:
+          - a_wall_mirror
+        - from_state: both_cut
+          on_input: b_fail
+          to_state: both_cut
+          emits:
+          - a_wall_mirror
+        - from_state: both_cut
+          on_input: a_forte
+          to_state: b_cut
+          emits:
+          - a_to_b_open
+        - from_state: both_cut
+          on_input: b_forte
+          to_state: a_cut
+          emits:
+          - b_to_a_open
+        - from_state: both_open
+          on_input: office_hour
+          to_state: ended
+          emits:
+          - a_wall_mirror
+          - b_wall_mirror
+        - from_state: a_cut
+          on_input: office_hour
+          to_state: ended
+          emits:
+          - a_wall_mirror
+          - b_wall_mirror
+        - from_state: b_cut
+          on_input: office_hour
+          to_state: ended
+          emits:
+          - a_wall_mirror
+          - b_wall_mirror
+        - from_state: both_cut
+          on_input: office_hour
+          to_state: ended
+          emits:
+          - a_wall_mirror
+          - b_wall_mirror
+      machine_check:
+        machine_passed: true
+        machine_findings: []
+        model: claude-sonnet-5-5
+        usage:
+          input_tokens: 2547
+          output_tokens: 21
+          cache_read_tokens: 2127
+          cache_write_tokens: 0
+          web_search_requests: 0
+    usage:
+      input_tokens: 6617
+      output_tokens: 6360
+      cache_read_tokens: 2127
+      cache_write_tokens: 2799
+      web_search_requests: 0
+  final_statement: A live two-church Vespers film whose umpire box, on a die roll at each verse's end,
+    swaps the speaking church's picture on the far wall for that far congregation's own live silent image,
+    because a church answering a call it never heard sings the fixed office to its own faces until the
+    unseen, cut side sings out.
+- position: 3
+  critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: Only the audience-sensed up/down feedback ladder over the Rhythmicon's fixed harmonic ratios
+      is new, and it sits on a plain threshold state machine whose microphone cannot tell a congregation's
+      response from nave noise.
+    argument: 'The literal combination (a congregation-responsive, three-state Rhythmicon-gated name projection)
+      was not found. The parts exist separately. The Rhythmicon''s mechanism is well documented: one period
+      split into n phase-locked pulses, with the nth harmonic sounding on subdivision n. Liturgical real-time
+      works are in the catalog (Antiphon, Voices of Light, Stairs 1 Geneva). Name-reading memorials exist
+      as sound installations and animated name screens. The idea''s novelty lies in the closed loop, where
+      the microphone detects the response and moves the divider up or down. The Rhythmicon contributes
+      only the fixed 2/7/16 harmonic ratios. The machine is a three-rung ladder with a mic threshold,
+      which is a small step beyond a drum machine. That makes this a serious neighbour rather than a fatal
+      duplicate. The ''unexplained complicity'' rationale is the weakest point, because the Rhythmicon''s
+      own historical notes show it was always a fixed-ratio machine. The sensing is also fragile: an envelope
+      follower in a reverberant nave cannot tell a congregation''s response from coughing or the organ,
+      or tell that the response is the right words.'
+    citations:
+    - title: The 'Rhythmicon' Henry Cowell & Leon Termen. USA, 1930
+      url: https://120years.net/the-rhythmiconhenry-cowell-leon-termenusa1930/
+      relevance: Documents the Rhythmicon, where each key pulses at n per period while sounding the nth
+        harmonic, which is the exact divider-plus-harmonic mechanism the idea borrows.
+      embodied_cards:
+      - rhythmicon
+    - title: Theremin's Harmonic Rhythmicon Videos
+      url: https://bouncemetronome.com/video-resources/harmonic-polyrhythms/theremins-harmonic-rhythmicon
+      relevance: Describes the same subdivision-n-sounds-harmonic-n mapping and shows that software recreations
+        (Bounce Metronome Pro) of the 2/7/16-beat harmonic polyrhythms already exist.
+      embodied_cards:
+      - rhythmicon
+    - title: Antiphon
+      cited_work: antiphon
+      relevance: A catalog work linking real-time performance and liturgy, so the live liturgical frame
+        is not new.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    - title: Voices of Light
+      cited_work: voices-of-light
+      relevance: A catalog work linking real-time-only and liturgy, close on the liturgical/ritual-order
+        side.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    - title: Stairs 1 Geneva
+      cited_work: stairs-1-geneva
+      relevance: A catalog work linking real-time-only and liturgy.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    - title: Vietnam War Sound Memorial
+      url: https://www.jpbellona.com/work/vietnam-war-sound-memorial/
+      relevance: 'A distant cousin: a long-duration memorial built around reading war dead''s names, but
+        fixed-media with no audience feedback.'
+      embodied_cards: []
+    none_found: false
+    usage:
+      input_tokens: 2631
+      output_tokens: 1352
+      cache_read_tokens: 7122
+      cache_write_tokens: 17876
+      web_search_requests: 2
+    search:
+      results_returned: 18
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: Nave reverberation of 3 to 5 seconds will smear the response's end past the 3.75-second pulse
+      at 16 a minute, so the envelope follower never sees a clean finish.
+    argument: The machine's only feedback input is a nave microphone envelope follower that must decide
+      when a crowd's 'Grant them eternal rest' has ended. Stone naves often have reverberation times of
+      3 to 5 seconds. At 16 names a minute the pulse interval is 3.75 seconds, so the response tail will
+      still be ringing when the next pulse fires. The state machine then reads every answered name as
+      unanswered and falls back, which collapses the ladder to slow_call. The idea's central claim that
+      faithful answering speeds the dead depends on a detector the builder has never tested in a reverberant
+      room. The builder's soundproofed studio cannot reproduce that acoustic, and commissioning in the
+      parish means many evenings of on-site testing. The builder also has no method to separate the phrase
+      from coughs, shuffling and other crowd noise.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2380
+      output_tokens: 1161
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The Rhythmicon harmonics collapse into a three-rung speed ladder with a rising beep, which
+      is a rhythm-game difficulty curve wearing a war memorial, so the mechanism is decoration and the
+      moral is plainly legible.
+    argument: 'Strip the language and the machine is a three-rung speed ladder: answer on time and names
+      come faster, miss and they slow. That is a rhythm-game difficulty curve (DDR, Guitar Hero) with
+      a war memorial skinned over it. The Rhythmicon''s harmonic subdivision, the one strange thing in
+      the cards, only supplies the numbers 2, 7 and 16 and a sine tone climbing in pitch. A parishioner
+      would never feel those as harmonics. They would hear a beep that gets higher as the names speed
+      up, which is just a game''s escalation cue. The three-state, two-way ladder is also too simple to
+      produce the uncanny. Once the congregation works out that answering speeds things up, the ''unexplained
+      feedback'' collapses into a known rule, and rote pious compliance fills the nave while the names
+      tick by. The thing is built to be felt as complicity, but it presents as a tidy mechanical moral:
+      your diligence harms the dead. That moral is the explanation the idea claims to spare us, only delivered
+      through a mechanism instead of a caption. The finished piece would be a solemn room full of people
+      being gently gamified, the lamp cut at the end as a closing flourish, and the harmonic series reduced
+      to a pitch ramp. It is a dutiful, earnest allegory, with no dream-logic, no absurd glitch, no real
+      vertigo of the dead crowding in, and it gets forgotten the way a clever exhibit is.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2380
+      output_tokens: 577
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  defense:
+    model: claude-opus-5-5
+    replies:
+    - answers: prosecutor
+      move: concede
+      argument: 'Concede on sensing. An envelope follower waiting for the end of a crowd phrase in a stone
+        nave cannot tell the response from coughs or reverb tails. The revision listens for the onset
+        instead: a rising, voiced, band-limited event sustained for 0.8 s above an adaptive floor that
+        tracks the decaying reverb. It asks only whether the congregation began before the next cut. On
+        novelty, you are right that I used the Rhythmicon only to supply three numbers. The revision runs
+        its real mechanism, three phase-locked rings sounding together, each pulse a separate input striking
+        its own harmonic and the downbeat striking the active chord. The congregation''s answering decides
+        which rings may cut. That polyrhythm is what the Rhythmicon was for, and no name-reading memorial
+        or catalog liturgical work does it.'
+    - answers: skeptic
+      move: concede
+      argument: Conceded. An end-of-phrase detector at 3.75-second intervals in 4 seconds of reverb would
+        read every answer as a miss and collapse the piece on the night. Two fixes. First, detect the
+        onset, which reverb barely smears, against a floor that follows the decaying tail. A falling tail
+        never makes a rising voiced onset, and coughs fail the 0.8 s sustain test. Second, the densest
+        lattice's narrowest gap is now 4 s and occurs only twice a minute, while the other gaps run 6
+        to 12 s. Commissioning still means evenings in the actual nave with volunteers, and I will budget
+        for that rather than pretend the studio suffices.
+    - answers: taste_critic
+      move: concede
+      argument: 'Conceded. Switching one subdivision at a time under a rising sine was a difficulty curve,
+        and the harmonics were only a pitch ramp. The revision stacks rings instead of swapping them.
+        Answering in time does not simply make the names faster. It makes them irregular: clusters, breaths,
+        a symmetric lattice around the half-minute. Prayer then fails at fixed cracks in that lattice,
+        not at a point of tiredness. Each cut strikes its own ring''s overtone, and each downbeat sounds
+        the chord of whoever is still being prayed for. That chord thins as men pass unprayed. There is
+        no score to chase and no legible ''answer less'' rule, because the failures come from arithmetic
+        the congregation can feel but not count.'
+    outcome: revised
+    revision:
+      statement: A live, unrecorded nave intertitle requiem that cuts to each memorial name on pulses
+        of phase-locked Rhythmicon rings 2, 3 and 5, adding a ring when the congregation begins 'Grant
+        them eternal rest' before the next cut and dropping one when a name passes unanswered, because
+        their answering crowds the dead into a polyrhythm whose narrowest gaps prayer cannot fill.
+      subject: A one-take, unrecorded silent-film intertitle requiem projected in a parish nave on the
+        anniversary, each card a name from the war memorial
+      behavior: 'Between the war diary''s zero hour and closing hour, on the actual anniversary, a projector
+        in the nave cuts silent intertitles, each one name from the memorial in roll order. A Raspberry
+        Pi runs the Rhythmicon''s divider: rings of 2, 3 and 5 pulses per minute, all phase-locked to
+        a minute that starts at zero hour. The rings coincide only on each minute''s downbeat. The congregation''s
+        answering decides which rings may cut. With ring 2 alone, names come every 30 seconds. With rings
+        2 and 3, the gaps run 20, 10, 10 and 20 seconds. With all three, they run 12, 8, 4, 6, 6, 4, 8
+        and 12 seconds: clusters, then breath, symmetric about the half-minute. Every cut strikes the
+        harmonic of the ring that fired it, and the downbeat strikes the chord of all active rings, the
+        full 2:3:5 when all three are active. If the congregation begins ''Grant them eternal rest'' before
+        the next cut, the next ring joins after that cut. If the cut comes first, that name passes unprayed
+        and the top ring drops after the cut. Nobody is told the rule. At the closing hour the lamp is
+        cut mid-name and the sequence is never shown again.'
+      rationale: 'The Rhythmicon now does what it actually did: several phase-locked rings sound at once
+        and are heard as a polyrhythm, and on the downbeat as an overtone chord. The congregation''s voice
+        is the hand on its keys. Faithful answering stacks rings until the cuts fall in clusters. In the
+        4-second cracks where ring 5 crowds ring 3, a response often cannot begin in time, so the dead
+        slip through unprayed at the same arithmetic places every minute, and the downbeat chord thins
+        toward the bare 2nd harmonic. The rule cannot be read off a rising beep. It is felt as a lattice
+        the room keeps falling through. Onset sensing survives the nave''s reverb, and the diary''s two
+        real hours keep the piece unrepeatable.'
+      machine:
+        substrate: A Raspberry Pi with a real-time clock module running, in software, a free-running three-ring
+          phase-locked divider, the state machine and a band-limited onset detector. It drives a video
+          projector of intertitle cards and a sine-tone synth into the church speakers, and it reads a
+          nave microphone.
+        states:
+        - state_name: dark
+          meaning: 'Before zero hour: screen dark, church quiet.'
+        - state_name: one_call
+          meaning: Ring 2 alone cuts. A name is on screen, waiting for the response to begin.
+        - state_name: one_answered
+          meaning: Ring 2 alone. The response began in time, so ring 3 joins after the next cut.
+        - state_name: two_call
+          meaning: Rings 2 and 3 cut. A name is on screen, waiting for the response to begin.
+        - state_name: two_answered
+          meaning: Rings 2 and 3. The response began in time, so ring 5 joins after the next cut.
+        - state_name: three_call
+          meaning: Rings 2, 3 and 5 cut. A name is on screen in the crowded lattice, waiting for the response
+            to begin.
+        - state_name: three_answered
+          meaning: Rings 2, 3 and 5. The response began in time, so all three rings stay.
+        - state_name: ended
+          meaning: 'Closing hour has passed: the lamp is cut and the sequence is over for good.'
+        initial_state: dark
+        inputs:
+        - signal_name: zero_hour
+          meaning: The real-time clock reaches the war diary's recorded zero hour on the anniversary.
+            This is also the first downbeat of the divider's minute.
+        - signal_name: downbeat
+          meaning: The software divider's minute downbeat (0 s), where rings 2, 3 and 5 all pulse together.
+        - signal_name: ring2_pulse
+          meaning: Ring 2's only other pulse, at 30 s in each minute.
+        - signal_name: ring3_pulse
+          meaning: Ring 3's off-downbeat pulses, at 20 s and 40 s in each minute.
+        - signal_name: ring5_pulse
+          meaning: Ring 5's off-downbeat pulses, at 12, 24, 36 and 48 s in each minute.
+        - signal_name: response_onset
+          meaning: Nave microphone onset detector. It fires on a rising, voiced energy onset in the 150
+            to 800 Hz band that stays at least 0.8 s above an adaptive floor tracking the decaying reverb,
+            and starts more than 0.5 s after a cut. That is the congregation beginning its response. Coughs
+            and falling reverb tails do not fire it.
+        - signal_name: closing_hour
+          meaning: The real-time clock reaches the war diary's recorded closing hour.
+        outputs:
+        - signal_name: lamp_on
+          meaning: Turns the projector lamp on.
+        - signal_name: show_name
+          meaning: Cuts to the next name intertitle in roll order.
+        - signal_name: strike_h2
+          meaning: Strikes a decaying sine at the 2nd harmonic of a low fundamental through the church
+            speakers.
+        - signal_name: strike_h3
+          meaning: Strikes a decaying sine at the 3rd harmonic of the fundamental.
+        - signal_name: strike_h5
+          meaning: Strikes a decaying sine at the 5th harmonic of the fundamental.
+        - signal_name: release_tones
+          meaning: Silences all tones.
+        - signal_name: lamp_cut
+          meaning: Cuts the projector lamp for good.
+        transitions:
+        - from_state: dark
+          on_input: zero_hour
+          to_state: one_call
+          emits:
+          - lamp_on
+          - show_name
+          - strike_h2
+        - from_state: one_call
+          on_input: response_onset
+          to_state: one_answered
+          emits: []
+        - from_state: one_call
+          on_input: downbeat
+          to_state: one_call
+          emits:
+          - show_name
+          - strike_h2
+        - from_state: one_call
+          on_input: ring2_pulse
+          to_state: one_call
+          emits:
+          - show_name
+          - strike_h2
+        - from_state: one_answered
+          on_input: downbeat
+          to_state: two_call
+          emits:
+          - show_name
+          - strike_h2
+          - strike_h3
+        - from_state: one_answered
+          on_input: ring2_pulse
+          to_state: two_call
+          emits:
+          - show_name
+          - strike_h2
+        - from_state: two_call
+          on_input: response_onset
+          to_state: two_answered
+          emits: []
+        - from_state: two_call
+          on_input: downbeat
+          to_state: one_call
+          emits:
+          - show_name
+          - strike_h2
+          - strike_h3
+        - from_state: two_call
+          on_input: ring2_pulse
+          to_state: one_call
+          emits:
+          - show_name
+          - strike_h2
+        - from_state: two_call
+          on_input: ring3_pulse
+          to_state: one_call
+          emits:
+          - show_name
+          - strike_h3
+        - from_state: two_answered
+          on_input: downbeat
+          to_state: three_call
+          emits:
+          - show_name
+          - strike_h2
+          - strike_h3
+          - strike_h5
+        - from_state: two_answered
+          on_input: ring2_pulse
+          to_state: three_call
+          emits:
+          - show_name
+          - strike_h2
+        - from_state: two_answered
+          on_input: ring3_pulse
+          to_state: three_call
+          emits:
+          - show_name
+          - strike_h3
+        - from_state: three_call
+          on_input: response_onset
+          to_state: three_answered
+          emits: []
+        - from_state: three_call
+          on_input: downbeat
+          to_state: two_call
+          emits:
+          - show_name
+          - strike_h2
+          - strike_h3
+          - strike_h5
+        - from_state: three_call
+          on_input: ring2_pulse
+          to_state: two_call
+          emits:
+          - show_name
+          - strike_h2
+        - from_state: three_call
+          on_input: ring3_pulse
+          to_state: two_call
+          emits:
+          - show_name
+          - strike_h3
+        - from_state: three_call
+          on_input: ring5_pulse
+          to_state: two_call
+          emits:
+          - show_name
+          - strike_h5
+        - from_state: three_answered
+          on_input: downbeat
+          to_state: three_call
+          emits:
+          - show_name
+          - strike_h2
+          - strike_h3
+          - strike_h5
+        - from_state: three_answered
+          on_input: ring2_pulse
+          to_state: three_call
+          emits:
+          - show_name
+          - strike_h2
+        - from_state: three_answered
+          on_input: ring3_pulse
+          to_state: three_call
+          emits:
+          - show_name
+          - strike_h3
+        - from_state: three_answered
+          on_input: ring5_pulse
+          to_state: three_call
+          emits:
+          - show_name
+          - strike_h5
+        - from_state: one_call
+          on_input: closing_hour
+          to_state: ended
+          emits:
+          - release_tones
+          - lamp_cut
+        - from_state: one_answered
+          on_input: closing_hour
+          to_state: ended
+          emits:
+          - release_tones
+          - lamp_cut
+        - from_state: two_call
+          on_input: closing_hour
+          to_state: ended
+          emits:
+          - release_tones
+          - lamp_cut
+        - from_state: two_answered
+          on_input: closing_hour
+          to_state: ended
+          emits:
+          - release_tones
+          - lamp_cut
+        - from_state: three_call
+          on_input: closing_hour
+          to_state: ended
+          emits:
+          - release_tones
+          - lamp_cut
+        - from_state: three_answered
+          on_input: closing_hour
+          to_state: ended
+          emits:
+          - release_tones
+          - lamp_cut
+      machine_check:
+        machine_passed: true
+        machine_findings: []
+        model: claude-sonnet-5-5
+        usage:
+          input_tokens: 5600
+          output_tokens: 807
+          cache_read_tokens: 4254
+          cache_write_tokens: 0
+          web_search_requests: 0
+    usage:
+      input_tokens: 18207
+      output_tokens: 15325
+      cache_read_tokens: 9852
+      cache_write_tokens: 0
+      web_search_requests: 0
+  final_statement: A live, unrecorded nave intertitle requiem that cuts to each memorial name on pulses
+    of phase-locked Rhythmicon rings 2, 3 and 5, adding a ring when the congregation begins 'Grant them
+    eternal rest' before the next cut and dropping one when a name passes unanswered, because their answering
+    crowds the dead into a polyrhythm whose narrowest gaps prayer cannot fill.
+- position: 5
+  critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: A sensor-triggered strobe whose phase is nudged later or earlier to freeze or creep a periodic
+      motion is standard commercial stroboscope practice, so only the choir-mic switch is new, and it
+      is not tied to anything the idea explains.
+    argument: 'The strobe core is long established. A strobe triggered from a sensor on a periodic mechanism
+      and then phase-shifted forward or backward to freeze the motion or make it creep is standard in
+      commercial stroboscopes. Product pages describe phase shift of ±360° and ''jog'' that rolls the
+      frozen image either way. Hobbyist Arduino builds do the same thing live: the Slow Dance and Slow
+      Motion Frame projects use a beat frequency between the strobe and the motion, and an Arduino pendulum-clock
+      calibrator uses a strobe whose phase leads or lags the pendulum. The catalog also holds live zoetrope
+      or strobe-sampling work (Interactive zoetrope rotomation, Théâtre Optique) and live responsive liturgical
+      or choral work (Antiphon, Voices of Light). What is left as new is only the pairing: a cantor mic
+      selects lock, and decani or cantoris mics select the lead or lag sign. That is a three-mic envelope
+      switch over an ordinary phase-shift strobe. A real-world risk to the machine: a 2% period step per
+      flash at 1 Hz drifts the phase about 7° per second, so a swing takes about 50 s. A verse may be
+      too short for that to read as a swing. The beam-break at the bottom of the arc also gives a phase
+      reference that is fixed to the swing, and a 3 ms flash is dim in a candle-less chapel.'
+    citations:
+    - title: Slow Motion Frame Will Be The New Magic Mirror (Hackaday)
+      url: https://hackaday.com/2017/01/24/slow-motion-frame-will-be-the-new-magic-mirror/
+      relevance: Live strobe sampling of a real swinging or vibrating object, with no stored frames.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: Strange behavior with delay() - Arduino Forum (pendulum clock strobe)
+      url: https://forum.arduino.cc/t/strange-behavior-with-delay/341804
+      relevance: An Arduino strobe phase-leads or lags a real pendulum from a sync signal so that it is
+        caught at a chosen point in the swing.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: Stroboscopic Light For Print - Monarch Instrument
+      url: https://monarchinstrument.com/resources/stroboscopic-light-for-print/
+      relevance: Commercial strobes with an external trigger and ±360° phase shift that rolls the frozen
+        image forward or backward.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: Interactive zoetrope rotomation
+      cited_work: interactive-zoetrope-rotomation
+      relevance: Live zoetrope-type sampling of a performer or participant, driven in real time.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: Antiphon
+      cited_work: antiphon
+      relevance: Live antiphonal or liturgical call and response in real time.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    none_found: false
+    usage:
+      input_tokens: 2500
+      output_tokens: 1316
+      cache_read_tokens: 7122
+      cache_write_tokens: 18405
+      web_search_requests: 2
+    search:
+      results_returned: 18
+      search_errors: []
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The choir only flips a sign on a fixed 2 percent phase ramp, so the psalm's actual singing
+      never shapes the image and it reads as a strobe demo in liturgical costume.
+    argument: 'The image is lovely on paper: a frozen censer in a dark chapel, smoke leaping. But look
+      at what the machine does with the choir. Three states (frozen, forward, backward) are driven by
+      threshold crossings on microphones, and the output is a fixed 2 percent phase nudge per flash. The
+      psalm''s actual content never enters it: not its melody, its breath, its swell, or its silence.
+      Whichever side is louder just flips a sign. Meeting the finished thing, a congregant would see a
+      censer drift one way, then the other, on a slow regular ramp, with exactly the steadiness of any
+      strobe-phase demo in a physics classroom. The choir becomes a two-position toggle on a knob. That
+      is the machine as decoration: a stroboscope with a left/right switch, wearing a Vespers costume.
+      The famous mechanism (aliasing a periodic motion) is the whole show, and the liturgy only chooses
+      which way the dial turns. The cantor and decani/cantoris roles could be swapped for any two buttons,
+      and the frozen/forward/backward readout would be identical. The rationale''s claim that the psalm
+      ''rocks the censer'' is the illusion''s seam in reverse: the eye sees a mechanical ramp, not a prayer.
+      Nothing uncanny escapes the demo: no dread, no tenderness, no absurdity. The only truly strange
+      element, smoke that can''t be locked, is a side effect the machine doesn''t touch. Lastly, ''nothing
+      stands for anything'' is an evasion rather than a feature: the image stays a stunt that is moving
+      for ten seconds and then merely repeats at 2 percent per flash.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2165
+      output_tokens: 620
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  defense:
+    model: claude-opus-5-5
+    replies:
+    - answers: prosecutor
+      move: concede
+      argument: 'Conceded on the core. A sensor-triggered, phase-jogged strobe is catalogue stroboscope
+        practice. Three envelope thresholds choosing the sign of a fixed ramp add almost nothing to it.
+        The pacing point is also fatal as built: at 2 percent per flash a full swing takes about 50 s,
+        longer than a psalm verse, so the ''rocking'' would never read. The other two objections I rebut.
+        The beam-break giving a reference fixed to the swing is exactly what a strobe needs: the offset
+        is measured from it. And a 3 ms pulse from a 50 W COB LED in a chapel with no other light is plenty
+        for a near, dark-adapted eye; strobe tuners and clock timers run that dim. The revision answers
+        the pacing and novelty problems together. The phase now moves one 2.5 percent notch per detected
+        syllable, so a typical verse carries the censer across its whole arc. The motion is set by the
+        text being sung, not by a ramp anyone could buy.'
+    - answers: taste_critic
+      move: concede
+      argument: Conceded. As built, the choir was a two-position switch on a jog knob, and swapping the
+        singers for buttons would change nothing; that is the demo-in-costume failure exactly. The fix
+        is to let the singing itself be the clock of the apparent motion. Every syllable onset steps the
+        flash phase, so the censer hurries through the reciting tone, crawls on the cadence's held notes,
+        and halts at the asterisk. Silence holds it where the words left it instead of resetting it. Unequal
+        verses leave it permanently off-centre, so the psalm's shape is written into where the censer
+        hangs. Buttons cannot reproduce that, and it does not repeat, because no two verses have the same
+        syllables or breath.
+    outcome: revised
+    revision:
+      statement: A voice-stepped strobe lamp for antiphonal sung Vespers that walks a pendulum censer,
+        frozen in the dark, one notch through its arc for every syllable sung, forward for decani and
+        back for cantoris, because stroboscopic sampling turns the psalm's own prosody, its rushing reciting
+        tone, its pause at the asterisk, its uneven verses, into the censer's visible motion.
+      subject: A syllable-stepped strobe lamp hung over a pendulum censer at a candle-less sung Vespers
+      behavior: A pendulum censer hangs from a fixed bracket before a small chapel altar and is set swinging
+        at the Magnificat of sung Vespers, with a period of about one second. Every candle is out. The
+        only light is a 50 W LED lamp above the censer. An IR beam-break at the bottom of the arc times
+        each swing, and an Arduino fires the lamp once per swing. When the cantor intones the antiphon,
+        the flash snaps to the top of the censer's backswing, so the censer hangs frozen and tilted in
+        mid-air with its chains taut. When the decani side sings its verse, the Arduino detects each syllable's
+        onset on that side's microphone and moves the next flash 2.5 percent of the period later. The
+        censer walks forward through its arc in stop-motion steps, once a second. Each step is as large
+        as the number of syllables sung in that second. It rushes through the reciting tone, slows on
+        the cadence's held notes, and stops dead at the pause at the asterisk. A verse of about twenty
+        syllables carries it from one end of its arc to the other. Each cantoris syllable moves the flash
+        earlier and walks it back. When everyone falls silent, it stays exactly where the last syllable
+        left it. Verses of unequal length do not cancel, so the censer drifts, and when the psalm ends
+        its tilt shows how many more syllables one side sang than the other. The smoke cannot be phase-locked
+        and leaps into a new shape with every flash. When the thurifer stops the pendulum, the lamp goes
+        out.
+      rationale: 'A strobe shows only the gap between two rhythms. When each sung syllable becomes one
+        notch of that gap, the psalm''s own prosody becomes the censer''s visible motion: the speed of
+        the reciting tone, the halt at the asterisk, the length of each verse. The ear hears the real
+        swing creak on its chains, while the eye sees the text walk the censer back and forth across the
+        altar, frame by frame like a zoetrope strip. Because a held position is never reset by silence,
+        the antiphony keeps a running tally in the censer''s tilt that no one composed. The unlockable
+        smoke remains the one thing in the room showing true time. One person builds it from a bracket,
+        a beam sensor, three mics and an LED.'
+      machine:
+        substrate: Arduino Nano timing the censer's swing from an IR beam-break and keeping a live flash-phase
+          offset. Three microphone envelope followers on analog pins, with syllable onsets detected in
+          firmware. A MOSFET fires a 50 W COB LED for 3 ms per flash. Flashes stay near 1 Hz, well below
+          the photosensitive range.
+        states:
+        - state_name: waiting
+          meaning: Lamp dark, censer swinging unseen, before the first intonation
+        - state_name: held
+          meaning: Censer frozen in mid-air at its current point in the arc while the smoke jumps from
+            shape to shape
+        - state_name: decani_walk
+          meaning: 'Decani is singing: the censer is stepped forward through its arc one notch per syllable'
+        - state_name: cantoris_walk
+          meaning: 'Cantoris is singing: the censer is stepped back through its arc one notch per syllable'
+        - state_name: ended
+          meaning: Lamp out, pendulum stopped
+        initial_state: waiting
+        inputs:
+        - signal_name: cantor_voice
+          meaning: 'Cantor''s lapel mic envelope crosses its threshold: the antiphon is being intoned'
+        - signal_name: decani_syllable
+          meaning: Directional mic over the decani stalls registers a syllable onset (envelope rises 6
+            dB within 40 ms after a dip) and is louder than the cantoris mic
+        - signal_name: cantoris_syllable
+          meaning: Directional mic over the cantoris stalls registers a syllable onset and is louder than
+            the decani mic
+        - signal_name: silence
+          meaning: 'All three mics stay below threshold for 0.6 s: the pause at the asterisk or between
+            verses'
+        - signal_name: swing_lost
+          meaning: 'IR beam at the bottom of the censer''s arc sees no break for 4 s: the thurifer has
+            stopped the pendulum'
+        outputs:
+        - signal_name: strobe_reset
+          meaning: Sets the flash offset to the top of the censer's backswing and fires once per measured
+            swing there, so the censer appears frozen at the far end of its arc
+        - signal_name: step_later
+          meaning: Adds 2.5 percent of the measured period to the offset of the next flash, moving the
+            censer one notch forward in its arc
+        - signal_name: step_earlier
+          meaning: Subtracts 2.5 percent of the measured period from the offset of the next flash, moving
+            the censer one notch back in its arc
+        - signal_name: strobe_hold
+          meaning: Keeps firing once per swing at the current offset, so the censer stays frozen wherever
+            the last syllable left it
+        - signal_name: lamp_out
+          meaning: Switches the lamp off and leaves the chapel dark
+        transitions:
+        - from_state: waiting
+          on_input: cantor_voice
+          to_state: held
+          emits:
+          - strobe_reset
+        - from_state: waiting
+          on_input: decani_syllable
+          to_state: decani_walk
+          emits:
+          - strobe_reset
+          - step_later
+        - from_state: waiting
+          on_input: swing_lost
+          to_state: ended
+          emits:
+          - lamp_out
+        - from_state: held
+          on_input: cantor_voice
+          to_state: held
+          emits:
+          - strobe_reset
+        - from_state: held
+          on_input: decani_syllable
+          to_state: decani_walk
+          emits:
+          - step_later
+        - from_state: held
+          on_input: cantoris_syllable
+          to_state: cantoris_walk
+          emits:
+          - step_earlier
+        - from_state: held
+          on_input: swing_lost
+          to_state: ended
+          emits:
+          - lamp_out
+        - from_state: decani_walk
+          on_input: decani_syllable
+          to_state: decani_walk
+          emits:
+          - step_later
+        - from_state: decani_walk
+          on_input: cantoris_syllable
+          to_state: cantoris_walk
+          emits:
+          - step_earlier
+        - from_state: decani_walk
+          on_input: silence
+          to_state: held
+          emits:
+          - strobe_hold
+        - from_state: decani_walk
+          on_input: cantor_voice
+          to_state: held
+          emits:
+          - strobe_reset
+        - from_state: decani_walk
+          on_input: swing_lost
+          to_state: ended
+          emits:
+          - lamp_out
+        - from_state: cantoris_walk
+          on_input: cantoris_syllable
+          to_state: cantoris_walk
+          emits:
+          - step_earlier
+        - from_state: cantoris_walk
+          on_input: decani_syllable
+          to_state: decani_walk
+          emits:
+          - step_later
+        - from_state: cantoris_walk
+          on_input: silence
+          to_state: held
+          emits:
+          - strobe_hold
+        - from_state: cantoris_walk
+          on_input: cantor_voice
+          to_state: held
+          emits:
+          - strobe_reset
+        - from_state: cantoris_walk
+          on_input: swing_lost
+          to_state: ended
+          emits:
+          - lamp_out
+      machine_check:
+        machine_passed: true
+        machine_findings: []
+        model: claude-sonnet-5-5
+        usage:
+          input_tokens: 2467
+          output_tokens: 21
+          cache_read_tokens: 2127
+          cache_write_tokens: 0
+          web_search_requests: 0
+    usage:
+      input_tokens: 6263
+      output_tokens: 6746
+      cache_read_tokens: 4926
+      cache_write_tokens: 0
+      web_search_requests: 0
+  final_statement: A voice-stepped strobe lamp for antiphonal sung Vespers that walks a pendulum censer,
+    frozen in the dark, one notch through its arc for every syllable sung, forward for decani and back
+    for cantoris, because stroboscopic sampling turns the psalm's own prosody, its rushing reciting tone,
+    its pause at the asterisk, its uneven verses, into the censer's visible motion.
+- position: 6
+  critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: A voice-driven zoetrope that makes painted mouths appear to speak a live voice is already
+      patented and published by Disney; only the servo-mask band switching and the Evensong setting are
+      new.
+    argument: 'Disney Research''s interactive zoetrope (US7940370, US7940371, US8139197) already uses
+      a microphone and a volume detector to steer a spinning zoetrope in real time. It makes painted or
+      figurine faces appear to speak live voices, and it is described as capable of aperiodic, interactive
+      behavior. That covers the core device: a live-voice-driven zoetrope that makes a mouth seem to produce
+      the room''s sound. The catalog entry for interactive zoetrope rotomation is the same work. What
+      remains is a swap in how the input chooses a loop. Disney steers the strobe timing or lighting,
+      and this idea instead moves a servo mask between four strips. The inputs are officiant and congregation
+      mic envelopes, and the setting is Evensong. That is a three-way threshold state machine with a liturgical
+      skin, so it is a close neighbour rather than an exact match. The synchresis rationale is also not
+      new, since the Disney talking-face zoetrope depends on the same effect. The catalog also holds liturgy-plus-real-time
+      works (Antiphon, Voices of Light), and Théâtre Optique covers live-driven zoetrope-like animation.'
+    citations:
+    - title: Interactive zoetrope rotomation
+      cited_work: interactive-zoetrope-rotomation
+      relevance: 'Catalog entry for the same Disney patent: a zoetrope whose animation is controlled live
+        by the user''s voice through a microphone.'
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: US7940371B2 - Interactive zoetrope for animation of solid figurines and holographic projections
+      url: https://patents.google.com/patent/US7940371B2/en
+      relevance: Audio-controlled zoetrope whose faces track voice volume in real time, so a mouth appears
+        to speak the live voice.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: US20110286065A1 - Interactive zoetrope
+      url: https://patents.google.com/patent/US20110286065
+      relevance: Describes a zoetrope that picks among animation sequences from live microphone input,
+        with speech recognition for more characters.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: An interactive zoetrope for the animation of solid figurines and holographic projections
+      url: https://www.researchgate.net/publication/220721571_An_interactive_zoetrope_for_the_animation_of_solid_figurines_and_holographic_projections
+      relevance: Academic write-up of the interactive zoetrope, with a talking ping-pong-ball face driven
+        by a live speaker and aperiodic behavior.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: Antiphon
+      cited_work: antiphon
+      relevance: Live or real-time work tied to liturgical call-and-response material; it covers the liturgy
+        side of the pairing.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    none_found: false
+    usage:
+      input_tokens: 2432
+      output_tokens: 1218
+      cache_read_tokens: 7122
+      cache_write_tokens: 9647
+      web_search_requests: 1
+    search:
+      results_returned: 9
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: Two envelope followers on a Nano measure loudness, not speaker identity, so officiant and
+      congregation cannot be told apart in a shared nave.
+    argument: 'The machine''s only voice test is amplitude: whichever envelope follower is louder wins.
+      In a chapel nave, reverberant and shared, a lapel mic and a floor mic hear the same room, so a lone
+      officiant can out-level a full congregation, and a few front-row voices can out-level the officiant.
+      The Nano''s 2 KB of SRAM and analog envelope followers cannot do speaker identification, and the
+      1.5 s silence timer will also misfire on the normal pauses inside versicles. The mask would switch
+      on loudness, not on who is speaking, so the ''calling'' and ''answering'' states the idea depends
+      on cannot be trusted to mean what it says.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 1877
+      output_tokens: 1224
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: A threshold-triggered switch between four fixed loops cannot produce synchresis, since the
+      mouths never track the voices, so the uncanny ventriloquism is claimed while a sound-reactive picture-swapper
+      is built.
+    argument: 'The idea has a lovely image at its center: a painted mouth gaping open in silence when
+      no one answers. But the machine reduces it to a four-position volume switch. Two envelope followers
+      feed a five-state machine, and that machine only picks which of four fixed strips shows. Nothing
+      the congregation does shapes the picture beyond loud/quiet and who is louder. The mouths never match
+      anyone''s syllables, pitch or timing. So the synchresis claim, that people hear their responses
+      come out of the lips, is asserted and not built. Synchresis needs tight audiovisual coupling, and
+      a mask that flips after a 1.5 s silence timer and a threshold crossing has none. The ''crowd singing
+      out of step'' strip is by design out of sync with the actual voices. What you would meet is a spinning
+      drum on a side table that swaps between four loops while people pray. It reads as a lighting cue
+      or a VU-meter with faces, not an uncanny ventriloquism. The best beat, the unanswered call and the
+      trembling open mouth, is also the one that fires least often in a well-rehearsed Evensong, since
+      congregations answer on cue. The rest of the time it is a drum alternating ''one mouth'' and ''many
+      mouths'' in step with the service structure, which anyone could have predicted. This is the familiar
+      sound-reactive installation: loudness triggers pre-drawn states, and the novelty is the zoetrope
+      costume. The cards are only juxtaposed, call-and-response mapped onto band-switching, and the liturgy
+      contributes nothing but its two input labels. The silent gaping mouth is the one real idea, and
+      it is buried under a switchboard.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 1877
+      output_tokens: 628
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  defense:
+    model: claude-opus-5-5
+    replies:
+    - answers: prosecutor
+      move: concede
+      argument: Conceded. Disney's interactive zoetrope already makes a painted or sculpted mouth appear
+        to speak a live voice through a mic and volume detector, and my original pitch rested on exactly
+        that synchresis effect. The revision leaves that territory twice over. The thing made is now a
+        liturgical response board that borrows the slit drum, not a talking zoetrope. Its states also
+        follow turn-taking rather than lip-sync, and its main image, the mouth held open from the end
+        of the call until the room answers, is driven by the absence of sound between two parties. Disney's
+        device has no notion of an owed reply. Antiphon and Voices of Light cover liturgy in real time,
+        but not a board that makes the gap between versicle and response a visible object.
+    - answers: skeptic
+      move: concede
+      argument: 'Conceded, and the fix is in the hardware. Comparing a lapel mic with a floor mic in a
+        reverberant nave is a loudness contest, not speaker identity. The revision gives the officiant
+        a laryngeal throat-contact mic, which hears the wearer''s own vocal folds through the skin and
+        barely hears the room. ''Officiant is sounding'' becomes a reliable binary with no speaker identification
+        on the Nano. The congregation is defined as room sound while the throat mic is quiet, so no level
+        comparison is needed. Each signal gets its own hold time: 0.6 s on the throat mic, so breaths
+        inside a versicle don''t end the call, and 1.2 s on the room mic for the end of the answer. The
+        misfiring shared 1.5 s silence timer is gone.'
+    - answers: taste_critic
+      move: concede
+      argument: 'Conceded: threshold switching among four fixed loops cannot deliver synchresis, and claiming
+        it did was the weak spot. The revision drops the ventriloquism claim and builds around the silent
+        gaping mouth you identified. Your point that it would rarely fire is fixed by entering the held
+        state the instant the officiant''s voice stops instead of after a timeout. Every versicle now
+        passes through the open, waiting mouth: a flicker in a crisp service, a visible hang in a weekday
+        Evensong of six people. Liturgy is no longer two input labels. Its structure of an owed answer
+        is what the board measures and shows, and placing it where the hymn board hangs makes it read
+        as part of the order of service, not a gadget beside it.'
+    outcome: revised
+    revision:
+      statement: A chapel response board, a hymn-board frame with a spinning slit drum behind its window,
+        that holds a painted mouth open and trembling from the instant the officiant's call ends until
+        the congregation answers, because the gap the order of service treats as nothing becomes a live,
+        visible wait only the room can close.
+      subject: 'A chapel response board: a hymn-board frame on the chancel pillar whose window shows a
+        spinning slotted drum of four drawn mouth strips, steered by an officiant''s throat mic and a
+        nave mic during Evensong'
+      behavior: 'A response board hangs on the chancel pillar where the hymn numbers usually go, in full
+        view of a weekday sung Evensong. Behind its oak frame a 40 cm slotted drum spins at a steady 12
+        frames per second. Through the window, the congregation sees one of four stacked hand-drawn strips:
+        a closed mouth breathing, one mouth singing, one mouth frozen open with a slight tremble, and
+        a crowd of overlapping mouths. A servo-driven mask selects which strip shows. While the officiant
+        sings a versicle, the single mouth sings. The instant the officiant''s own voice stops, the board
+        drops to the open, trembling mouth and holds it there, silent, until the people''s answer sounds
+        in the room. Then the crowd of mouths sings, and when the answer fades the mouth closes and breathes.
+        Every call produces a visible wait. A quick room gets a half-second flicker; a late, ragged or
+        missing answer leaves a long, held gape. Hymns, readings and the creed leave the board breathing.
+        Nothing is recorded or replayed.'
+      rationale: 'A hymn board is the church''s existing apparatus for telling the room what it owes next.
+        This one borrows the zoetrope''s slit-and-strip mechanism to show something the printed order
+        of service records as nothing: the line break between V. and R. Because the board enters the open-mouthed
+        state the moment the call ends, that debt becomes visible at every versicle, as a live measure
+        of each wait that only the people can end by speaking. It does not claim the mouths are anyone''s
+        voice. It displays the turn-taking itself: who owes an answer, and for how long. It stays a one-person
+        build, testable at home by wearing the throat mic and answering yourself late.'
+      machine:
+        substrate: 'Arduino Nano inside the board''s case reading two envelope followers on analog pins:
+          one from a laryngeal throat-contact mic worn by the officiant, one from a boundary mic on the
+          nave floor. A MOSFET switches a DC gearmotor turning the slotted drum on a lazy-susan bearing,
+          and a hobby servo moves the window mask vertically.'
+        states:
+        - state_name: dormant
+          meaning: Board window dark and drum still, before or after the service
+        - state_name: breathing
+          meaning: Closed mouth breathing in the window, during readings, hymns and pauses
+        - state_name: calling
+          meaning: One mouth sings while the officiant's own voice sounds
+        - state_name: waiting
+          meaning: The call has ended with no answer yet, and the mouth hangs open and trembles without
+            sound for exactly as long as the room is silent
+        - state_name: answering
+          meaning: Many mouths sing while the room's answer sounds
+        initial_state: dormant
+        inputs:
+        - signal_name: power_switch
+          meaning: Verger's toggle switch at the foot of the pillar, flipped at the start and end of the
+            service
+        - signal_name: call_start
+          meaning: The officiant's throat-contact mic, which hears only the wearer's own vocal folds,
+            crosses its envelope threshold
+        - signal_name: call_end
+          meaning: The officiant's throat-contact envelope stays below threshold for 0.6 s, long enough
+            to ride over breaths inside a versicle
+        - signal_name: answer_start
+          meaning: The nave boundary mic crosses its threshold while the throat-contact mic is quiet,
+            so the sound is the room and not the officiant
+        - signal_name: answer_end
+          meaning: The nave boundary mic stays below threshold for 1.2 s after an answer
+        outputs:
+        - signal_name: drum_spin
+          meaning: Starts the gearmotor turning the board's drum at a steady 12 frames per second past
+            the slits
+        - signal_name: drum_stop
+          meaning: Stops the drum motor
+        - signal_name: mask_closed
+          meaning: Servo slides the mask to show the closed, breathing mouth strip in the window
+        - signal_name: mask_single
+          meaning: Servo slides the mask to show the single singing mouth strip in the window
+        - signal_name: mask_held
+          meaning: Servo slides the mask to show the mouth frozen open and trembling
+        - signal_name: mask_chorus
+          meaning: Servo slides the mask to show the strip of many overlapping singing mouths
+        transitions:
+        - from_state: dormant
+          on_input: power_switch
+          to_state: breathing
+          emits:
+          - drum_spin
+          - mask_closed
+        - from_state: breathing
+          on_input: call_start
+          to_state: calling
+          emits:
+          - mask_single
+        - from_state: breathing
+          on_input: power_switch
+          to_state: dormant
+          emits:
+          - drum_stop
+        - from_state: calling
+          on_input: call_end
+          to_state: waiting
+          emits:
+          - mask_held
+        - from_state: calling
+          on_input: power_switch
+          to_state: dormant
+          emits:
+          - drum_stop
+        - from_state: waiting
+          on_input: answer_start
+          to_state: answering
+          emits:
+          - mask_chorus
+        - from_state: waiting
+          on_input: call_start
+          to_state: calling
+          emits:
+          - mask_single
+        - from_state: waiting
+          on_input: power_switch
+          to_state: dormant
+          emits:
+          - drum_stop
+        - from_state: answering
+          on_input: answer_end
+          to_state: breathing
+          emits:
+          - mask_closed
+        - from_state: answering
+          on_input: call_start
+          to_state: calling
+          emits:
+          - mask_single
+        - from_state: answering
+          on_input: power_switch
+          to_state: dormant
+          emits:
+          - drum_stop
+      machine_check:
+        machine_passed: true
+        machine_findings: []
+        model: claude-sonnet-5-5
+        usage:
+          input_tokens: 3905
+          output_tokens: 144
+          cache_read_tokens: 4254
+          cache_write_tokens: 0
+          web_search_requests: 0
+    usage:
+      input_tokens: 14427
+      output_tokens: 9274
+      cache_read_tokens: 9852
+      cache_write_tokens: 0
+      web_search_requests: 0
+  final_statement: A chapel response board, a hymn-board frame with a spinning slit drum behind its window,
+    that holds a painted mouth open and trembling from the instant the officiant's call ends until the
+    congregation answers, because the gap the order of service treats as nothing becomes a live, visible
+    wait only the room can close.
+- position: 10
+  critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The machine is an existing Kriegsspiel umpire engine, which already runs real-time odds-ratio
+      dice on a map, with column inches substituted for troop strength and clippings shown as units.
+    argument: 'I found no work that combines all three cards: a newspaper-clipping Kriegsspiel run as
+      live cinema. Two halves of the idea are well documented. The first is the real-time Kriegsspiel
+      umpire. The International Kriegsspiel Society runs live staged games on real maps, with clock-driven
+      courier delays. The GitHub kriegsspiel projects automate umpire rolls and delays in software. The
+      Wikipedia and armchairdragoons pages describe the 1824 odds-ratio table, where the umpire compares
+      force strengths to choose the casualty die. That is the ''machine'' the idea claims. Swapping column
+      inches for troop strength is a relabelling of that table and adds no new mechanism. The second half
+      is partisan rival-paper coverage of strikes. Examples include the Portland and Chicago newspaper-strike
+      histories, and the 1945 Daily News film ''Seventeen Days''. Using the archive as a record of contested
+      accounts is a familiar historiographic move. A live, unrecorded, clock-keyed projection of two papers''
+      clippings may not have been done, so this is a serious close neighbour on the machine and constraint
+      rather than a fatal one. The wiring of a Raspberry Pi, a noise-source die and a projector is routine
+      and not novel in itself.'
+    citations:
+    - title: IKS Live - Kriegsspiel Staff Command - Napoleonic Battle of Sedan
+      cited_work: iks-live-kriegsspiel-staff-command-napoleonic-battle-of-sedan
+      relevance: Live real-time Kriegsspiel with an umpire resolving engagements on a map by the clock.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: GitHub - mbellabah/kriegsspiel
+      cited_work: github-mbellabah-kriegsspiel
+      relevance: Software Kriegsspiel that already automates the umpire and real-time play.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: 'exterkamp/kriegsspiel PR #410 courier delay'
+      cited_work: exterkamp-kriegsspiel-pr-410-courier-delay
+      relevance: Real-time courier delay implemented in a Kriegsspiel program, so the clock-driven umpire
+        machine exists.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: History of Wargaming – Lieutenant von Reisswitz's Kriegsspiel
+      cited_work: history-of-wargaming-lieutenant-von-reisswitz-s-kriegsspiel
+      relevance: Explains the umpire's force-ratio table for choosing the die, which is the rule the idea
+        reuses.
+      embodied_cards:
+      - kriegsspiel
+    - title: Portland Reporter
+      url: https://en.wikipedia.org/wiki/Portland_Reporter
+      relevance: Rival-paper and partisan coverage of a labour dispute, which is the archive material
+        the idea draws on, though with no game layer.
+      embodied_cards:
+      - local-newspaper-archives
+    none_found: false
+    usage:
+      input_tokens: 2711
+      output_tokens: 1304
+      cache_read_tokens: 7122
+      cache_write_tokens: 18479
+      web_search_requests: 2
+    search:
+      results_returned: 18
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: The idea needs a projector, a cinema venue and a hand-built index of two papers' strike-day
+      items, none of which the builder's listed gear supplies.
+    argument: The machine depends on three things the builder does not have. It needs a projector and
+      a cinema venue that can hold a live 8-hour, 1:1 screening, and the builder's listed gear includes
+      no projector and no room. It also needs both papers' scanned strike-day items, indexed by district,
+      described time and column inches. Hand-keying that index from microfilm or archive scans is weeks
+      of evening work, and the 1824 odds-to-die table must map continuous column-inch ratios onto a table
+      built for integer troop ratios, which forces rounding the machine has to justify. Each piece is
+      obtainable with money or effort, so this is serious rather than fatal, but the cinema, archive access
+      and index labour together push past what one person can do alone in three months.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2183
+      output_tokens: 1260
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The Kriegsspiel dice only flip a district between two colours by column inches, so the audience
+      watches a weighted coin tint a map with no commanders, fog or consequence, and the umpire is a hidden
+      toggle.
+    argument: 'Meeting the finished thing means sitting through eight hours of a map tinting red or blue
+      as scanned clippings appear and slide away. The only drama is the split screen and a die roll, and
+      the outcome is a coin flip weighted by column inches, which tells the audience nothing they did
+      not already assume: partisan papers fight, and the bigger one tends to win. The machine is a three-state
+      tinting toggle (a_holds, b_holds, contested) with a hidden die. A viewer cannot tell a roll that
+      matters from one that does not, since the loser''s clipping simply slides off and nothing follows
+      from one district flipping. Kriegsspiel was a game where commanders act, bluff and misread fog of
+      war, and none of that survives. Here the umpire''s rule is a table lookup with no commanders and
+      no fog, so the famous mechanism is a random-number generator in a Prussian uniform. The real-time
+      constraint is decoration too: eight hours of clippings appearing on a schedule is a timeline slideshow,
+      and nobody will stay to feel the provisional quality the rationale claims. The never-shown-again
+      flourish is the stock cliché of live-only, unrepeatable art, a uniqueness the viewer cannot perceive
+      because they cannot compare runs. The uncanny and the heartbreaking are missing: no striker, no
+      street, no voice, only column inches. The result is an earnest civics-museum piece about media bias,
+      legible in one sentence and forgettable by hour two.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 5038
+      output_tokens: 1188
+      cache_read_tokens: 2168
+      cache_write_tokens: 0
+      web_search_requests: 0
+  defense:
+    model: claude-opus-5-5
+    replies:
+    - answers: prosecutor
+      move: rebut
+      argument: 'I concede the die table is Reisswitz''s and that software umpires already exist. That
+        is the card, though. The Kriegsspiel card is read literally, so the machine has to be the 1824
+        odds rule. What no existing umpire does is fight over the record instead of over ground. Here
+        the troops are dated claims from the newspaper morgue, and the map that results gets set against
+        the real front pages. You found no work joining all three cards, and the live, clock-keyed, unrecorded
+        projection is not in your neighbours. The revision also adds a step the plain table lookup lacks:
+        each won district moves the odds band for the next clash, so early luck compounds into later dominance.
+        That is the historiographic claim the piece makes, and it now runs inside the mechanism.'
+    - answers: skeptic
+      move: concede
+      argument: This is right as stated. Eight hours, a full-day index and a cinema venue are too much
+        for one builder in three months. The revision cuts the window to a real four-hour afternoon, still
+        1:1, so the real-time constraint holds. It limits the index to about sixty items from two papers
+        for one day, a few weekends of keying from microfilm. It uses a borrowed projector in a community
+        cinema hired for a single evening, which a small budget can cover. The rounding problem goes away
+        because the machine no longer converts continuous column-inch ratios. It moves through Reisswitz's
+        own discrete bands, 1:1, 2:1 and 3:1, one step per held district.
+    - answers: taste_critic
+      move: concede
+      argument: 'Fair hit. A hidden weighted coin that tints districts with no consequence is a slideshow.
+        I''m keeping the parts you underrate: two papers as commanders who only see their own dispatches
+        really are Kriegsspiel''s fog, and the strikers'' names are in the clippings themselves. But you
+        found the better idea. The revision makes every roll matter and makes it visible. A strength bar
+        shows the current odds band. The chosen die is drawn with its faces before the noise source rolls
+        it, and the result moves the bar, so one early lucky roll can snowball into 3:1 control of the
+        town. The loser''s account no longer slides away. It stays on the map struck through, so the overruled
+        striker''s street is still legible. The rationale''s claim that the record was won by compounding
+        advantage now happens on screen, roll by roll.'
+    outcome: revised
+    revision:
+      statement: A live, unrecorded cinema projection that replays a town's strike afternoon at 1:1 time
+        on a Kriegsspiel map, where two rival local papers' clippings fight for districts by Reisswitz's
+        odds dice and each won district raises the winner's odds for the next clash, because a town's
+        record was built by partisan papers whose early advantages compounded.
+      subject: A live, unrecorded, real-time cinema projection of a town's strike afternoon, in which
+        two rival local papers fight over the town map as Kriegsspiel commanders
+      behavior: 'For a four-hour strike afternoon, 3pm to 7pm by the real clock, a borrowed projector
+        in a hired community cinema shows a period map of the town, live and never recorded. Two rival
+        local papers, one owner-friendly and one labour, are the two commanders. A Raspberry Pi holds
+        a hand-keyed index of roughly sixty front-page and inside items the two papers printed about that
+        afternoon, keyed by district and by the time each report describes. A strength bar across the
+        top of the screen shows the current odds band: even, 2:1 or 3:1 toward either paper. When the
+        clock reaches an item only one paper printed, its clipping fills that district in the paper''s
+        colour and the bar moves one band toward that paper. When both papers described the same street
+        in the same hour, the screen splits and shows both accounts. Reisswitz''s die for the current
+        band, with its printed faces, is drawn on screen and rolled from a hardware noise source. The
+        winning account fills the district. The loser''s account stays on the map, struck through but
+        readable, and the bar moves one band toward the winner, so an early lucky roll tilts every later
+        clash. At 7pm the map freezes beside both papers'' real next-morning front pages.'
+      rationale: The archive shelves two partisan papers side by side as if both were neutral history.
+        In fact each paper's early framing shaped what the town believed and what later reports had to
+        argue against. Kriegsspiel's odds bands, carried forward from roll to roll, make that compounding
+        visible. The audience watches one lucky die turn into a 3:1 advantage that wins streets the paper
+        never argued well. The struck-through losing accounts stay readable, so the strikers named in
+        them are still on the map, overruled but present. Running at the real clock keeps that drift in
+        step with the afternoon the town actually lived through, and the final map set against the real
+        front pages shows how far this run's luck sits from the record that survived.
+      machine:
+        substrate: A Raspberry Pi with a real-time clock module and a hardware noise source drives a borrowed
+          projector over HDMI. Its software holds the scanned clippings of both papers, indexed by district
+          and described time, plus Reisswitz's 1824 die tables for 1:1, 2:1 and 3:1.
+        states:
+        - state_name: even
+          meaning: Neither paper holds the advantage; the next clash uses the even die.
+        - state_name: a_2to1
+          meaning: The owner-friendly paper leads at 2:1.
+        - state_name: a_3to1
+          meaning: The owner-friendly paper leads at 3:1, the table's limit.
+        - state_name: b_2to1
+          meaning: The labour paper leads at 2:1.
+        - state_name: b_3to1
+          meaning: The labour paper leads at 3:1, the table's limit.
+        - state_name: contested_even
+          meaning: A clash is on screen at even odds, waiting for the die.
+        - state_name: contested_a2
+          meaning: A clash is on screen with the owner-friendly paper favoured 2:1.
+        - state_name: contested_a3
+          meaning: A clash is on screen with the owner-friendly paper favoured 3:1.
+        - state_name: contested_b2
+          meaning: A clash is on screen with the labour paper favoured 2:1.
+        - state_name: contested_b3
+          meaning: A clash is on screen with the labour paper favoured 3:1.
+        - state_name: day_over
+          meaning: 7pm has passed; the final map is frozen and no more items are taken.
+        initial_state: even
+        inputs:
+        - signal_name: item_a_due
+          meaning: Real-time clock reaches the described time of an item that only the owner-friendly
+            paper printed.
+        - signal_name: item_b_due
+          meaning: Real-time clock reaches the described time of an item that only the labour paper printed.
+        - signal_name: clash_due
+          meaning: Real-time clock reaches a district and hour that both papers described differently.
+        - signal_name: die_a
+          meaning: The hardware noise source, read through the current band's Reisswitz die table, returns
+            a face that falls for the owner-friendly paper.
+        - signal_name: die_b
+          meaning: The hardware noise source, read through the current band's Reisswitz die table, returns
+            a face that falls for the labour paper.
+        - signal_name: press_hour
+          meaning: Real-time clock reaches 7pm, the end of the strike afternoon the archive covers.
+        outputs:
+        - signal_name: show_a_clipping
+          meaning: Fills the district with the owner-friendly paper's clipping in that paper's colour.
+        - signal_name: show_b_clipping
+          meaning: Fills the district with the labour paper's clipping in that paper's colour.
+        - signal_name: show_both_split
+          meaning: Splits the screen to show both papers' clashing accounts of the same street and hour.
+        - signal_name: roll_even_die
+          meaning: Draws the even-odds die's faces on screen and rolls it from the noise source.
+        - signal_name: roll_a_2to1_die
+          meaning: Draws the 2:1 die favouring the owner-friendly paper and rolls it.
+        - signal_name: roll_a_3to1_die
+          meaning: Draws the 3:1 die favouring the owner-friendly paper and rolls it.
+        - signal_name: roll_b_2to1_die
+          meaning: Draws the 2:1 die favouring the labour paper and rolls it.
+        - signal_name: roll_b_3to1_die
+          meaning: Draws the 3:1 die favouring the labour paper and rolls it.
+        - signal_name: strike_a_account
+          meaning: Leaves the owner-friendly paper's losing account on the map, struck through but readable.
+        - signal_name: strike_b_account
+          meaning: Leaves the labour paper's losing account on the map, struck through but readable.
+        - signal_name: show_final_map
+          meaning: Freezes the tinted map beside both papers' real next-morning front pages.
+        transitions:
+        - from_state: even
+          on_input: item_a_due
+          to_state: a_2to1
+          emits:
+          - show_a_clipping
+        - from_state: a_2to1
+          on_input: item_a_due
+          to_state: a_3to1
+          emits:
+          - show_a_clipping
+        - from_state: a_3to1
+          on_input: item_a_due
+          to_state: a_3to1
+          emits:
+          - show_a_clipping
+        - from_state: b_2to1
+          on_input: item_a_due
+          to_state: even
+          emits:
+          - show_a_clipping
+        - from_state: b_3to1
+          on_input: item_a_due
+          to_state: b_2to1
+          emits:
+          - show_a_clipping
+        - from_state: even
+          on_input: item_b_due
+          to_state: b_2to1
+          emits:
+          - show_b_clipping
+        - from_state: b_2to1
+          on_input: item_b_due
+          to_state: b_3to1
+          emits:
+          - show_b_clipping
+        - from_state: b_3to1
+          on_input: item_b_due
+          to_state: b_3to1
+          emits:
+          - show_b_clipping
+        - from_state: a_2to1
+          on_input: item_b_due
+          to_state: even
+          emits:
+          - show_b_clipping
+        - from_state: a_3to1
+          on_input: item_b_due
+          to_state: a_2to1
+          emits:
+          - show_b_clipping
+        - from_state: even
+          on_input: clash_due
+          to_state: contested_even
+          emits:
+          - show_both_split
+          - roll_even_die
+        - from_state: a_2to1
+          on_input: clash_due
+          to_state: contested_a2
+          emits:
+          - show_both_split
+          - roll_a_2to1_die
+        - from_state: a_3to1
+          on_input: clash_due
+          to_state: contested_a3
+          emits:
+          - show_both_split
+          - roll_a_3to1_die
+        - from_state: b_2to1
+          on_input: clash_due
+          to_state: contested_b2
+          emits:
+          - show_both_split
+          - roll_b_2to1_die
+        - from_state: b_3to1
+          on_input: clash_due
+          to_state: contested_b3
+          emits:
+          - show_both_split
+          - roll_b_3to1_die
+        - from_state: contested_even
+          on_input: die_a
+          to_state: a_2to1
+          emits:
+          - show_a_clipping
+          - strike_b_account
+        - from_state: contested_a2
+          on_input: die_a
+          to_state: a_3to1
+          emits:
+          - show_a_clipping
+          - strike_b_account
+        - from_state: contested_a3
+          on_input: die_a
+          to_state: a_3to1
+          emits:
+          - show_a_clipping
+          - strike_b_account
+        - from_state: contested_b2
+          on_input: die_a
+          to_state: even
+          emits:
+          - show_a_clipping
+          - strike_b_account
+        - from_state: contested_b3
+          on_input: die_a
+          to_state: b_2to1
+          emits:
+          - show_a_clipping
+          - strike_b_account
+        - from_state: contested_even
+          on_input: die_b
+          to_state: b_2to1
+          emits:
+          - show_b_clipping
+          - strike_a_account
+        - from_state: contested_b2
+          on_input: die_b
+          to_state: b_3to1
+          emits:
+          - show_b_clipping
+          - strike_a_account
+        - from_state: contested_b3
+          on_input: die_b
+          to_state: b_3to1
+          emits:
+          - show_b_clipping
+          - strike_a_account
+        - from_state: contested_a2
+          on_input: die_b
+          to_state: even
+          emits:
+          - show_b_clipping
+          - strike_a_account
+        - from_state: contested_a3
+          on_input: die_b
+          to_state: a_2to1
+          emits:
+          - show_b_clipping
+          - strike_a_account
+        - from_state: even
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: a_2to1
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: a_3to1
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: b_2to1
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: b_3to1
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: contested_even
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: contested_a2
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: contested_a3
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: contested_b2
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+        - from_state: contested_b3
+          on_input: press_hour
+          to_state: day_over
+          emits:
+          - show_final_map
+      machine_check:
+        machine_passed: true
+        machine_findings: []
+        model: claude-sonnet-5-5
+        usage:
+          input_tokens: 3287
+          output_tokens: 487
+          cache_read_tokens: 2127
+          cache_write_tokens: 0
+          web_search_requests: 0
+    usage:
+      input_tokens: 7343
+      output_tokens: 7757
+      cache_read_tokens: 4926
+      cache_write_tokens: 0
+      web_search_requests: 0
+  final_statement: A live, unrecorded cinema projection that replays a town's strike afternoon at 1:1
+    time on a Kriegsspiel map, where two rival local papers' clippings fight for districts by Reisswitz's
+    odds dice and each won district raises the winner's odds for the next clash, because a town's record
+    was built by partisan papers whose early advantages compounded.
+- position: 11
+  critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: Pressing a depth-sensed elastic cloth to reveal projected content and showing a newspaper
+      from exactly 100 years ago today are each established, so the novelty is only the cinema-foyer pairing
+      with three depth bands.
+    argument: 'Each part of this has a close precedent, though I found no single work that combines them
+      all. Lycra screens that a depth camera reads as the cloth is pushed in, with the projection following
+      the deformation, are an established genre. DepthTouch, Impression/Softbox and the Membrane installation
+      all use a Kinect behind stretched elastic cloth. The ACM gesture survey lists Impress, a foam display
+      that pushes an RSS feed, so news shown by pressing into cloth or foam has also been done. The Khronos
+      Projector, also cited there, maps push depth to time position in a video, which is close to depth
+      choosing the page. Dynamic projection mapping onto stretchable cloth with a depth camera is a published
+      method. The ''exactly 100 years ago today'' daily newspaper is a common format: Chronicling America
+      has a ''100 Years Ago Today'' collection, and the il-y-a-100-ans repo and the Play-Omega-Games repo
+      show a one-day-at-a-time front page from a century back. What is new is the combination: a cinema
+      foyer, a local morgue, three depth bands and deletion at midnight. That is a recombination of known
+      pieces, and the deletion rule only enforces what the date lookup already does.'
+    citations:
+    - title: User-Defined Gestures for Elastic, Deformable Displays
+      url: https://dl.acm.org/doi/pdf/10.1145/2598153.2598184
+      relevance: Survey of elastic deformable displays. It lists DepthTouch (lycra with a Kinect behind
+        it), Impress (push input driving an RSS feed) and the Khronos Projector (depth-of-push navigation).
+      embodied_cards: []
+    - title: Impression
+      url: http://fieldofview.com/projects/impression
+      relevance: A lycra membrane that visitors press with objects or body parts, with the image responding
+        to the deformation. This is the Lumigraph-style mechanism.
+      embodied_cards:
+      - lumigraph
+    - title: membrane - an interactive textile experience
+      url: https://www.behance.net/gallery/9389645/Interactive-installation-tactile-screen-made-of-fabric
+      relevance: A human-size elastic cloth with a Kinect and projector that responds to touch pressure,
+        much like the proposed sheet and depth camera.
+      embodied_cards:
+      - lumigraph
+    - title: il-y-a-100-ans
+      url: https://github.com/arimet/il-y-a-100-ans
+      relevance: Shows only the front pages from exactly 100 years ago today, one day at a time, from
+        a digitised newspaper archive.
+      embodied_cards:
+      - real-time-only
+      - local-newspaper-archives
+    - title: 100 Years Ago Today (Play-Omega-Games)
+      url: https://github.com/Play-Omega-Games/100-years-ago-today
+      relevance: A daily front page from exactly 100 years ago, taken from the Library of Congress newspaper
+        archive.
+      embodied_cards:
+      - real-time-only
+      - local-newspaper-archives
+    - title: 'Chronicling America: 100 Years Ago Today'
+      url: https://www.loc.gov/collections/chronicling-america/about-this-collection
+      relevance: Chronicling America's rolling collection of issues from exactly 100 years ago today.
+      embodied_cards:
+      - real-time-only
+      - local-newspaper-archives
+    none_found: false
+    usage:
+      input_tokens: 2119
+      output_tokens: 1378
+      cache_read_tokens: 7122
+      cache_write_tokens: 17632
+      web_search_requests: 2
+    search:
+      results_returned: 19
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: At one to two metres the RealSense's depth noise of several centimetres swamps the 2 cm and
+      10 cm press-band boundaries the idea depends on.
+    argument: The machine's sensing claim is the first thing to break. The Pi 5 and RealSense are on the
+      builder's list, but the spec wants 2 cm, 10 cm and 25 cm press bands read through elastic lycra.
+      RealSense-class stereo depth noise is roughly 1-2 percent of range, so a sensor one or two metres
+      behind the sheet has a few centimetres of error. That blurs the boundary between the shallow and
+      mid bands. Lycra also stretches and relaxes unevenly, and the camera sees the sheet's surface, not
+      the finger. The builder would need a closer sensor, a different technology, or retuned bands, and
+      the idea's depth thresholds would have to change to match.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 1986
+      output_tokens: 1317
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The depth-banded cloth is just a three-tab menu for flat scanned pages, and the one-day lock
+      is invisible at the sheet, so nothing uncanny or moving is produced beyond the archive's own content.
+    argument: 'Meeting the finished thing: you walk into a cinema foyer, see a slack gray sheet, poke
+      it, and a patch of old newspaper glows under your hand. Then you push harder and a different page
+      appears. That is a museum touchscreen with the glass replaced by Spandex. The uncanny ingredient
+      is real (a body-shaped window onto 1925, a face pressing out of the cloth), but the idea spends
+      it on a reading interface. The three depth bands are a menu. Front, middle and back are just tabs,
+      and ''effort as page layout'' is a tidy rationale that no visitor will feel; they will feel they
+      are scrubbing a depth slider. Nothing strange happens, because the content is a faithfully scanned
+      newspaper page, legible and orderly, projected onto a patch. The one surreal possibility, text tearing
+      and warping across the cloth as a hand sinks through it, or a headline stretched around a fist,
+      is not exploited. The page is masked flat to the pushed-in region. The deletion at midnight and
+      the one-day lock are real-time-only used as a calendar feature. They are admirable in the abstract
+      but invisible at the sheet: a visitor sees an ordinary old newspaper page and cannot tell that yesterday''s
+      is gone or that tomorrow''s isn''t available. The pathos (a death or strike read without knowing
+      the outcome) depends on the text being gripping, which is the archive''s job and not the machine''s.
+      It lands in the ''historical memory installation'' cliché: a town remembers itself with old news,
+      a nostalgic, civic, grant-friendly gesture. The heartbreak it wants is outsourced to whatever happened
+      that day, and most days a century ago are cattle prices and lodge meetings. Dull because the mechanism
+      is a competent delivery system for content, and neither the cloth nor the day-lock ever makes anything
+      weird or sad happen on its own.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 1986
+      output_tokens: 699
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  defense:
+    model: claude-opus-5-5
+    replies:
+    - answers: prosecutor
+      move: rebut
+      argument: 'I accept the precedents: depth-sensed lycra screens, Impress, Khronos''s depth-to-time
+        mapping, and the hundred-years-ago-today front-page feeds are all real. But the cards are a recombination
+        brief. The question is whether the pairing produces something none of the parts do. The 100-years
+        feeds are browsable websites showing front pages. None of them is locked to a single physical
+        surface with no tomorrow on the device. None makes the fine print, the court fines, the deaths
+        and the cinema''s own programme for that night, physically costlier to reach than the headlines.
+        The revision tightens exactly that claim: depth sets the scale of the type, and the image warps
+        on the cloth. A visitor in this cinema''s foyer reads this cinema''s century-old listing by leaning
+        their full weight in. That specific coupling is the contribution. The midnight deletion is not
+        redundant either. It is what makes ''no going back'' true of the object, not just of a URL.'
+    - answers: skeptic
+      move: concede
+      argument: 'Right as specified. Stereo depth noise at 1 to 2 m, read off stretchy lycra, would blur
+        a 2 cm or 10 cm boundary. The revision moves a short-range RealSense to 60 cm behind the sheet,
+        where noise is millimetres. It takes the median depth over the pressed patch, not single pixels,
+        and adds 1 cm hysteresis at each band edge. It also widens the shallow band to 3 to 12 cm, so
+        no boundary sits inside the noise floor. Bands only change to adjacent bands, so jitter at an
+        edge can only flicker one step, and the hysteresis suppresses that. The camera seeing the cloth''s
+        surface rather than the finger is fine: the cloth''s dent is the input.'
+    - answers: taste_critic
+      move: concede
+      argument: 'Fair hit. Three depth bands that swap front, middle and back pages are tabs in Spandex.
+        And a flat masked page throws away the one strange thing the cloth can do. The revision drops
+        page-switching. Depth now magnifies one continuous spread of the issue, mapped onto the deformed
+        cloth, so the type stretches and bends around the hand sinking into it. Headlines come at a touch;
+        the century-old notices and this cinema''s own programme for tonight need a full arm, warped around
+        a fist. I don''t concede that the day-lock is invisible. Coming back tomorrow and finding a different
+        issue, with yesterday''s gone, is felt across visits, not in one poke. Cattle prices and lodge
+        meetings are the point: an ordinary unfinished day, not a curated tragedy.'
+    outcome: revised
+    revision:
+      statement: A century-delayed lycra news sheet in the town cinema foyer that shows today's issue
+        from exactly one hundred years ago only where pressed, magnifying from headlines to fine-print
+        notices as the push deepens, with the type warping around the hand, because the morgue lets us
+        skim a century the town lived one day at a time.
+      subject: A century-delayed lycra news sheet in the town cinema foyer that shows the local paper
+        only where it is pressed, magnified by depth
+      behavior: 'A slack lycra sheet hangs in the town cinema foyer, blank until pushed. Behind it, a
+        RealSense camera sits 60 cm from the cloth, close enough for millimetre-scale noise. It reads
+        the dent''s depth, median-filtered over the pressed patch, with 1 cm of hysteresis at each band
+        edge. A projector in front maps the town paper''s issue from exactly one hundred years ago today
+        onto the dented cloth itself. The issue is laid out as one continuous spread, as it sits on the
+        morgue''s microfilm reel. Where you press chooses which part of the spread you see, and how deep
+        you press sets how large the type is. A light push of 3 to 12 cm opens a wide patch at headline
+        scale, so you see what the town was shouting about. A firmer push of 12 to 25 cm magnifies to
+        column scale, where the stories become readable. Only a full-arm push past 25 cm magnifies enough
+        to read the fine print: births, deaths, court fines, lost dogs, and this cinema''s programme for
+        tonight, a century ago. Because the image is mapped onto the deformed cloth, the type stretches
+        and bends around the hand pushing through it. Releasing blanks the sheet. At midnight, with the
+        doors shut, the controller loads the next day''s issue and deletes the old one. There is no scrolling,
+        no searching and no going back.'
+      rationale: A microfilm reader lets you skim a century in an afternoon. This sheet gives you only
+        the day the town was living exactly a hundred years ago, with no tomorrow on the device, so any
+        unfinished story stays unfinished until you come back. Coupling type size to how hard you lean
+        turns reading into a bodily act. Headlines come cheap. The small lives in the notices, and this
+        same cinema's programme for that night, only become legible when someone pushes their whole arm
+        into the cloth. Then the type warps around them, as if they were reaching into the page itself.
+        That stretched print is Fischinger's membrane showing only what the body presses into the light.
+        It is not a menu laid over a scan.
+      machine:
+        substrate: A Raspberry Pi 5 with a real-time clock module and an Intel RealSense D405-class depth
+          camera mounted 60 cm behind the sheet. A Python program reduces each depth frame to the pressed
+          patch's median depth and band, runs this machine, and drives a short-throw projector, mapping
+          the scaled issue image onto the measured cloth surface.
+        states:
+        - state_name: closed
+          meaning: 'Foyer shut: projector off, and the issue can change'
+        - state_name: resting
+          meaning: 'Open, with the cloth at rest: blank sheet'
+        - state_name: glance
+          meaning: 'Light push: a wide patch of the century-old issue at headline scale'
+        - state_name: reading
+          meaning: 'Firmer push: the patch magnified until the stories can be read'
+        - state_name: scrutiny
+          meaning: 'Full-arm push: magnified to the fine-print notices and listings, warped around the
+            hand'
+        initial_state: closed
+        inputs:
+        - signal_name: doors_open
+          meaning: Real-time clock on the controller reaches the cinema's opening time
+        - signal_name: doors_close
+          meaning: Real-time clock reaches the cinema's closing time
+        - signal_name: midnight
+          meaning: Real-time clock reaches midnight, when the day a century ago changes
+        - signal_name: press_shallow
+          meaning: Depth camera 60 cm behind the sheet sees the pressed patch's median depth at 3 to 12
+            cm, with 1 cm hysteresis
+        - signal_name: press_mid
+          meaning: Depth camera sees the pressed patch's median depth at 12 to 25 cm, with 1 cm hysteresis
+        - signal_name: press_deep
+          meaning: Depth camera sees the pressed patch's median depth beyond 25 cm, a full-arm push
+        - signal_name: release
+          meaning: Depth camera sees the cloth back at rest, under 2 cm deep
+        outputs:
+        - signal_name: show_headline_scale
+          meaning: Maps the issue spread at headline scale onto the dented cloth, under the pressed point
+        - signal_name: show_column_scale
+          meaning: Maps the issue spread at column scale, where body type is readable, onto the dented
+            cloth
+        - signal_name: show_fineprint_scale
+          meaning: Maps the issue spread at fine-print scale, where notices and listings are readable,
+            stretched around the hand
+        - signal_name: blank
+          meaning: Projector outputs black, leaving the sheet blank
+        - signal_name: load_next_issue
+          meaning: Loads the next day's scanned issue and deletes the previous one from storage
+        transitions:
+        - from_state: closed
+          on_input: doors_open
+          to_state: resting
+          emits:
+          - blank
+        - from_state: closed
+          on_input: midnight
+          to_state: closed
+          emits:
+          - load_next_issue
+        - from_state: resting
+          on_input: press_shallow
+          to_state: glance
+          emits:
+          - show_headline_scale
+        - from_state: resting
+          on_input: doors_close
+          to_state: closed
+          emits:
+          - blank
+        - from_state: glance
+          on_input: press_mid
+          to_state: reading
+          emits:
+          - show_column_scale
+        - from_state: glance
+          on_input: release
+          to_state: resting
+          emits:
+          - blank
+        - from_state: glance
+          on_input: doors_close
+          to_state: closed
+          emits:
+          - blank
+        - from_state: reading
+          on_input: press_deep
+          to_state: scrutiny
+          emits:
+          - show_fineprint_scale
+        - from_state: reading
+          on_input: press_shallow
+          to_state: glance
+          emits:
+          - show_headline_scale
+        - from_state: reading
+          on_input: release
+          to_state: resting
+          emits:
+          - blank
+        - from_state: reading
+          on_input: doors_close
+          to_state: closed
+          emits:
+          - blank
+        - from_state: scrutiny
+          on_input: press_mid
+          to_state: reading
+          emits:
+          - show_column_scale
+        - from_state: scrutiny
+          on_input: release
+          to_state: resting
+          emits:
+          - blank
+        - from_state: scrutiny
+          on_input: doors_close
+          to_state: closed
+          emits:
+          - blank
+      machine_check:
+        machine_passed: true
+        machine_findings: []
+        model: claude-sonnet-5-5
+        usage:
+          input_tokens: 2162
+          output_tokens: 414
+          cache_read_tokens: 2127
+          cache_write_tokens: 0
+          web_search_requests: 0
+    usage:
+      input_tokens: 6220
+      output_tokens: 5691
+      cache_read_tokens: 4926
+      cache_write_tokens: 0
+      web_search_requests: 0
+  final_statement: A century-delayed lycra news sheet in the town cinema foyer that shows today's issue
+    from exactly one hundred years ago only where pressed, magnifying from headlines to fine-print notices
+    as the push deepens, with the type warping around the hand, because the morgue lets us skim a century
+    the town lived one day at a time.
+debate_failures:
+- position: 2
+  role_name: advocate
+  model: claude-opus-5-5
+  failure_reason: 'invalid after retry: machine: reskin: The machine is Kriegsspiel''s orderly mechanism
+    (dispatch, ride timer, die decides arrival or loss, re-send on loss) with the messages renamed as
+    versicles and responses, and the only input choices (line_a vs amen_a) just end a fixed alternating
+    sequence.'
+  discarded_critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: Each half already exists, as live Kriegsspiel orderly and die mechanics and as live call-and-response
+      liturgy, and the delayed live feed showing only silent waiting follows automatically from any live-only
+      latency link.
+    argument: I ran no web searches, so this rests on the catalog hits and on well-known neighbours that
+      I could not verify. The catalog has works pairing real-time-only with Kriegsspiel (the IKS pages,
+      the mbellabah GitHub repo and the IKS Live staff-command video). These cover orderly delay and die-based
+      interception in live play. None of them splits a liturgy between rooms. The catalog works pairing
+      real-time-only with liturgy (Antiphon, Stairs 1 Geneva, Voices of Light) cover live call-and-response
+      or ritual performance. None of them adds a Kriegsspiel message-delay layer. Telematic and latency-based
+      music is also a known area. Examples are networked performance with deliberate delay, and the long-running
+      line of two-site live video 'telematic' pieces with a feed that opens on a remote room. The idea's
+      machine is a simple 6-state gating switcher. A single die and a timer are standard in Kriegsspiel
+      software. Its central move, that a delayed channel shows only the sender's present silence and never
+      the words, is the ordinary result of a live-only link with delay, so it is a consequence of the
+      setup and not a new mechanism. The actual novelty is the combination of Evensong with orderly-delayed
+      live video. I judge that a close-neighbour gap and not an exact match.
+    citations:
+    - title: IKS Live - Kriegsspiel Staff Command - Napoleonic Battle of Sedan
+      cited_work: iks-live-kriegsspiel-staff-command-napoleonic-battle-of-sedan
+      relevance: Live Kriegsspiel play with orderly messages, ride times and umpire dice, which is the
+        same delivery mechanic with no liturgy.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: GitHub - mbellabah/kriegsspiel
+      cited_work: github-mbellabah-kriegsspiel
+      relevance: A software implementation of Kriegsspiel with real-time message handling, close to the
+        die and timer machine.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: Antiphon
+      cited_work: antiphon
+      relevance: A live liturgical or call-and-response work, but with no delayed-message wargame layer.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    none_found: false
+    usage:
+      input_tokens: 2624
+      output_tokens: 888
+      cache_read_tokens: 3561
+      cache_write_tokens: 0
+      web_search_requests: 0
+    search:
+      results_returned: 0
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: constraint
+    severity: serious
+    failure: The idea needs two live congregations in two venues at once, which a lone builder with evenings
+      and weekends cannot assemble or rehearse in three months.
+    argument: The machine is buildable on a Mac with USB cameras, projectors and a microcontroller die,
+      so the real obstacle is the constraint. The piece only works when two live rooms, a cantor and a
+      congregation are singing at once, in a church and a parish hall, with a timed handoff between them.
+      The builder works alone, evenings and weekends, for about three months, and the idea never says
+      how two rooms of singers get booked, rehearsed and synced on the day. Each extra room and singer
+      adds coordination and money that a one-person build cannot carry.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2129
+      output_tokens: 1070
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: behavior
+    severity: serious
+    failure: Each exchange repeats the same dark, wait, stare, sing loop, so the uncanny silence of the
+      other congregation turns into a muted video call and the idea becomes a lecture on latency.
+    argument: 'The premise is lovely on paper: two congregations in two rooms, each seeing the other only
+      as a silent, waiting face. But follow the actual evening. A cantor sings, a screen stays dark for
+      90 seconds, then it lights on a room standing still, and the other room sings. Nobody hears the
+      other room at any point, so the Evensong is never heard. It is a sequence of long pauses followed
+      by looking at people not singing. Liturgy runs on cadence, breath and the pleasure of the answering
+      voice, and here that pleasure is removed to prove a point. Every exchange has the same shape (dark,
+      wait, stare, sing), so it becomes a metronome, not a rite. The Kriegsspiel layer reads as a delay
+      setting with a die attached. The die only makes a line get sung twice into nothing, and ''lost orderly''
+      is just a dropped packet with period costume. Nothing uncanny follows from this. The viewer is not
+      haunted by the other congregation, who show up looking like a bad video call where everyone is muted.
+      Meeting the finished thing, you would be nodding politely in a church hall for an hour while the
+      idea explains itself to you, then leave admiring the concept. The usual cliché is the latency-art
+      piece, the ''telepresence is lonely'' demo, in a surplice. The strange images are missing: no relic,
+      no wrong hymn, no mistaken answer, no spooky echo. Silence plus a screen is not dreamlike. It is
+      just a screen.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2129
+      output_tokens: 563
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  usage:
+    input_tokens: 14812
+    output_tokens: 11066
+    cache_read_tokens: 9852
+    cache_write_tokens: 0
+    web_search_requests: 0
+- position: 4
+  role_name: advocate
+  model: claude-opus-5-5
+  failure_reason: 'model call failed: no usable answer for defense_draft (stop reason: max_tokens)'
+  discarded_critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: Each element already exists, namely real-time courier-delayed Kriegsspiel with range-graded
+      fading sightings and keyed line scrambling with full and half modes, so only the glue and the 80
+      m BLE ranging are new.
+    argument: No single work combines two stalking camera operators, a dice-gated range-split key, courier-timed
+      key expiry and a two-screen live hall projection. Each part has precedent. The catalog holds live,
+      real-time Kriegsspiel with courier-delayed reports and fog of war. The mbellabah/kriegsspiel repo
+      is a real-time game with courier-delayed orders, fog of war, and last-known markers that fade, which
+      is close to the 'perishable glimpse' rationale. Line cut-and-rotate scrambling with PRNG-keyed cut
+      points is standard pay-TV technology (VideoCrypt). VideoCrypt-S, used by the BBC, offered full-shuffle
+      and half-shuffle modes, which resemble the full-key and half-key split. The machine is a small timer-driven
+      state machine over these ideas. Its feasibility is also doubtful, since BLE RSSI beyond 80 m over
+      4G streams is unreliable and a 15 s courier delay is hard to tell apart from stream latency.
+    citations:
+    - title: IKS Live - Kriegsspiel Staff Command - Napoleonic Battle of Sedan
+      cited_work: iks-live-kriegsspiel-staff-command-napoleonic-battle-of-sedan
+      relevance: Live-played Kriegsspiel where opponents learn of the enemy only through delayed reports,
+        which is the borrowed mechanism run in real time.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: GitHub - mbellabah/kriegsspiel
+      cited_work: github-mbellabah-kriegsspiel
+      relevance: Catalog entry for a real-time Kriegsspiel with courier-delayed orders and fog of war.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: 'GitHub - mbellabah/kriegsspiel: Real-time command-and-control wargame of Austerlitz 1805'
+      cited_work: github-mbellabah-kriegsspiel
+      relevance: A real-time wargame with courier delay, near units identified and far ones shown only
+        as contacts, and last-known markers that fade; this is the range-graded, perishable sighting.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: VideoCrypt
+      url: https://en.wikipedia.org/wiki/VideoCrypt
+      relevance: Documents line cut-and-rotate scrambling with PRNG-keyed cut points, and the BBC's VideoCrypt-S
+        full-shuffle and half-shuffle variants.
+      embodied_cards:
+      - cryptography
+    - title: A basic introduction to VideoCrypt - HeyRick!
+      url: https://heyrick.eu/willow/vcrypt.html
+      relevance: Explains VideoCrypt line cut-and-rotate with a PRNG seed sent to the decoder, so the
+        key is what makes the image clear.
+      embodied_cards:
+      - cryptography
+    none_found: false
+    usage:
+      input_tokens: 6007
+      output_tokens: 2526
+      cache_read_tokens: 14244
+      cache_write_tokens: 32726
+      web_search_requests: 4
+    search:
+      results_returned: 36
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: BLE RSSI cannot resolve the 80 m near/far boundary the idea depends on, since its scatter
+      at that range is several metres wide.
+    argument: The machine's only range input is BLE RSSI, and the idea needs it to split near (within
+      about 80 m) from far at a per-minute cadence. Indoor-to-street BLE RSSI at 80 m typically swings
+      by roughly 8 to 10 dB from multipath, body shadowing and crowd absorption, which spans several metres
+      of apparent distance. The near/far threshold therefore misclassifies sightings often, and the key
+      tier, courier delay and decay schedule all depend on that classification. Recalibrating per street
+      does not fix this, because the variance comes from the environment itself. The builder has microcontrollers
+      and a 3D printer but no UWB or ranging hardware, so the fix needs a part they lack, and the idea
+      names none.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2095
+      output_tokens: 912
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The cipher machinery is a timer-driven static filter whose full/half keys, courier delays
+      and rotations are indistinguishable on screen from ordinary signal glitch, so the audience sees
+      generic flicker rather than perishable glimpses.
+    argument: 'Strip the vocabulary and what you meet is two people walking around while a screen flickers
+      between static and clear picture on timers. Meeting it in the hall, you would see two noisy feeds
+      that periodically resolve and then degrade. That is the generic ''glitch video'' look, the aesthetic
+      of every signal-loss art piece, and the sight of a feed clearing and decaying is the same as a bad
+      connection. The courier delay, the full-versus-half key split and the 90-second rotation are invisible
+      as distinctions. The viewer cannot tell a 15 s wait from a 60 s one, cannot tell a voided key from
+      bad luck, and cannot see that the clearing came from distance rather than the dice. Alternate-band
+      clearing reads as interlace noise. Nothing in the film says ''perishable glimpse''. The states are
+      a stopwatch with a tint, bolted onto the Kriegsspiel and cipher cards. The rules also run themselves:
+      a timer, a threshold and a decay, with no moment where anyone chooses, fears or errs. The operators
+      do not need to understand anything beyond ''get close, wait''. The idea claims a stalking drama,
+      but the machine only gates image quality, so the stalking is just walking, and the uncanny, dreamlike
+      potential of two strangers sighting each other is never tested by anything strange the machine does.
+      It tries to be heartbreaking about rot and lateness but delivers a diagnostic overlay. It is a conceptual
+      diagram of surveillance presented as a performance, and one a viewer would shrug off after five
+      minutes.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2095
+      output_tokens: 607
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+- position: 5
+  role_name: skeptic
+  model: claude-haiku-5-5
+  failure_reason: 'model call failed: no usable answer for critique_draft (stop reason: max_tokens)'
+  discarded_critiques: []
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+- position: 7
+  role_name: advocate
+  model: claude-opus-5-5
+  failure_reason: 'model call failed: no usable answer for defense_draft (stop reason: max_tokens)'
+  discarded_critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: minor
+    failure: Binary-addressed paper tape with live punching is a standard mechanism, and an unrecorded
+      liturgical performance has precedent, so only the pairing with a walk-cycle lantern and a war-diary
+      clock is new.
+    argument: 'I ran no web searches, so this rests only on the catalog and on what I already know. The
+      catalog''s links to the idea are thin. The music-box kit links real-time-only and rca-mark-ii: a
+      hand-punched paper strip read live. Antiphon, Stairs 1 Geneva and Voices of Light link real-time-only
+      and liturgy: live liturgical call and response or ritual performance. None of these combines all
+      three cards. The pieces do have known precedent, though. The RCA Mark II itself was a 4-bit-per-column
+      punched-paper-tape machine. Paper-tape-addressed frame projection descends from the Jacquard loom,
+      the player piano and the zoetrope. Writing to a tape upstream of the reader that is reading it is
+      a standard punch-and-read loop. A bit-by-bit assembly in which partial codes address the wrong frame
+      is a plain consequence of binary addressing and is not a new behavior. The strongest hit is the
+      hand-punched music-box kit: it already has live human punching of a tape that a mechanism then reads.
+      The kit does not use frames, liturgy or a microphone trigger. So the neighbour is close on the mechanism,
+      but the combination is not a literal match.'
+    citations:
+    - title: 15-Note DIY Hand Crank Music Box Kit with Hole Puncher, 20 Blank Music Paper Strips
+      cited_work: 15-note-diy-hand-crank-music-box-kit-with-hole-puncher-20-blank-music-paper-strips
+      relevance: Hand-punched paper strips read by a mechanism in real time are the closest analogue to
+        punching a tape and reading it at once.
+      embodied_cards:
+      - real-time-only
+      - rca-mark-ii
+    - title: Antiphon
+      cited_work: antiphon
+      relevance: A live liturgical call-and-response performance with no recording is a distant cousin
+        of the Office of the Dead run.
+      embodied_cards:
+      - real-time-only
+      - liturgy
+    none_found: false
+    usage:
+      input_tokens: 2640
+      output_tokens: 760
+      cache_read_tokens: 3561
+      cache_write_tokens: 0
+      web_search_requests: 0
+    search:
+      results_returned: 0
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: The microphone trigger cannot reliably separate a congregational answer from the officiant's
+      voice in a reverberant chancel, and a late answer stalls the punch for a full loop.
+    argument: The machine's timing cannot work as specified. Responses arrive at the congregation's pace,
+      while the punch fires only when the scheduled column reaches the punch head, so an answer heard
+      after that column has passed must wait for a full 300-column loop. The envelope detector also has
+      to pick a unison 'Grant them eternal rest' out of a reverberant chancel while the officiant's voice
+      and the names are still sounding, and nothing in the state machine says how it rejects false triggers.
+      The build would need a detector and a scheduler tuned to a live room, which is a fieldwork problem
+      the idea never costs out.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2281
+      output_tokens: 1126
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The uncanny disorder is a bit-flip logic nobody in the pews can perceive, so what they see
+      is a slow, familiar rising-and-walking corpse animation, with the Mark II tape machinery as unseen
+      decoration for a mic-triggered flipbook.
+    argument: 'On paper this is gorgeous: a dead soldier on a chancel wall, jerked into wrong poses by
+      prayers. But the thing a visitor actually meets is a sixteen-frame hand-drawn walk cycle on a lantern,
+      wobbling between poses while a parish mumbles responses. Because the tape is a hundred-odd columns
+      of near-identical codes and each prayer adds a single hole, any one response changes almost nothing
+      the eye can read. The tape also runs across hours, so the ''disorder'' is a long, slow, slightly
+      twitchy cartoon. The uncanny turn depends on a viewer decoding a bitwise logic that the rationale
+      itself admits no one can decode in ten minutes. What remains is a very familiar image: a skeleton
+      or soldier who rises and walks, the danse macabre or revenant-at-the-war-memorial trope, with a
+      solemn ''this one is not a gimmick, it''s a memorial'' gloss. The machine is the decoration. Punching,
+      brushes and a solenoid are the RCA Mark II''s furniture, but the congregation never sees or hears
+      them mean anything. Binary addressing is only a means of making frames come out wrong. A shuffled
+      flipbook driven by a microphone would behave identically, so the Mark II reference adds nothing
+      to the experience. The liturgical response is also just a trigger: a microphone envelope detector
+      fires a solenoid, with no sense that this particular prayer, this particular name, or this particular
+      voice has any consequence. That is the standard ''audience input advances the artwork'' pattern,
+      with a war-grave aesthetic on it. The ending, freezing on whatever frame, is the one truly strange
+      gesture, but it is a single frozen frame at the end of a long, mostly legible, progressively tidier
+      animation. It promises dread and delivers a slowly resolving cartoon walk.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2281
+      output_tokens: 711
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+- position: 8
+  role_name: advocate
+  model: claude-opus-5-5
+  failure_reason: 'model call failed: no usable answer for defense_draft (stop reason: max_tokens)'
+  discarded_critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: Disney's interactive zoetrope already lets live external signals choose, per revolution,
+      which strobe-lit image plays, to escape the one-cycle limit, so only the bird-sensor inputs and
+      strip state machine are new.
+    argument: 'The Disney/Disney Research interactive zoetrope already does the core mechanism. It strobes
+      LEDs per revolution so that a live input chooses which image set is lit. The papers say it changes
+      the course of the animation in real time, and they say this overcomes the limit that a zoetrope
+      can only repeat one periodic cycle. That is the idea''s rationale Z almost word for word. The patents
+      claim a live audio-level input choosing the illuminated image, and they say other external signals
+      can be used. What the garden robin adds is mostly the choice of inputs: a bird-song onset comparator
+      and a load-cell feeder perch. It also adds a one-shot transition scheme, driven by a rev-index pulse,
+      that runs a small state machine. Those parts are new in detail. Selecting among stacked strips by
+      live sensor events, strobe-synced per revolution, with no recording, is established. The ornithology
+      link is only loose: bird feeders with sensors and sound-triggered feeder rigs exist, but none drive
+      a zoetrope. So this is a close neighbour, not an exact duplicate.'
+    citations:
+    - title: An interactive zoetrope for the animation of solid figurines and holographic projections
+      cited_work: an-interactive-zoetrope-for-the-animation-of-solid-figurines-and-holographic-projections
+      relevance: 'Disney paper: a zoetrope that varies image order each revolution from live audio input
+        to get non-repeating animation in real time, which is the same rationale and mechanism.'
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: US7940371B2 - Interactive zoetrope for animation of solid figurines and holographic projections
+      url: https://patents.google.com/patent/US7940371
+      relevance: Patent claims strobed LED selection of which image to illuminate from a live viewer or
+        audio signal, with other external signals allowed.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: Interactive zoetrope rotomation (Disney, freepatentsonline)
+      url: https://www.freepatentsonline.com/y2010/0053557.html
+      relevance: Claims illuminating a different object per revolution in response to live input signals,
+        producing an unscripted interactive animation.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: (PDF) An interactive zoetrope for the animation of solid figurines and holographic projections
+      cited_work: an-interactive-zoetrope-for-the-animation-of-solid-figurines-and-holographic-projections
+      relevance: Researchgate abstract says the zoetrope can change the animation's course in real time,
+        avoiding a repeat after each revolution.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    - title: US20110286065A1 - Interactive zoetrope
+      cited_work: us20110286065a1-interactive-zoetrope
+      relevance: Catalog entry for the same interactive zoetrope patent family, with sensor-driven selective
+        illumination.
+      embodied_cards:
+      - real-time-only
+      - zoetrope
+    none_found: false
+    usage:
+      input_tokens: 3089
+      output_tokens: 1289
+      cache_read_tokens: 7122
+      cache_write_tokens: 18112
+      web_search_requests: 2
+    search:
+      results_returned: 19
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: The state table ignores song onsets while singing and ignores bird arrivals while perched,
+      so the dense-chorus retriggering and landing responses the idea promises never happen.
+    argument: 'The stated behaviour is that each song onset re-triggers the singing strip so the bird
+      sings almost without pause in a dense chorus. The transition table has no song_onset entry from
+      singing. Once singing starts, onsets are ignored until rev_index, so the drawn bird sings at most
+      once per revolution, about one second per burst. Arrivals are also unhandled outside flying: bird_lands
+      has no transition from perched, singing or takeoff, so a bird landing while the drawn robin is perched
+      does nothing. The firmware can be fixed with a self-transition and a few more table rows, and the
+      parts are on hand, so this is serious rather than fatal, but as written the machine does not do
+      the thing the idea claims.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2356
+      output_tokens: 1499
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: behavior
+    severity: serious
+    failure: The drawn robin faithfully obeys every sensor event, so it is a literal sound-to-sprite reactive
+      display whose legibility removes any uncanny or dreamlike strangeness after one beat of recognition.
+    argument: 'Meeting the finished thing, you would see a cartoon robin on a drum that twitches into
+      a singing loop when a bird chirps and flips to a flying loop when a sparrow leaves. That is a sensor-to-sprite
+      mapping: sound in, animation out, like a reactive screensaver or a Tamagotchi on plywood. The rationale
+      insists the coupling is legible and needs no decoding, which is exactly the problem. Nothing is
+      left to decode, and the uncanny has been engineered out. A real uncanny double would behave slightly
+      wrong, lag, hallucinate a bird, or sing a song the garden never sang. Here the drawn robin does
+      exactly what the sensors say, one revolution each time, in a tidy five-state automaton. The delight
+      is a single beat of ''oh, it reacts'', after which it is a bird-shaped event logger. The dawn-to-sunrise
+      window and the never-recorded rule add a little pathos, but they are only a schedule. The cliché
+      is the interactive-installation trope of an animated creature that mirrors its environment. Absurdity,
+      dream logic and heartbreak never get a chance. Nothing is lost when the motor stops and the drum
+      rests on a pose, and no one grieves over it. The zoetrope is also barely used for what it is. It
+      is a flip-book display with LED strobing, so the 19th-century wheel of life could be swapped for
+      a small screen and nothing in the experience would change.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2356
+      output_tokens: 560
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+- position: 9
+  role_name: advocate
+  model: claude-opus-5-5
+  failure_reason: 'invalid after retry: machine: artifact_as_subject: The subject is a screened, live
+    replay of a historic microfilm reel, so the thing made is the archive artifact itself being screened.'
+  discarded_critiques:
+  - role_name: prosecutor
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The courier-delay, lost-rider die and real-time fog engine is long-standing Kriegsspiel practice,
+      already automated in software, so the microfilm reel is only a new display wired to an existing
+      delayed-report machine.
+    argument: 'The Kriegsspiel half of the idea is already built. Real-time Kriegsspiel with courier delay,
+      umpire dice and lost couriers is standard. The International Kriegsspiel Society runs live real-time
+      games. The exterkamp GitHub engine automates the umpire: couriers ride at pace, reports arrive late,
+      and couriers can be lost. Commandpostgames and the Greenwood guide describe the same machinery of
+      courier time and fog, including the lesson that late news drives command. The catalog works already
+      link the real-time constraint to Kriegsspiel. What I found no precedent for is the microfilm reel
+      and the town cinema. Microfilm reader hardware, newspaper archives and an anniversary screening
+      are all known, but I found nothing that combines them with the courier-delay engine. So this is
+      a close neighbour on the machine, not an exact match. The new part is the stepper-driven reel gated
+      by a courier simulation. That is a re-skin of an existing delay-and-fog engine, with the newspaper
+      archive as its content.'
+    citations:
+    - title: About - International Kriegsspiel Society
+      cited_work: about-international-kriegsspiel-society
+      relevance: Society that runs live real-time Kriegsspiel with umpired courier delay and dice.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: GitHub - mbellabah/kriegsspiel
+      cited_work: github-mbellabah-kriegsspiel
+      relevance: Software Kriegsspiel with an automated umpire that runs in real time.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: IKS Live - Kriegsspiel Staff Command - Napoleonic Battle of Sedan
+      cited_work: iks-live-kriegsspiel-staff-command-napoleonic-battle-of-sedan
+      relevance: A live staff-command Kriegsspiel session where orders and reports are delayed in real
+        time.
+      embodied_cards:
+      - real-time-only
+      - kriegsspiel
+    - title: 'exterkamp/kriegsspiel PR #410 courier delay'
+      url: https://github.com/exterkamp/kriegsspiel/pull/410
+      relevance: A machine umpire that already runs courier ride time, not-arrived holds, lost couriers
+        and real-time play, which is the idea's state machine without the microfilm.
+      embodied_cards:
+      - kriegsspiel
+      - real-time-only
+    - title: What is Kriegsspiel?
+      url: https://www.commandpostgames.com/what-is-kriegsspiel/
+      relevance: Explains that the umpire computes courier travel times by horse and delays every report
+        accordingly, which is the idea's rationale.
+      embodied_cards:
+      - kriegsspiel
+    - title: John Greenwood's Guide to Kriegsspiel
+      url: https://kriegsspiel.org/wp-content/uploads/2025/04/Greenwood-Guide-to-Kriegsspiel-1.3.pdf
+      relevance: Treats dispatch delay as the essential fog-of-war friction, and a long-overdue dispatch
+        as the source of pressure.
+      embodied_cards:
+      - kriegsspiel
+      - real-time-only
+    none_found: false
+    usage:
+      input_tokens: 2901
+      output_tokens: 1351
+      cache_read_tokens: 7122
+      cache_write_tokens: 19278
+      web_search_requests: 2
+    search:
+      results_returned: 18
+      search_errors: []
+  - role_name: skeptic
+    model: claude-haiku-5-5
+    target: machine
+    severity: serious
+    failure: Open-loop stepper winding on a variable-radius reel will drift past single microfilm frames
+      over a night, so the indexed report lookup shows the wrong paragraph.
+    argument: The machine's only position sense is a stepper driven open loop from a frame-index table,
+      with no encoder or frame-edge sensor described. Stepper steps drift and slip, and a reel's winding
+      radius changes with every wind, so the position-to-frame mapping does not hold across a night-long
+      run. The reel will be showing the wrong district report, or a neighbouring frame, within the first
+      few hours. Fixing it needs an optical frame sensor and closed-loop control with homing, which the
+      idea never specifies and the builder would have to design and calibrate per reel.
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2505
+      output_tokens: 869
+      cache_read_tokens: 1343
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - role_name: taste_critic
+    model: claude-sonnet-5-5
+    target: machine
+    severity: serious
+    failure: The machine is only a lookup table and timer that winds a reel to static newsprint, so the
+      promised uncanny lag never becomes anything felt, and the night reads as waiting beside a slow archive
+      kiosk.
+    argument: 'Meeting the finished thing: you sit in a dark cinema for hours, mostly looking at a newspaper
+      masthead, occasionally walking to a lectern, pressing a brass button, waiting real minutes, and
+      then watching a stepper motor wind a reel to a paragraph of 1950s-style newsprint. The surreal and
+      uncanny content is promised in the rationale (the calm paragraph arriving after the levee broke)
+      but nothing in the machine produces it as an image or sound. The only thing the audience sees is
+      a document reader showing text, so the dread has to come from the audience reading small print and
+      doing the temporal arithmetic themselves. The Kriegsspiel dressing is a pickup of a famous mechanism,
+      courier delay plus a die, with a lectern bell on it. The machine is a lookup table: district and
+      time map to a frame. It is a queue with one slot, and only one rider can be out at once, so most
+      of the night is dead air and a single audience member''s decision. The cinema becomes a very slow
+      search interface for a newspaper archive, a museum-kiosk with a bell. The cliché it falls into is
+      the ''immersive historical reenactment'' where the archive is the safe, solemn thing and the participatory
+      layer is a procedural wrapper. Nobody will remember the lag as eerie; they will remember waiting.
+      The idea has a real nerve, that a late paragraph reads as a lie by the time you see it, but the
+      build treats that as a mechanic rather than letting anything strange happen on the screen. Where
+      is the weirdness: a rider lost in water gets blank leader, which is the least imaginative way to
+      show a lost man.'
+    citations: []
+    none_found: false
+    usage:
+      input_tokens: 2505
+      output_tokens: 615
+      cache_read_tokens: 1084
+      cache_write_tokens: 0
+      web_search_requests: 0
+  usage:
+    input_tokens: 16993
+    output_tokens: 10776
+    cache_read_tokens: 9852
+    cache_write_tokens: 0
+    web_search_requests: 0
+tournament:
+  k_factor: 32.0
+  initial_rating: 1500.0
+  max_comparisons: 132
+  entrants:
+  - 1
+  - 3
+  - 5
+  - 6
+  - 10
+  - 11
+  comparisons:
+  - first: 3
+    second: 6
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: A runs the Rhythmicon's real mechanism of phase-locked rings and harmonic chords, gated
+        by the congregation's answering, so names crowd into polyrhythm clusters; no evidence in the debate
+        matches that, while B's core device sits close to Disney's interactive zoetrope patents.
+    - axis_name: feasibility
+      winner: 6
+      ruling: B is an Arduino Nano with two envelope followers, a motor and a servo, tested at home, and
+        its mic roles are easy to separate (throat mic for the call, room mic for the answer); A needs
+        onset detection in a reverberant nave, evenings of on-site commissioning, and a single anniversary
+        night with no second try.
+    - axis_name: promise
+      winner: 3
+      ruling: A's lattice of 4-second cracks that the room keeps falling through, with the dead slipping
+        past unprayed at the same arithmetic places and the downbeat chord thinning, plus its one-night
+        unrepeatable frame, has more depth than B's single strong image of a mouth held open in silence.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9916
+      output_tokens: 351
+      cache_read_tokens: 0
+      cache_write_tokens: 1208
+      web_search_requests: 0
+  - first: 6
+    second: 3
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: B's three-ring phase-locked Rhythmicon polyrhythm gated by the congregation's answering
+        faces no close prior art, while A's core device sits next to Disney's patented voice-driven zoetrope,
+        which A conceded.
+    - axis_name: feasibility
+      winner: 6
+      ruling: A uses a Nano, a throat-contact mic and a servo mask, and the officiant's throat mic removes
+        the speaker-identity problem, whereas B needs a reliable onset detector in a 3-5 s reverberant
+        nave plus on-site commissioning.
+    - axis_name: promise
+      winner: 6
+      ruling: A's trembling open mouth held from the end of the call until the room answers makes the
+        unmarked gap between V. and R. visible at every versicle, which is a strong and repeatable image,
+        whereas B's piece is a one-night, unrepeatable work whose failure mechanism risks reading as gamified.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9916
+      output_tokens: 311
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 10
+    second: 5
+    verdicts:
+    - axis_name: novelty
+      winner: 10
+      ruling: A's reply rebutted the prior-art objection by showing that no existing umpire fights over
+        the historical record and that odds bands compound across clashes, whereas B conceded that its
+        strobe core is standard commercial practice.
+    - axis_name: feasibility
+      winner: 5
+      ruling: B is a small bracket, beam sensor, Arduino and LED in one chapel, while A still needs a
+        hired cinema, a borrowed projector and a hand-keyed index of sixty clippings, which Objection
+        2 only partly answered.
+    - axis_name: promise
+      winner: 5
+      ruling: B's censer walking one notch per syllable, halting at the asterisk and ending with a tilt
+        that tallies the unequal verses is a vivid, non-repeating image that no pair of buttons could
+        reproduce.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10064
+      output_tokens: 270
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 5
+    second: 10
+    verdicts:
+    - axis_name: novelty
+      winner: 5
+      ruling: A's strobe core was conceded as standard practice, but using syllable onsets to step the
+        phase as a running tally of antiphonal imbalance is a new coupling; B's objection 3 found live
+        umpire engines and a die table that is simply Reisswitz's, with only the clippings-as-troops relabelling
+        new.
+    - axis_name: feasibility
+      winner: 5
+      ruling: A is a single Arduino Nano with an IR beam-break, three mic envelope followers and a MOSFET-driven
+        LED, all cheap and bench-testable at home, whereas B needs a hired cinema, a borrowed projector
+        and weeks of hand-keying sixty microfilm items.
+    - axis_name: promise
+      winner: 5
+      ruling: A's censer hangs frozen in the dark while the smoke leaps, and its tilt records how many
+        more syllables one side sang than the other, an uncomposed image that buttons could not reproduce;
+        B reads as a civics lecture on media bias that the audience grasps in one sentence.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10064
+      output_tokens: 340
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 6
+    second: 11
+    verdicts:
+    - axis_name: novelty
+      winner: 6
+      ruling: A's central image, a mouth held open for exactly as long as the room withholds its response,
+        was left standing after the Disney zoetrope objection, whereas B's depth-sensed lycra, depth-to-scale
+        mapping and 100-years-ago feeds all have named precedents.
+    - axis_name: feasibility
+      winner: 6
+      ruling: A is an Arduino Nano with two envelope followers, a MOSFET motor and a servo, and its throat-mic
+        fix answers the speaker-identification objection; B needs a Pi 5, a depth camera, projection mapping
+        onto a deforming cloth and scanned microfilm issues.
+    - axis_name: promise
+      winner: 11
+      ruling: 'B''s pull is strong: leaning your whole arm into the cloth to read this cinema''s own programme
+        from a century ago, with the type warping around the hand, is an emotionally rich and widely legible
+        experience, while A hinges on rare silences in a rehearsed Evensong.'
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9209
+      output_tokens: 325
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 11
+    second: 6
+    verdicts:
+    - axis_name: novelty
+      winner: 6
+      ruling: B conceded Disney's patented interactive zoetrope but moved away from lip-sync to a held
+        open mouth that makes the owed answer visible, which no cited work does, while every part of A
+        has a cited precedent (depth-sensed lycra, 100-years-ago feeds, Impress).
+    - axis_name: feasibility
+      winner: 6
+      ruling: B is a small Arduino build with two analog envelope followers, a gearmotor and a servo,
+        and the throat mic answered the speaker-identity objection, whereas A needs a RealSense, a Pi
+        5 and real-time projection mapping onto a deforming cloth.
+    - axis_name: promise
+      winner: 6
+      ruling: B turns the silent gap between versicle and response into a live, visible measure of the
+        room, which is a striking and varied image, while A's warped fine-print reading depends on archive
+        content that Objection 3 called mostly cattle prices.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9209
+      output_tokens: 308
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 1
+    second: 11
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: A's substitution of the waiting church's own live image for the far church, so a response
+        is sung to a mute mirror, was not matched by any precedent cited in its debate, while B's objection
+        listed direct precedents for lycra depth screens, Impress, Khronos and the 100-years-ago feeds.
+    - axis_name: feasibility
+      winner: 11
+      ruling: 'B is a single-room build: one Pi 5, a short-range depth camera 60 cm behind the cloth,
+        and a projector, with prior lycra-screen work (DepthTouch, Impression) to copy, whereas A needs
+        two churches, 5.8 GHz analog links across a valley, LoRa control and two projectors.'
+    - axis_name: promise
+      winner: 1
+      ruling: A's mirror-faces singing silently with the congregation, ending with each church looking
+        at itself, is a strong uncanny experience, while B's reading interface with warped type is pleasant
+        but closer to a nostalgic archive display.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9490
+      output_tokens: 326
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 11
+    second: 1
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: B's swap of the waiting church's wall for its own live silent image, ruled by a die per
+        direction, has no cited precedent, while A's objection 1 turned up close precedents for depth-sensed
+        lycra, push-to-read news and daily 100-years-ago feeds.
+    - axis_name: feasibility
+      winner: 11
+      ruling: A is one Pi, one close-range depth camera and one projector in a single room, whereas B
+        needs two sites, 5.8 GHz analog links across a valley, LoRa control, and two congregations to
+        coordinate.
+    - axis_name: promise
+      winner: 1
+      ruling: B's mirror substitution makes a fixed liturgy sung toward one's own mute faces, ending with
+        both walls as mirrors, which is a strong and strange experience, whereas A remains largely a reading
+        interface with warped type.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9490
+      output_tokens: 284
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 5
+    second: 1
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: B's substitution of the waiting church's own live image for the far church's, ruled by a
+        die per direction, was not matched by the cited telematic, Kriegsspiel or liturgy works, while
+        A conceded that its phase-jogged strobe core is standard stroboscope practice.
+    - axis_name: feasibility
+      winner: 5
+      ruling: A is one Arduino, an IR beam-break, three mics and an LED lamp in a single room, whereas
+        B needs two Pis, LoRa, 5.8 GHz analog video links across a valley, analog switchers and projectors
+        at two churches.
+    - axis_name: promise
+      winner: 1
+      ruling: B's image of a congregation singing a call it never heard to its own silent mirror faces,
+        ending with both walls reflecting each nave for good, carries more emotional and conceptual depth
+        than A's syllable-stepped frozen censer, which is a beautiful image but mostly a clever mapping.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9133
+      output_tokens: 316
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 1
+    second: 5
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: A's umpire box swapping a waiting church's wall for its own live mute image has no strobe-style
+        precedent in the objections, while B conceded that a sensor-triggered, phase-jogged strobe is
+        standard practice.
+    - axis_name: feasibility
+      winner: 5
+      ruling: B is one Arduino, a beam-break, three mics and one LED in a single chapel, whereas A needs
+        two naves, 5.8 GHz analog links, LoRa control and analog video switching across a valley.
+    - axis_name: promise
+      winner: 1
+      ruling: B's censer held frozen in the dark, with its tilt tallying the unequal verses while the
+        smoke leaps, is a striking image, but A's false-presence mirror ending, where each congregation
+        sings to its own silent faces, carries more dread and meaning.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9133
+      output_tokens: 276
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 1
+    second: 6
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: A's substitution of a waiting church's own live image for the far church, ruled per direction
+        by a dice umpire, was not matched by any cited work, while B's conceded objections leave it close
+        to Disney's voice-driven zoetrope.
+    - axis_name: feasibility
+      winner: 6
+      ruling: B is one Arduino Nano, a gearmotor, a servo and two mics in a single chapel, testable at
+        home, whereas A needs two valley-spanning 5.8 GHz sites, LoRa, analog switching and two congregations.
+    - axis_name: promise
+      winner: 1
+      ruling: A's mirrored congregation singing soundlessly with itself, plus a hidden cut only the cut-off
+        side can cure, gives an uncanny, differing-every-night experience, while B's board remains a four-state
+        loudness switch.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9034
+      output_tokens: 281
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 6
+    second: 1
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: B's substitution of the waiting church's own live image for the far church, a Kriegsspiel
+        umpire's false report, survived the telematic and Kriegsspiel objections, while A conceded its
+        core (the Disney voice-driven zoetrope) and leans on a mask-switching board.
+    - axis_name: feasibility
+      winner: 6
+      ruling: A is a single-site build with a Nano, two envelope followers, a gearmotor and a servo, and
+        the throat-contact mic fix for officiant/congregation discrimination is concrete, whereas B needs
+        two sites across a valley, 5.8 GHz analog links, LoRa control and two Pis.
+    - axis_name: promise
+      winner: 1
+      ruling: B's mirror wall, where a congregation sings a response to a call it never heard while faces
+        sing back silently and each church ends Vespers looking at itself, is an uncanny, haunting experience,
+        though A's trembling open mouth is a strong image.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9034
+      output_tokens: 322
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 10
+    second: 11
+    verdicts:
+    - axis_name: novelty
+      winner: 10
+      ruling: A turns Kriegsspiel odds bands into a compounding contest between rival papers' clippings,
+        and the objections found no neighbour for that, while B's lycra depth-sensed screen and 100-years-ago-today
+        feeds both have documented precedents (Impression, DepthTouch, Chronicling America).
+    - axis_name: feasibility
+      winner: 11
+      ruling: B is a standard Pi, RealSense and projector build with a short fixed-range depth setup,
+        whereas A needs a hired cinema, a borrowed projector, a hand-keyed index of sixty clippings from
+        microfilm, and a live four-hour show.
+    - axis_name: promise
+      winner: 10
+      ruling: A's snowballing odds and struck-through but readable losing accounts make an argument about
+        partisan records visible on screen, while B's body-warped fine print is evocative but ends up
+        as a reading interface whose content depends on the archive.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10421
+      output_tokens: 310
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 11
+    second: 10
+    verdicts:
+    - axis_name: novelty
+      winner: 10
+      ruling: B's compounding-odds Kriegsspiel run on rival papers' clippings has no close precedent,
+        whereas A's objection found DepthTouch, Impression, Khronos and the 100-years-ago feeds for nearly
+        every part.
+    - axis_name: feasibility
+      winner: 11
+      ruling: A is one RealSense, a Pi, a projector and a daily scanned issue, and its objection about
+        depth noise was answered with a 60 cm mount, median filtering and hysteresis, whereas B needs
+        a hired cinema and weeks of hand-keying sixty clippings.
+    - axis_name: promise
+      winner: 11
+      ruling: A's full-arm push making century-old fine print and tonight's cinema programme warp around
+        the hand is a bodily, uncanny experience in a place where people already gather, and its day-lock
+        persists across visits, while B risks reading as a media-bias lesson.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10421
+      output_tokens: 303
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 5
+    second: 3
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: A's strobe core was conceded as standard practice, whereas B's stacked phase-locked Rhythmicon
+        rings gated live by a congregation's response, driving a name-intertitle requiem, had no close
+        precedent in the evidence, which only found neighbours.
+    - axis_name: feasibility
+      winner: 5
+      ruling: A is one Arduino Nano with an IR beam-break, a MOSFET-driven LED and mic envelope followers
+        in a small chapel. B needs reliable congregation-onset detection in a reverberant nave, the debate's
+        own admission that it needs many evenings of on-site commissioning, plus a Pi, projector and speakers.
+    - axis_name: promise
+      winner: 3
+      ruling: B's lattice of 4-second cracks where prayer fails at fixed arithmetic places, the thinning
+        chord, and the single unrepeatable anniversary performance carry moral and emotional weight; A's
+        censer-as-syllable-tally is striking but remains a visual effect.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10015
+      output_tokens: 337
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 3
+    second: 5
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: A stacks phase-locked Rhythmicon rings gated by the congregation's answering so that prayer
+        fails at fixed arithmetic cracks, which no cited work does, while B's core is a sensor-triggered,
+        phase-jogged strobe that its own reply concedes is standard stroboscope practice.
+    - axis_name: feasibility
+      winner: 5
+      ruling: B needs only an Arduino, a beam-break, an LED and mics, and its syllable-onset detection
+        is a short-range, per-side job, whereas A depends on reliably hearing a congregation's response
+        onset in a reverberant nave over a two-hour vigil, which its own reply admits needs many evenings
+        of on-site commissioning.
+    - axis_name: promise
+      winner: 3
+      ruling: A's lattice the room keeps falling through, with the downbeat chord thinning as names pass
+        unprayed, makes the congregation complicit in a way that cannot be read off a rule, and the unrepeatable
+        two-hour anniversary gives it real weight.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10015
+      output_tokens: 343
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 10
+    second: 3
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: B closes a loop between congregational response and phase-locked Rhythmicon rings, so prayer
+        itself thins the dead out through polyrhythm arithmetic, while A's objections found Kriegsspiel
+        umpire engines and partisan paper histories already covering most of its parts.
+    - axis_name: feasibility
+      winner: 10
+      ruling: A runs on a Pi with a pre-keyed index of about sixty clippings, a clock and a noise source,
+        and it needs no live sensing; B depends on a nave-microphone onset detector that the builder admits
+        needs many evenings of on-site testing in 4-second reverb.
+    - axis_name: promise
+      winner: 10
+      ruling: A shows compounding partisan advantage on screen with struck-through but readable losing
+        accounts set against the real front pages, which gives the audience something to watch and a claim
+        about the record; B's gap-lattice that the room feels but cannot count is evocative, but it depends
+        on sensing that may not work on the night.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 11128
+      output_tokens: 329
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 3
+    second: 10
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: A turns the Rhythmicon's stacked phase-locked rings into a congregation-gated polyrhythm
+        in which prayer fails at fixed arithmetic cracks, while B is close to existing Kriegsspiel umpire
+        software with newspaper clippings swapped in.
+    - axis_name: feasibility
+      winner: 10
+      ruling: B runs on a clock, a noise source and a roughly sixty-item hand-keyed index, with no live
+        sensing; A's reverb-sensitive onset detector needs many evenings of on-site nave testing, which
+        its own reply admits.
+    - axis_name: promise
+      winner: 3
+      ruling: A's lattice of 4-second cracks through which the dead slip unprayed, with a chord that thins
+        on the downbeat, gives a felt, unrepeatable ritual experience, whereas B risks being a civics-museum
+        slideshow about media bias.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 11128
+      output_tokens: 302
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 3
+    second: 11
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: B's objection 2 produced a dense set of close precedents (DepthTouch, Impression, Membrane,
+        Khronos, the 100-years-ago-today feeds), while A's polyrhythmic Rhythmicon lattice gated by a
+        congregation's liturgical response matched only distant cousins.
+    - axis_name: feasibility
+      winner: 11
+      ruling: B is a standard depth camera, projector and a handful of states, and its main risk (depth
+        noise on lycra) was fixed by moving the camera to 60 cm and adding hysteresis, whereas A needs
+        onset detection of a congregation in a reverberant nave, with many on-site evenings and no rehearsal
+        with a crowd.
+    - axis_name: promise
+      winner: 3
+      ruling: A's symmetric lattice of 4-second cracks through which the dead slip unprayed, with the
+        lamp cut mid-name at closing hour, is a feeling the room cannot count its way out of, whereas
+        B remains a nostalgic archive-reading interface with the content doing the work.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10372
+      output_tokens: 350
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 11
+    second: 3
+    verdicts:
+    - axis_name: novelty
+      winner: 3
+      ruling: A's objection brought a dense pile of close precedents (DepthTouch, Impression, membrane,
+        il-y-a-100-ans), while B's closed loop of a congregation's response gating phase-locked Rhythmicon
+        rings and cutting to memorial names had no direct match beyond the parts.
+    - axis_name: feasibility
+      winner: 11
+      ruling: A has a short-range depth camera behind lycra and a clock-driven daily issue, which is standard
+        and testable at home, whereas B needs an onset detector for a congregation's voice in a reverberant
+        nave, and the objections concede it can only be tuned over many evenings on site with volunteers.
+    - axis_name: promise
+      winner: 3
+      ruling: B's lattice of 4-second cracks where prayer can't keep up, played out once on the real anniversary,
+        makes complicity felt in a room, while A's warped century-old type is a lovely but more conventional
+        reading interface.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10372
+      output_tokens: 315
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 1
+    second: 10
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: A's substitution of a congregation's own live image for the far church, so that it sings
+        to a mirror, was left standing as something no telematic dropout produces, whereas B's neighbours
+        (Kriegsspiel umpire software, rival-paper histories) sit close to its machine.
+    - axis_name: feasibility
+      winner: 10
+      ruling: B is a single Raspberry Pi, a borrowed projector and a hand-keyed index of about sixty clippings,
+        while A needs two naves, 5.8 GHz analog links across a valley, LoRa control, and two churches
+        willing to take part live.
+    - axis_name: promise
+      winner: 1
+      ruling: A turns the fixed Vespers text into an uncanny experience in which a congregation answers
+        a call it never heard and its mute reflection sings along, and the ending with both walls as mirrors
+        is strong, while B risks being a civics-museum slideshow of a weighted coin.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10246
+      output_tokens: 310
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 10
+    second: 1
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: B's live substitution of a congregation's own silent image for the far church, with a one-sided
+        cure hidden from the cut church, was not matched by any cited neighbour, while A's objection 3
+        showed real-time Kriegsspiel umpires and partisan-paper histories already exist and its reply
+        rested on the clippings-as-troops relabelling.
+    - axis_name: feasibility
+      winner: 10
+      ruling: A is a single Raspberry Pi, a borrowed projector and a hand-keyed index of about sixty clippings,
+        all of it software and weekends of work, whereas B needs two sites, paired 5.8 GHz analog links,
+        LoRa, switches and two congregations, and has to be tuned across a real valley.
+    - axis_name: promise
+      winner: 1
+      ruling: B's mirror wall, where a congregation sings a response to an unheard call and its own faces
+        silently sing along, is uncanny and affecting, while A, even after its compounding-odds revision,
+        remains a legible civics demonstration of media bias.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10246
+      output_tokens: 343
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 11
+    second: 5
+    verdicts:
+    - axis_name: novelty
+      winner: 5
+      ruling: B's syllable-by-syllable stepping of a strobe phase on a real censer, with the tilt keeping
+        a running tally of the antiphony, has no cited precedent. Objection 1 only showed that the phase-jogged
+        strobe core is standard. A's lycra, depth-camera and 100-years-ago pieces all have named precedents.
+    - axis_name: feasibility
+      winner: 11
+      ruling: A is a Pi, a short-range depth camera and a projector, with a conventional pipeline, and
+        the debate repaired its noise problem with 60 cm range, median filtering and hysteresis. B needs
+        reliable syllable-onset detection on live choral singing and a 3 ms strobe fired from the swing,
+        in a room with a choir, and its feasibility was never defended.
+    - axis_name: promise
+      winner: 5
+      ruling: B writes the psalm's prosody into a frozen censer and its smoke, with a persistent tilt
+        left by unequal verses, which is a strange and haunting image that buttons could not reproduce.
+        A is a well-conceived civic memory piece but sits closer to a reading interface.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9308
+      output_tokens: 373
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 5
+    second: 11
+    verdicts:
+    - axis_name: novelty
+      winner: 5
+      ruling: A's objection found only generic phase-jog strobes and unrelated liturgical works, and its
+        revision (one syllable per notch, with silence holding the tilt and unequal verses leaving a drift)
+        is not in the cited evidence, whereas B's pieces (lycra depth screens, Impress, 100-years-ago
+        feeds) were all shown to exist.
+    - axis_name: feasibility
+      winner: 11
+      ruling: B is a Pi 5 with a depth camera at 60 cm and a projector, a well-trodden stack with slow,
+        forgiving timing, while A needs syllable-onset detection in a reverberant chapel and flash timing
+        accurate to 2.5% of the swing period.
+    - axis_name: promise
+      winner: 5
+      ruling: A turns the psalm's prosody and the antiphon's imbalance into a visible record in a frozen
+        censer with unlockable smoke, which no one composed, while B is a nostalgic archive reader even
+        with the type warping around the hand.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9308
+      output_tokens: 332
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 5
+    second: 6
+    verdicts:
+    - axis_name: novelty
+      winner: 5
+      ruling: A turns each sung syllable into one stroboscopic notch of a real censer, so the psalm's
+        prosody and unequal verse lengths become visible motion; B's objections left it close to Disney's
+        voice-driven zoetrope, with only the owed-answer gap as new.
+    - axis_name: feasibility
+      winner: 6
+      ruling: B's throat-contact mic cleanly separates officiant from room, and its four-state machine
+        is a simple threshold switch, whereas A needs reliable syllable-onset detection from directional
+        mics in a reverberant chapel, plus decani/cantoris level comparison and a precisely timed swing
+        sampler.
+    - axis_name: promise
+      winner: 5
+      ruling: A's tilt as a running tally of unequal verses, a censer that hurries through the reciting
+        tone and halts at the asterisk, and unlockable smoke is a richly generative image, while B's silent
+        gaping mouth is strong but fires rarely and rests on a four-loop switch.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 8852
+      output_tokens: 331
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 6
+    second: 5
+    verdicts:
+    - axis_name: novelty
+      winner: 6
+      ruling: B's phase-jogged strobe on a swinging pendulum is catalogue stroboscope practice, but A's
+        board that makes the owed-answer gap between versicle and response a visible held open mouth has
+        no cited precedent, and A's reply drew that line against Disney's interactive zoetrope.
+    - axis_name: feasibility
+      winner: 6
+      ruling: A uses a throat-contact mic that makes 'officiant sounding' a reliable binary, with a gearmotor
+        and servo mask, whereas B must detect syllable onsets in firmware from reverberant choir mics
+        that can't separate decani from cantoris by level alone.
+    - axis_name: promise
+      winner: 6
+      ruling: The held, trembling open mouth makes the unanswered call visible and shifts with how the
+        room answers; B's censer tilt that tallies the syllable difference between sides is also striking,
+        but A's gap is the stronger, more legible image.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 8852
+      output_tokens: 312
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 10
+    second: 6
+    verdicts:
+    - axis_name: novelty
+      winner: 10
+      ruling: A's objection only found neighbours for the umpire engine and for rival-paper coverage,
+        and the reply held that nothing fights over the record with compounding odds against real front
+        pages, whereas B concedes the Disney voice-driven zoetrope as its core device.
+    - axis_name: feasibility
+      winner: 6
+      ruling: B is a Nano, two mic envelope followers, a gearmotor and a servo, a small bench build that
+        can be tested at home; A needs a hired cinema, a borrowed projector and a hand-keyed index of
+        sixty microfilm items.
+    - axis_name: promise
+      winner: 6
+      ruling: B's silent trembling mouth held open until the room answers makes an owed reply visible
+        in a real liturgical setting and invites live participation, while A's compounding-odds map risks
+        being a legible one-sentence media-bias slideshow.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9965
+      output_tokens: 289
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 6
+    second: 10
+    verdicts:
+    - axis_name: novelty
+      winner: 10
+      ruling: B survived its neighbour objection by pointing out that no existing umpire fights over the
+        record, and compounding odds bands applied to rival-paper clippings have no close precedent, while
+        A's core device sits next to Disney's patented voice-driven zoetrope.
+    - axis_name: feasibility
+      winner: 6
+      ruling: A is a Nano, two envelope followers, a gearmotor and a servo, all cheap and testable at
+        home, whereas B still needs a hired cinema, a borrowed projector and a roughly sixty-item hand-keyed
+        microfilm index.
+    - axis_name: promise
+      winner: 6
+      ruling: A's silent, trembling open mouth is a vivid, memorable image that makes the unmarked gap
+        between versicle and response visible in a real ritual setting, whereas B risks reading as a media-bias
+        slideshow, as its third objection warned.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 9965
+      output_tokens: 295
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 3
+    second: 1
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: B's umpire swapping the waiting church's wall for its own live mute image, so that a fixed
+        office is sung to its own faces, has no cited neighbour, while A's closed loop still rests on
+        a documented Rhythmicon divider, name-reading memorials and a liturgical call-and-response.
+    - axis_name: feasibility
+      winner: 3
+      ruling: A runs entirely on one Raspberry Pi in a single nave with one mic, projector and speakers,
+        whereas B needs two sites, 5.8 GHz analog video links, LoRa control and two camera/switch rigs
+        across a valley.
+    - axis_name: promise
+      winner: 3
+      ruling: A's phase-locked 2:3:5 lattice lets faithful prayer crowd the names into 4-second cracks
+        where answering fails, so the dead slip through at the same places each minute, and the lamp is
+        cut mid-name at closing hour, which makes a haunting piece about complicity.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10197
+      output_tokens: 320
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  - first: 1
+    second: 3
+    verdicts:
+    - axis_name: novelty
+      winner: 1
+      ruling: A's substitution of the waiting church's own live image for the far church, a false report
+        that hides the fault from the only side that can cure it, survived the telematic-dropout objection,
+        whereas B's closed loop on Rhythmicon ratios was acknowledged as a small step beyond a drum machine.
+    - axis_name: feasibility
+      winner: 3
+      ruling: B is a single Pi, one microphone, a projector and a speaker, with no radio links; A needs
+        two valley-crossing 5.8 GHz analog video links, a LoRa control channel, and two naves of gear
+        and permissions.
+    - axis_name: promise
+      winner: 1
+      ruling: A's finale, with both walls turning to mirrors and each congregation singing responses to
+        calls it never heard while faces on the wall mouth along, is a vivid, haunting experience with
+        real staging potential.
+    failed: false
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 10197
+      output_tokens: 286
+      cache_read_tokens: 1208
+      cache_write_tokens: 0
+      web_search_requests: 0
+  ratings:
+  - position: 1
+    axis_name: novelty
+    rating: 1635.211889
+    wins: 10
+    losses: 0
+  - position: 3
+    axis_name: novelty
+    rating: 1570.550651
+    wins: 8
+    losses: 2
+  - position: 5
+    axis_name: novelty
+    rating: 1472.565239
+    wins: 4
+    losses: 6
+  - position: 6
+    axis_name: novelty
+    rating: 1446.986031
+    wins: 3
+    losses: 7
+  - position: 10
+    axis_name: novelty
+    rating: 1503.939782
+    wins: 5
+    losses: 5
+  - position: 11
+    axis_name: novelty
+    rating: 1370.746408
+    wins: 0
+    losses: 10
+  - position: 1
+    axis_name: feasibility
+    rating: 1364.548379
+    wins: 0
+    losses: 10
+  - position: 3
+    axis_name: feasibility
+    rating: 1425.215428
+    wins: 2
+    losses: 8
+  - position: 5
+    axis_name: feasibility
+    rating: 1518.377171
+    wins: 6
+    losses: 4
+  - position: 6
+    axis_name: feasibility
+    rating: 1628.292363
+    wins: 10
+    losses: 0
+  - position: 10
+    axis_name: feasibility
+    rating: 1477.536275
+    wins: 4
+    losses: 6
+  - position: 11
+    axis_name: feasibility
+    rating: 1586.030383
+    wins: 8
+    losses: 2
+  - position: 1
+    axis_name: promise
+    rating: 1603.93509
+    wins: 9
+    losses: 1
+  - position: 3
+    axis_name: promise
+    rating: 1554.501075
+    wins: 7
+    losses: 3
+  - position: 5
+    axis_name: promise
+    rating: 1494.416102
+    wins: 5
+    losses: 5
+  - position: 6
+    axis_name: promise
+    rating: 1508.487364
+    wins: 5
+    losses: 5
+  - position: 10
+    axis_name: promise
+    rating: 1422.909158
+    wins: 2
+    losses: 8
+  - position: 11
+    axis_name: promise
+    rating: 1415.75121
+    wins: 2
+    losses: 8
+  survivors:
+  - 1
+  - 3
+  - 6
+  skipped: false
+  both_orders: true
+usage:
+  input_tokens: 467634
+  output_tokens: 115704
+  cache_read_tokens: 190137
+  cache_write_tokens: 178591
+  web_search_requests: 19
+estimated_cost_usd: 3.456571
