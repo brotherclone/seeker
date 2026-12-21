@@ -1,0 +1,2171 @@
+# Generation record (schema/seeker.yaml). Inputs are pinned: the embedded draw
+# batch, reading, model, role-file digest and git commit. Rerunning with the same
+# output path resumes, filling in only the positions without an idea.
+draw_batch:
+  seed: 7
+  deck_set_digest: 41909d46fec8ea3d0f3062810e78fd25be91b737e18bab6a19577f9e915a3050
+  draws:
+  - position: 1
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+  - position: 2
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+  - position: 3
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - rhythmicon
+    - liturgy
+  - position: 4
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - cryptography
+  - position: 5
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - zoetrope
+    - liturgy
+  - position: 6
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - zoetrope
+    - liturgy
+  - position: 7
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - rca-mark-ii
+    - liturgy
+  - position: 8
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - zoetrope
+    - ornithology
+  - position: 9
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - local-newspaper-archives
+  - position: 10
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - local-newspaper-archives
+  - position: 11
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - lumigraph
+    - local-newspaper-archives
+  - position: 12
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - knitting-patterns
+reading: literal
+role_name: mutator
+model: claude-opus-5-5
+role_digest: f83ac7416fd0510ea3e023cd1978c9ddf1c0df5badbc9963c1f5e7e8bb6b2fa5
+git_commit: dd3432bcdd36979c40ab81b836f06fb710b72888
+generated_at: '2026-12-02T07:00:12.109268Z'
+ideas:
+- position: 1
+  statement: A live, unrecorded two-church Vespers film whose projected link is ruled by an umpire box
+    that, at each verse's end, rolls a die for only the speaking church's direction, because a silenced
+    congregation can't see its own cut and learns of it only when the other church stops answering, and
+    only by singing out can it win its picture back.
+  subject: 'A live, unrecorded two-church Vespers film: two parish naves across a valley, each projecting
+    the other''s live image through a direction-split umpire box'
+  behavior: 'Two parishes across a valley sing one antiphonal Vespers. Versicles come from church A and
+    responses from church B. Each nave projects the other church''s live picture and plays its live sound.
+    Between them sits an umpire box that keeps a separate state for each direction of the link. When a
+    church''s mic detects the end of that church''s verse, the box rolls a die for that church''s outgoing
+    link: a low roll cuts both picture and voice of its next verse. Nothing heals the cut but that same
+    church singing past a forte threshold, and then its image flickers back on the far wall mid-verse.
+    The church whose voice has been cut cannot see that it is cut. It sees only that the other church
+    has stopped answering. Nothing is buffered or recorded, and nobody is told the rules. At the fixed
+    hour of the office both walls go dark and the lamps die.'
+  rationale: Because each direction is ruled separately, the church that has been silenced never sees
+    its own silence. It sees only that the other church has stopped answering, and the cure lies with
+    the side that cannot see the fault. A congregation that was never briefed has to work out, mid-office,
+    that the missing response means it must sing out, while the other nave waits in the dark for a call
+    that was sung but never arrived. The fog of the Kriegsspiel is felt through a broken antiphon, not
+    explained in a program note.
+  card_readings:
+  - card: real-time-only
+    interpretation: Only live frames and sound cross the link, with no buffer, delay or recording, so
+      a cut verse never reaches the other nave, and the office ends at a fixed clock hour.
+  - card: kriegsspiel
+    interpretation: 'The umpire''s mechanism: separated parties learn of each other only through dice-ruled
+      messages, and each party knows only what reaches it. The ruling is extended here into two independent
+      message channels, chosen by whoever just spoke.'
+  - card: liturgy
+    interpretation: An antiphonal Vespers whose call and response alternate between the two churches,
+      so the order of service decides which direction of the link the die rules next.
+  usage:
+    input_tokens: 12096
+    output_tokens: 11404
+    cache_read_tokens: 5506
+    cache_write_tokens: 5506
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: Raspberry Pi with a hardware noise source, two nave microphones with level and silence
+      detectors, two HDMI video switches, two audio gates and a lamp relay, running a small Python state
+      machine over a two-way live video link
+    states:
+    - state_name: both_open
+      meaning: Both directions carry; each church sees and hears the other
+    - state_name: a_mute
+      meaning: A's voice no longer reaches B; B waits in silence while A sees B fall quiet
+    - state_name: b_mute
+      meaning: B's voice no longer reaches A; A waits in silence while B sees A fall quiet
+    - state_name: both_mute
+      meaning: Neither direction carries; each church sings to a dark wall
+    - state_name: ended
+      meaning: The office is over and the link is dead
+    initial_state: both_open
+    inputs:
+    - signal_name: a_pass
+      meaning: Church A's mic detects the end of its verse and the Pi's noise die rolls 3-6
+    - signal_name: a_fail
+      meaning: Church A's mic detects the end of its verse and the die rolls 1-2
+    - signal_name: b_pass
+      meaning: Church B's mic detects the end of its verse and the die rolls 3-6
+    - signal_name: b_fail
+      meaning: Church B's mic detects the end of its verse and the die rolls 1-2
+    - signal_name: a_forte
+      meaning: Church A's nave mic peak passes the forte threshold, once per verse
+    - signal_name: b_forte
+      meaning: Church B's nave mic peak passes the forte threshold, once per verse
+    - signal_name: office_hour
+      meaning: The Pi's real-time clock reaches the fixed closing hour of the office
+    outputs:
+    - signal_name: pass_a_to_b
+      meaning: Opens the video switch and audio gate carrying A's live picture and voice to B's projector
+        and speakers
+    - signal_name: mute_a_to_b
+      meaning: Cuts A's picture and voice at B, leaving B's wall black and silent
+    - signal_name: pass_b_to_a
+      meaning: Opens the video switch and audio gate carrying B's live picture and voice to A's projector
+        and speakers
+    - signal_name: mute_b_to_a
+      meaning: Cuts B's picture and voice at A, leaving A's wall black and silent
+    - signal_name: lamps_off
+      meaning: Relay switches off both projector lamps for good
+    transitions:
+    - from_state: both_open
+      on_input: a_pass
+      to_state: both_open
+      emits:
+      - pass_a_to_b
+    - from_state: both_open
+      on_input: a_fail
+      to_state: a_mute
+      emits:
+      - mute_a_to_b
+    - from_state: both_open
+      on_input: b_pass
+      to_state: both_open
+      emits:
+      - pass_b_to_a
+    - from_state: both_open
+      on_input: b_fail
+      to_state: b_mute
+      emits:
+      - mute_b_to_a
+    - from_state: both_open
+      on_input: a_forte
+      to_state: both_open
+      emits:
+      - pass_a_to_b
+    - from_state: both_open
+      on_input: b_forte
+      to_state: both_open
+      emits:
+      - pass_b_to_a
+    - from_state: a_mute
+      on_input: a_pass
+      to_state: a_mute
+      emits:
+      - mute_a_to_b
+    - from_state: a_mute
+      on_input: a_fail
+      to_state: a_mute
+      emits:
+      - mute_a_to_b
+    - from_state: a_mute
+      on_input: b_pass
+      to_state: a_mute
+      emits:
+      - pass_b_to_a
+    - from_state: a_mute
+      on_input: b_fail
+      to_state: both_mute
+      emits:
+      - mute_b_to_a
+    - from_state: a_mute
+      on_input: a_forte
+      to_state: both_open
+      emits:
+      - pass_a_to_b
+    - from_state: a_mute
+      on_input: b_forte
+      to_state: a_mute
+      emits:
+      - pass_b_to_a
+    - from_state: b_mute
+      on_input: a_pass
+      to_state: b_mute
+      emits:
+      - pass_a_to_b
+    - from_state: b_mute
+      on_input: a_fail
+      to_state: both_mute
+      emits:
+      - mute_a_to_b
+    - from_state: b_mute
+      on_input: b_pass
+      to_state: b_mute
+      emits:
+      - mute_b_to_a
+    - from_state: b_mute
+      on_input: b_fail
+      to_state: b_mute
+      emits:
+      - mute_b_to_a
+    - from_state: b_mute
+      on_input: a_forte
+      to_state: b_mute
+      emits:
+      - pass_a_to_b
+    - from_state: b_mute
+      on_input: b_forte
+      to_state: both_open
+      emits:
+      - pass_b_to_a
+    - from_state: both_mute
+      on_input: a_pass
+      to_state: both_mute
+      emits:
+      - mute_a_to_b
+    - from_state: both_mute
+      on_input: a_fail
+      to_state: both_mute
+      emits:
+      - mute_a_to_b
+    - from_state: both_mute
+      on_input: b_pass
+      to_state: both_mute
+      emits:
+      - mute_b_to_a
+    - from_state: both_mute
+      on_input: b_fail
+      to_state: both_mute
+      emits:
+      - mute_b_to_a
+    - from_state: both_mute
+      on_input: a_forte
+      to_state: b_mute
+      emits:
+      - pass_a_to_b
+    - from_state: both_mute
+      on_input: b_forte
+      to_state: a_mute
+      emits:
+      - pass_b_to_a
+    - from_state: both_open
+      on_input: office_hour
+      to_state: ended
+      emits:
+      - mute_a_to_b
+      - mute_b_to_a
+      - lamps_off
+    - from_state: a_mute
+      on_input: office_hour
+      to_state: ended
+      emits:
+      - mute_a_to_b
+      - mute_b_to_a
+      - lamps_off
+    - from_state: b_mute
+      on_input: office_hour
+      to_state: ended
+      emits:
+      - mute_a_to_b
+      - mute_b_to_a
+      - lamps_off
+    - from_state: both_mute
+      on_input: office_hour
+      to_state: ended
+      emits:
+      - mute_a_to_b
+      - mute_b_to_a
+      - lamps_off
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 4074
+      output_tokens: 141
+      cache_read_tokens: 2127
+      cache_write_tokens: 2127
+      web_search_requests: 0
+- position: 2
+  statement: A two-room live film of Evensong whose versicles and responses ride as Kriegsspiel orderlies,
+    each sung line opening, after a ride time and an interception die, a live feed of the singing room,
+    because with nothing recorded the answer never arrives as words, only as the sight of the other congregation
+    silently waiting for theirs.
+  subject: A live, unrecorded two-room closed-circuit film of Evensong, with its Preces and Responses
+    split between a church and its parish hall, each room watching the other only through a projector
+  behavior: Room A's cantor sings a versicle into a dark screen. A microphone hears the singing and the
+    program dispatches an orderly. It rolls the interception die, then waits out the ride time, about
+    90 seconds, set from the distance between the two rooms' positions on the map at Reisswitz's orderly
+    speed. If the orderly gets through, room A's camera and microphone open live onto room B's screen
+    and speakers. By then A has finished singing, so B sees only A standing silent, waiting. That lit
+    screen is B's cue to sing the printed response, which is dispatched back the same way. Room A then
+    sees B, live and silent, waiting in turn. If the orderly is lost, the screen stays dark and the senders
+    must sing their line again. Anything sung while an orderly is riding is heard by no one. At the printed
+    closing hour every link goes dark, wherever the service has reached.
+  rationale: 'The parent''s debate found that its ritual only announced arbitrariness and complicity and
+    never made anyone feel them. Here the strangeness happens in the room, unexplained, every time a screen
+    lights. Call and response assumes caller and answerer share one moment. Kriegsspiel''s orderly delay
+    breaks that moment apart. Because the piece is real-time only, nothing can be buffered to repair the
+    gap: the delayed message cannot carry the sung words, only the live present of the sender. Each congregation
+    therefore never hears the other. It knows the other exists only by watching them wait in silence for
+    an answer. Lost orderlies leave a room singing its line again into the dark. The piece needs no archive
+    research and no human umpire.'
+  card_readings:
+  - card: real-time-only
+    interpretation: 'Nothing is recorded or buffered: a link can only open onto the sending room as it
+      is now, so the words that caused a dispatch can never be delivered.'
+  - card: kriegsspiel
+    interpretation: 'The literal Prussian wargame''s handling of communication: separated parties exchange
+      messages by orderly, each delivery takes a ride time measured off the map, and the umpire''s die
+      decides whether the orderly arrives or is lost.'
+  - card: liturgy
+    interpretation: The Preces and Responses of Evensong as a fixed order of versicle and response, split
+      between two rooms that each sing their printed line when their screen lights.
+  usage:
+    input_tokens: 4919
+    output_tokens: 9881
+    cache_read_tokens: 5506
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: 'A laptop program driving a two-input video and audio switcher: two USB cameras and microphones
+      in, two projectors and speaker pairs out, with a hardware random die and a real-time clock'
+    states:
+    - state_name: quiet
+      meaning: Both screens dark and no orderly riding; the next line sung in either room dispatches
+    - state_name: runner_a_out
+      meaning: An orderly carries room A's line; anything sung now goes nowhere
+    - state_name: runner_b_out
+      meaning: An orderly carries room B's line; anything sung now goes nowhere
+    - state_name: a_seen_in_b
+      meaning: Room B watches room A live, silent and waiting, and sings its response
+    - state_name: b_seen_in_a
+      meaning: Room A watches room B live, silent and waiting, and sings its next versicle
+    - state_name: ended
+      meaning: The service has stopped at the closing hour wherever it stood
+    initial_state: quiet
+    inputs:
+    - signal_name: voice_a
+      meaning: 'Envelope detector on room A''s microphone: the room starts singing a line'
+    - signal_name: voice_b
+      meaning: 'Envelope detector on room B''s microphone: the room starts singing a line'
+    - signal_name: orderly_arrives
+      meaning: Ride timer elapses and the die rolled at dispatch showed 3 to 6
+    - signal_name: orderly_lost
+      meaning: Ride timer elapses and the die rolled at dispatch showed 1 or 2
+    - signal_name: window_elapsed
+      meaning: A 30-second timer started when a link opens
+    - signal_name: closing_hour
+      meaning: Real-time clock reaches the service's printed end time
+    outputs:
+    - signal_name: start_orderly
+      meaning: Starts the ride timer and rolls the interception die
+    - signal_name: show_a_in_b
+      meaning: Routes room A's live camera and microphone to room B's projector and speakers, and starts
+        the window timer
+    - signal_name: show_b_in_a
+      meaning: Routes room B's live camera and microphone to room A's projector and speakers, and starts
+        the window timer
+    - signal_name: darken_links
+      meaning: Blacks out both projectors and mutes both links
+    - signal_name: end_service
+      meaning: Kills all links for good and raises the house lights in both rooms
+    transitions:
+    - from_state: quiet
+      on_input: voice_a
+      to_state: runner_a_out
+      emits:
+      - start_orderly
+    - from_state: quiet
+      on_input: voice_b
+      to_state: runner_b_out
+      emits:
+      - start_orderly
+    - from_state: runner_a_out
+      on_input: orderly_arrives
+      to_state: a_seen_in_b
+      emits:
+      - show_a_in_b
+    - from_state: runner_a_out
+      on_input: orderly_lost
+      to_state: quiet
+      emits: []
+    - from_state: runner_b_out
+      on_input: orderly_arrives
+      to_state: b_seen_in_a
+      emits:
+      - show_b_in_a
+    - from_state: runner_b_out
+      on_input: orderly_lost
+      to_state: quiet
+      emits: []
+    - from_state: a_seen_in_b
+      on_input: voice_b
+      to_state: runner_b_out
+      emits:
+      - darken_links
+      - start_orderly
+    - from_state: a_seen_in_b
+      on_input: window_elapsed
+      to_state: quiet
+      emits:
+      - darken_links
+    - from_state: b_seen_in_a
+      on_input: voice_a
+      to_state: runner_a_out
+      emits:
+      - darken_links
+      - start_orderly
+    - from_state: b_seen_in_a
+      on_input: window_elapsed
+      to_state: quiet
+      emits:
+      - darken_links
+    - from_state: quiet
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - end_service
+    - from_state: runner_a_out
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - end_service
+    - from_state: runner_b_out
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - end_service
+    - from_state: a_seen_in_b
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - end_service
+    - from_state: b_seen_in_a
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - end_service
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 2042
+      output_tokens: 21
+      cache_read_tokens: 2127
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 3
+  statement: A live intertitle requiem film whose name cuts speed up through harmonic subdivisions whenever
+    a parish congregation answers 'Grant them eternal rest' in time, and fall back when names pass unanswered,
+    over the real hours of its memorial battle, because the congregation's own diligence summons the dead
+    faster until their prayer breaks, so complicity is felt rather than explained.
+  subject: A one-take, unrecorded silent-film intertitle requiem projected in a parish nave, with each
+    card a name from the war memorial
+  behavior: 'Over the real hours of a parish''s memorial engagement, from the zero hour to the closing
+    hour fixed in its battalion war diary and on the actual anniversary, a projector in the nave shows
+    a silent-film intertitle sequence. Each card is one name from the memorial, taken in roll order and
+    cycling round the roll. A phase-locked divider sets when each card appears, using one of three subdivisions
+    of a one-minute period: 2 cuts a minute, 7 a minute or 16 a minute. Each cut sounds that subdivision''s
+    harmonic of a low fundamental, so faster naming is also higher pitch. A nave microphone listens for
+    the congregation''s ''Grant them eternal rest''. If the response finishes before the next cut, the
+    next name comes one subdivision faster. If the next cut arrives first, that name passes unanswered
+    and the naming falls back a subdivision. Nobody is told this rule. The congregation''s diligence drives
+    the dead toward them faster until their prayer breaks. The breaking slows the naming, and their recovered
+    diligence speeds it up again. At the closing hour the lamp is cut mid-name and the sequence is never
+    shown again.'
+  rationale: The parent's complicity was announced, not felt. Here the congregation's own faithful answering
+    is the order that brings the dead faster, with each name higher in pitch. Their piety escalates the
+    naming until they cannot keep up and men pass unprayed for. Then their failure, and only their failure,
+    brings relief. They discover this unexplained feedback in their own mouths while it is happening.
+    The arbitrary rhythm of names comes from the congregation's breath meeting harmonic arithmetic, not
+    from anyone's script. Only the diary's two hours are needed, so the clock is historical.
+  card_readings:
+  - card: real-time-only
+    interpretation: The film runs once, live, between the war diary's zero hour and closing hour on the
+      anniversary. It is never paused, rewound or recorded, and an unanswered name cannot be called back.
+  - card: rhythmicon
+    interpretation: 'I use its mechanism: one period divided into n phase-locked pulses, where subdivision
+      n also sounds the nth harmonic. I grow it so the congregation''s response chooses which subdivision
+      is gating at each moment, instead of the rings sounding at fixed ratios.'
+  - card: liturgy
+    interpretation: This is Office of the Dead call and response. Each projected name with its tone is
+      the call, and the congregation's 'Grant them eternal rest' is the response, which the machine listens
+      for and acts on.
+  usage:
+    input_tokens: 12966
+    output_tokens: 14899
+    cache_read_tokens: 11012
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: kriegsspiel
+  machine:
+    substrate: A Raspberry Pi with a real-time clock module running the divider and state machine in software,
+      driving a video projector of intertitle cards, a sine-tone synth into the church speakers, and reading
+      a microphone envelope follower.
+    states:
+    - state_name: dark
+      meaning: 'Before zero hour: screen dark, church quiet.'
+    - state_name: slow_call
+      meaning: At 2 names a minute, a name is on screen with its tone held, waiting for the response.
+    - state_name: slow_answered
+      meaning: At 2 a minute, the response has come in time.
+    - state_name: mid_call
+      meaning: At 7 names a minute, a name is on screen with its tone held, waiting for the response.
+    - state_name: mid_answered
+      meaning: At 7 a minute, the response has come in time.
+    - state_name: fast_call
+      meaning: At 16 names a minute, a name is on screen with its tone held, waiting for the response.
+    - state_name: fast_answered
+      meaning: At 16 a minute, the response has come in time.
+    - state_name: ended
+      meaning: 'Closing hour has passed: the lamp is cut and the sequence is over for good.'
+    initial_state: dark
+    inputs:
+    - signal_name: zero_hour
+      meaning: A real-time clock reaches the war diary's recorded zero hour on the anniversary.
+    - signal_name: pulse
+      meaning: 'A software phase-locked divider fires at the currently selected subdivision of a one-minute
+        period: 2, 7 or 16.'
+    - signal_name: response_heard
+      meaning: A nave microphone envelope follower detects a sustained crowd utterance that ends, meaning
+        the congregation's response is complete.
+    - signal_name: closing_hour
+      meaning: The real-time clock reaches the war diary's recorded closing hour.
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns the projector on.
+    - signal_name: show_name
+      meaning: Cuts to the next name intertitle in roll order.
+    - signal_name: set_ring_2
+      meaning: Sets the divider to 2 per minute and the held tone to harmonic 2.
+    - signal_name: set_ring_7
+      meaning: Sets the divider to 7 per minute and the held tone to harmonic 7.
+    - signal_name: set_ring_16
+      meaning: Sets the divider to 16 per minute and the held tone to harmonic 16.
+    - signal_name: sound_tone
+      meaning: Sounds and holds the current subdivision's harmonic through the church speakers.
+    - signal_name: release_tone
+      meaning: Silences the held tone.
+    - signal_name: lamp_cut
+      meaning: Cuts the projector lamp for good.
+    transitions:
+    - from_state: dark
+      on_input: zero_hour
+      to_state: slow_call
+      emits:
+      - lamp_on
+      - set_ring_2
+      - show_name
+      - sound_tone
+    - from_state: slow_call
+      on_input: response_heard
+      to_state: slow_answered
+      emits:
+      - release_tone
+    - from_state: slow_call
+      on_input: pulse
+      to_state: slow_call
+      emits:
+      - show_name
+      - sound_tone
+    - from_state: slow_answered
+      on_input: pulse
+      to_state: mid_call
+      emits:
+      - set_ring_7
+      - show_name
+      - sound_tone
+    - from_state: mid_call
+      on_input: response_heard
+      to_state: mid_answered
+      emits:
+      - release_tone
+    - from_state: mid_call
+      on_input: pulse
+      to_state: slow_call
+      emits:
+      - set_ring_2
+      - show_name
+      - sound_tone
+    - from_state: mid_answered
+      on_input: pulse
+      to_state: fast_call
+      emits:
+      - set_ring_16
+      - show_name
+      - sound_tone
+    - from_state: fast_call
+      on_input: response_heard
+      to_state: fast_answered
+      emits:
+      - release_tone
+    - from_state: fast_call
+      on_input: pulse
+      to_state: mid_call
+      emits:
+      - set_ring_7
+      - show_name
+      - sound_tone
+    - from_state: fast_answered
+      on_input: pulse
+      to_state: fast_call
+      emits:
+      - show_name
+      - sound_tone
+    - from_state: slow_call
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - release_tone
+      - lamp_cut
+    - from_state: slow_answered
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: mid_call
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - release_tone
+      - lamp_cut
+    - from_state: mid_answered
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: fast_call
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - release_tone
+      - lamp_cut
+    - from_state: fast_answered
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 4487
+      output_tokens: 132
+      cache_read_tokens: 4254
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 4
+  statement: A live, unrecorded two-screen street film in which two stalking camera operators see each
+    other only through a line-scrambled feed, keyed by chance sightings whose range picks a full or half
+    key and whose courier delay can let it expire, because rotating keys make every glimpse of the rival
+    visibly perishable.
+  subject: A live, unrecorded two-screen street film made by two camera operators who stalk each other
+    through one neighbourhood for a fixed hour
+  behavior: Two camera operators walk the same neighbourhood for one fixed hour and stalk each other.
+    Each streams a live feed to a laptop in a darkened hall, and each holds a phone viewfinder that shows
+    only the rival's feed, line-scrambled. A Bluetooth beacon on each operator gives the laptop their
+    separation. Once a minute the laptop draws a hardware noise sample, and when it passes it rates the
+    sighting by range. A near sighting sends a full key after a short courier delay. A far sighting sends
+    only a half key, which clears alternate bands, after a long delay. The key rotates every ninety seconds.
+    A key still in transit when it rotates arrives dead. A clear view decays to half at the first rotation
+    and to noise at the next. The hall projects both feeds side by side exactly as each rival sees them,
+    so the film the audience watches is two strangers' perishable glimpses of each other. Nothing is recorded,
+    and both screens go black at the closing hour.
+  rationale: 'The cut is made by proximity, chance and courier lag instead of an editor. The audience
+    watches a city the way each hunter knows the other: in clear fragments that rot on a schedule, half-seen
+    from afar and whole only up close. The rotating key turns lateness into lost image, so a far, slow
+    sighting visibly arrives already dead. A recording would freeze the clear frames and erase the perishability,
+    so the film can exist only live.'
+  card_readings:
+  - card: real-time-only
+    interpretation: A single live hour with no recording or edit. The key rotates on the wall clock, so
+      a slow key expires in transit and a clear frame cannot be kept.
+  - card: kriegsspiel
+    interpretation: 'I borrow its mechanism and leave out its table. Opponents are kept apart and learn
+      of the enemy only through dice-gated sighting reports delayed by courier distance. I add a range
+      dimension the 1824 rules lacked: distance chooses between a full key and a half key.'
+  - card: cryptography
+    interpretation: Literal cut-and-rotate video line scrambling with rotating keys. Each operator's view
+      of the rival is ciphertext until a key arrives.
+  usage:
+    input_tokens: 12231
+    output_tokens: 11949
+    cache_read_tokens: 11012
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 13
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: liturgy
+  machine:
+    substrate: A laptop in the hall runs this machine twice, once per direction, together with the line
+      scrambler. It receives two Raspberry Pi Zero camera streams over 4G with BLE RSSI readings, sends
+      the decoded feeds to the operators' phones and to a two-input projector, and reads a USB hardware
+      noise source and its real-time clock.
+    states:
+    - state_name: scrambled
+      meaning: The rival is seen only as scrambled lines
+    - state_name: full_in_transit
+      meaning: A full key is on the short courier
+    - state_name: half_in_transit
+      meaning: A half key is on the long courier
+    - state_name: half_clear
+      meaning: Alternate bands of the rival's feed are clear
+    - state_name: full_clear
+      meaning: The rival's whole feed is clear
+    - state_name: cut
+      meaning: The hour is over and the screens are black
+    initial_state: scrambled
+    inputs:
+    - signal_name: near_spot
+      meaning: Beacon RSSI puts the rival within about 80 m and the minute's hardware noise sample passes
+        the sighting threshold
+    - signal_name: far_spot
+      meaning: Beacon RSSI puts the rival in the far band, beyond about 80 m but still detectable, and
+        the noise sample passes the sighting threshold
+    - signal_name: courier_arrives
+      meaning: 'The laptop''s courier timer fires: 15 s after a near sighting, 60 s after a far one'
+    - signal_name: key_rotate
+      meaning: A real-time clock tick every 90 s that changes the scrambler key
+    - signal_name: closing_hour
+      meaning: A real-time clock alarm at the end of the fixed hour
+    outputs:
+    - signal_name: start_short_courier
+      meaning: Starts the 15 s courier timer carrying the full current key
+    - signal_name: start_long_courier
+      meaning: Starts the 60 s courier timer carrying half the current key
+    - signal_name: load_full_key
+      meaning: Loads the full key, so the rival's feed goes clear on the viewfinder and its hall screen
+    - signal_name: load_half_key
+      meaning: Loads the half key, so alternate bands of the rival's feed go clear
+    - signal_name: decay_to_half
+      meaning: Keeps only the half key, so alternate bands shred back to noise
+    - signal_name: drop_key
+      meaning: Clears the key, so the screen shows full scramble
+    - signal_name: void_key
+      meaning: Discards an expired key on arrival and flashes one dead frame
+    - signal_name: blank_all
+      meaning: Cuts both viewfinders and both hall projections to black and stops the streams
+    transitions:
+    - from_state: scrambled
+      on_input: near_spot
+      to_state: full_in_transit
+      emits:
+      - start_short_courier
+    - from_state: scrambled
+      on_input: far_spot
+      to_state: half_in_transit
+      emits:
+      - start_long_courier
+    - from_state: full_in_transit
+      on_input: courier_arrives
+      to_state: full_clear
+      emits:
+      - load_full_key
+    - from_state: half_in_transit
+      on_input: courier_arrives
+      to_state: half_clear
+      emits:
+      - load_half_key
+    - from_state: full_in_transit
+      on_input: key_rotate
+      to_state: scrambled
+      emits:
+      - void_key
+    - from_state: half_in_transit
+      on_input: key_rotate
+      to_state: scrambled
+      emits:
+      - void_key
+    - from_state: full_clear
+      on_input: key_rotate
+      to_state: half_clear
+      emits:
+      - decay_to_half
+    - from_state: half_clear
+      on_input: key_rotate
+      to_state: scrambled
+      emits:
+      - drop_key
+    - from_state: half_clear
+      on_input: near_spot
+      to_state: full_in_transit
+      emits:
+      - start_short_courier
+    - from_state: scrambled
+      on_input: closing_hour
+      to_state: cut
+      emits:
+      - blank_all
+    - from_state: full_in_transit
+      on_input: closing_hour
+      to_state: cut
+      emits:
+      - blank_all
+    - from_state: half_in_transit
+      on_input: closing_hour
+      to_state: cut
+      emits:
+      - blank_all
+    - from_state: half_clear
+      on_input: closing_hour
+      to_state: cut
+      emits:
+      - blank_all
+    - from_state: full_clear
+      on_input: closing_hour
+      to_state: cut
+      emits:
+      - blank_all
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 3976
+      output_tokens: 712
+      cache_read_tokens: 4254
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 5
+  statement: A strobe lamp for an antiphonal sung Vespers that flashes once per swing of a pendulum censer,
+    holding it frozen in mid-air on the cantor's call and letting each side of the choir's response nudge
+    the flash later or earlier, because stroboscopic sampling makes the psalm rock the censer through
+    a slow swing that exists only in the live light.
+  subject: A voice-steered strobe lamp hung over a pendulum censer at a candle-less sung Vespers
+  behavior: A pendulum censer hangs from a fixed bracket before a small chapel altar and is set swinging
+    at the Magnificat of sung Vespers. Its period is about a second. Every candle is out, and the only
+    light is a single LED lamp above it. An IR beam-break at the bottom of the arc times each swing, and
+    an Arduino fires the lamp once per swing. When the cantor intones, a lapel mic triggers a flash locked
+    exactly to the swing, so the censer hangs frozen at one point of its arc, tilted in mid-air, its chains
+    taut. When the decani side of the choir sings its verse, its microphone shifts each flash a little
+    later in the swing. The censer appears to creep slowly forward through its arc. When the cantoris
+    side answers, each flash comes a little earlier, and the censer creeps back. In the pauses between
+    verses it freezes again. The antiphonal psalm therefore rocks the censer through a slow, ghostly second
+    swing that never happens in the room, while the real one beats hard and unseen in the dark. The smoke
+    is not periodic and cannot be locked, so it jumps into a different shape with every flash. When the
+    thurifer stops the pendulum and the beam goes quiet, the lamp goes out.
+  rationale: 'Stroboscopic sampling shows only the gap between two rhythms. Tying the gap''s direction
+    to which side of the choir is singing makes the psalm''s back-and-forth into a second, impossible
+    motion of the censer, which the eye cannot refuse even though the ear hears the real swing creak on
+    its chains. Nothing stands for anything, so there is no allegory to decode. Instead the smoke cannot
+    be phase-locked and keeps leaping between shapes, and that makes the illusion''s seam visible: the
+    one thing in the room showing true time is the prayer rising. One person builds it from a bracket,
+    a beam sensor, three mics and an LED.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The slow apparent swing exists only in flashes timed live to a censer actually swinging
+      and a choir actually singing. Nothing is drawn, stored or replayed.
+  - card: zoetrope
+    interpretation: The zoetrope's mechanism, a periodic aperture sampling a periodic motion, is used
+      as a strobe on a real swinging censer instead of a drawn strip. Which side of the choir is singing
+      chooses whether the sampling lags or leads, so the apparent motion runs forward or backward.
+  - card: liturgy
+    interpretation: 'Vespers sung antiphonally: the cantor''s intonation and the alternating verses of
+      the decani and cantoris sides are the calls and responses that steer the lamp.'
+  usage:
+    input_tokens: 13332
+    output_tokens: 12596
+    cache_read_tokens: 11012
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: Arduino Nano timing the censer's swing from an IR beam-break, with three microphone envelope
+      followers on analog pins and a MOSFET firing a high-power LED for 3 ms per flash. Flashes stay near
+      1 Hz, well below the photosensitive range.
+    states:
+    - state_name: waiting
+      meaning: Lamp dark, censer swinging unseen, before the first intonation
+    - state_name: frozen
+      meaning: Censer hangs motionless in mid-air at one phase of its arc while smoke jumps from shape
+        to shape
+    - state_name: forward
+      meaning: Censer creeps slowly forward through its arc while decani sings
+    - state_name: backward
+      meaning: Censer creeps slowly backward through its arc while cantoris sings
+    - state_name: ended
+      meaning: Lamp out, pendulum stopped
+    initial_state: waiting
+    inputs:
+    - signal_name: cantor_voice
+      meaning: 'Cantor''s lapel mic envelope crosses its threshold: the call or antiphon is being intoned'
+    - signal_name: decani_voice
+      meaning: 'Directional mic over the decani stalls crosses its threshold and is louder than cantoris:
+        that side is singing its verse'
+    - signal_name: cantoris_voice
+      meaning: 'Directional mic over the cantoris stalls crosses its threshold and is louder than decani:
+        the other side is answering'
+    - signal_name: silence
+      meaning: 'All three mics stay below threshold for 0.6 s: the pause between verses'
+    - signal_name: swing_lost
+      meaning: 'IR beam at the bottom of the censer''s arc sees no break for 4 s: the thurifer has stopped
+        the pendulum'
+    outputs:
+    - signal_name: strobe_lock
+      meaning: Fires the lamp once per measured swing at the same phase, so the censer appears frozen
+    - signal_name: strobe_lag
+      meaning: Fires the lamp once per swing, each flash 2 percent of the period later than the last,
+        so the censer appears to creep forward
+    - signal_name: strobe_lead
+      meaning: Fires the lamp once per swing, each flash 2 percent of the period earlier than the last,
+        so the censer appears to creep backward
+    - signal_name: lamp_out
+      meaning: Switches the lamp off and leaves the chapel dark
+    transitions:
+    - from_state: waiting
+      on_input: cantor_voice
+      to_state: frozen
+      emits:
+      - strobe_lock
+    - from_state: waiting
+      on_input: decani_voice
+      to_state: forward
+      emits:
+      - strobe_lag
+    - from_state: frozen
+      on_input: decani_voice
+      to_state: forward
+      emits:
+      - strobe_lag
+    - from_state: frozen
+      on_input: cantoris_voice
+      to_state: backward
+      emits:
+      - strobe_lead
+    - from_state: frozen
+      on_input: swing_lost
+      to_state: ended
+      emits:
+      - lamp_out
+    - from_state: forward
+      on_input: cantoris_voice
+      to_state: backward
+      emits:
+      - strobe_lead
+    - from_state: forward
+      on_input: cantor_voice
+      to_state: frozen
+      emits:
+      - strobe_lock
+    - from_state: forward
+      on_input: silence
+      to_state: frozen
+      emits:
+      - strobe_lock
+    - from_state: forward
+      on_input: swing_lost
+      to_state: ended
+      emits:
+      - lamp_out
+    - from_state: backward
+      on_input: decani_voice
+      to_state: forward
+      emits:
+      - strobe_lag
+    - from_state: backward
+      on_input: cantor_voice
+      to_state: frozen
+      emits:
+      - strobe_lock
+    - from_state: backward
+      on_input: silence
+      to_state: frozen
+      emits:
+      - strobe_lock
+    - from_state: backward
+      on_input: swing_lost
+      to_state: ended
+      emits:
+      - lamp_out
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 4106
+      output_tokens: 115
+      cache_read_tokens: 4254
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 6
+  statement: A tabletop four-band zoetrope beside a chapel's sung Evensong whose slit mask switches between
+    a breathing mouth, one singing mouth, a gaping mouth and a crowd of mouths as the officiant calls
+    and the people answer, because synchresis makes the congregation hear their live responses come out
+    of painted lips that gape silently when no one answers.
+  subject: A 60 cm motor-driven, four-band zoetrope with a voice-steered slit mask, set beside a weekday
+    sung Evensong
+  behavior: 'The drum is a 60 cm motor-spun zoetrope on a side table in a chapel during a weekday sung
+    Evensong. Its inner wall carries four stacked hand-drawn strips: a closed mouth breathing, one mouth
+    singing, one mouth frozen open with a slight tremble, and a crowd of overlapping mouths singing slightly
+    out of step. A servo-driven slit mask exposes only one strip at a time, chosen from what two microphones
+    hear. When the officiant intones a versicle, the single mouth sings. If the people answer, the crowd
+    of mouths takes over. If the call goes unanswered and silence holds, the mouth stays open, trembling
+    and soundless, until someone speaks. In the gaps between versicles it closes and breathes. The drum
+    spins only while the service runs. Nothing is recorded, and the picture exists only as long as live
+    voices are steering the mask.'
+  rationale: Film's synchresis means that any mouth moving in time with a voice is heard as the source
+    of that voice. A pre-sound device kept in live sync therefore makes the congregation hear its own
+    response coming out of a painted crowd, a small ventriloquism that never quite settles. Because the
+    mask follows real voices, the drum also exposes what the order of service hides. A missed or late
+    response becomes a visible open mouth hanging in silence. There is no allegory to decode, only the
+    room watching itself speak. It is a tabletop build one person can test at home against their own voice.
+  card_readings:
+  - card: real-time-only
+    interpretation: The mask follows live voices from moment to moment with no recording or replay. The
+      painted mouths speak only while people in the room are speaking.
+  - card: zoetrope
+    interpretation: A literal slotted drum with hand-drawn strips seen through slits. It is extended to
+      four stacked strips, with a moving mask that lets an input choose which loop the slits sample.
+  - card: liturgy
+    interpretation: The preces and responses of Evensong, the officiant's call and the congregation's
+      answer. These are the inputs that switch between the drum's bands.
+  usage:
+    input_tokens: 12905
+    output_tokens: 7320
+    cache_read_tokens: 8885
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: Arduino Nano with two electret-mic envelope followers on analog pins, a MOSFET-switched
+      DC gearmotor under a lazy-susan-bearing drum, and a hobby servo moving the slit mask vertically
+    states:
+    - state_name: dormant
+      meaning: Drum still and dark, before or after the service
+    - state_name: breathing
+      meaning: Drum turning and a closed mouth breathing, during pauses and readings
+    - state_name: calling
+      meaning: One mouth sings while the officiant intones
+    - state_name: waiting
+      meaning: 'Call unanswered: the mouth hangs open and trembles without sound'
+    - state_name: answering
+      meaning: Many mouths sing as the congregation answers
+    initial_state: dormant
+    inputs:
+    - signal_name: power_switch
+      meaning: Verger's toggle switch on the table, flipped at the start and end of the service
+    - signal_name: officiant_voice
+      meaning: Officiant's lapel mic envelope follower crosses its threshold and is louder than the boundary
+        mic
+    - signal_name: congregation_voice
+      meaning: Boundary mic on the nave floor crosses its threshold and is louder than the officiant's
+        mic
+    - signal_name: silence
+      meaning: Both mic envelopes stay below threshold for 1.5 s
+    outputs:
+    - signal_name: drum_spin
+      meaning: Starts the gearmotor turning the drum at a steady 12 frames per second past the slits
+    - signal_name: drum_stop
+      meaning: Stops the drum motor
+    - signal_name: mask_closed
+      meaning: Servo slides the mask to expose the closed, breathing mouth strip
+    - signal_name: mask_single
+      meaning: Servo slides the mask to expose the single singing mouth strip
+    - signal_name: mask_held
+      meaning: Servo slides the mask to expose the trembling mouth frozen open
+    - signal_name: mask_chorus
+      meaning: Servo slides the mask to expose the strip of many out-of-step singing mouths
+    transitions:
+    - from_state: dormant
+      on_input: power_switch
+      to_state: breathing
+      emits:
+      - drum_spin
+      - mask_closed
+    - from_state: breathing
+      on_input: officiant_voice
+      to_state: calling
+      emits:
+      - mask_single
+    - from_state: breathing
+      on_input: congregation_voice
+      to_state: answering
+      emits:
+      - mask_chorus
+    - from_state: breathing
+      on_input: power_switch
+      to_state: dormant
+      emits:
+      - drum_stop
+    - from_state: calling
+      on_input: silence
+      to_state: waiting
+      emits:
+      - mask_held
+    - from_state: calling
+      on_input: congregation_voice
+      to_state: answering
+      emits:
+      - mask_chorus
+    - from_state: calling
+      on_input: power_switch
+      to_state: dormant
+      emits:
+      - drum_stop
+    - from_state: waiting
+      on_input: congregation_voice
+      to_state: answering
+      emits:
+      - mask_chorus
+    - from_state: waiting
+      on_input: officiant_voice
+      to_state: calling
+      emits:
+      - mask_single
+    - from_state: waiting
+      on_input: power_switch
+      to_state: dormant
+      emits:
+      - drum_stop
+    - from_state: answering
+      on_input: silence
+      to_state: breathing
+      emits:
+      - mask_closed
+    - from_state: answering
+      on_input: officiant_voice
+      to_state: calling
+      emits:
+      - mask_single
+    - from_state: answering
+      on_input: power_switch
+      to_state: dormant
+      emits:
+      - drum_stop
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 1790
+      output_tokens: 21
+      cache_read_tokens: 2127
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 7
+  statement: A punched-tape lantern for a parish Office of the Dead that cuts one binary hole into a looping
+    tape for each answered 'Grant them eternal rest', its brushes addressing frames of a soldier who begins
+    laid flat, because half-punched codes point to wrong poses, so prayers for rest first jolt the body
+    into disorder, then make it walk.
+  subject: A single-run, RCA-style punched-tape frame projector in a parish chancel, made for one unrecorded
+    Office of the Dead
+  behavior: The parish picks a memorial engagement whose battalion war diary (WO 95) records both zero
+    hour and the hour the action closed. A loop of 1-inch paper tape, about 300 columns long, runs over
+    a brass drum. Upstream sits a solenoid punch. Downstream, four spring-brass brushes close a contact
+    wherever there is a hole, as on the RCA Mark II. Each column's 4-bit code addresses one of sixteen
+    35mm frames on a glass disc, which a stepper turns into a lantern gate and a lamp flashes onto the
+    chancel wall. Code 0000 is the soldier laid flat. Codes 1 to 15 are a hand-drawn walk cycle. The loop's
+    target codes repeat the walk cycle, and their 1-bits total exactly the number of names on the memorial.
+    At zero hour the tape starts running, unpunched, so every column reads 0 and a man lies still on the
+    wall. The officiant reads the names across the hours. When a microphone hears the congregation answer
+    'Grant them eternal rest', the controller arms the punch. When the column holding the next scheduled
+    bit reaches the punch head, it punches that one hole. A column with only some of its holes punched
+    still addresses a real frame, just the wrong one. So he jerks off the floor into poses out of their
+    order, then into stumbling near-strides, and only as columns complete does he walk. The last response
+    completes the code and he walks cleanly. At the diary's closing hour the drive stops. He freezes on
+    whatever column sits under the brushes. Nothing is filmed, and the tape is never run again.
+  rationale: 'In a binary code a missing hole does not leave a gap. It changes the address. A half-punched
+    column still points to a real frame, only the wrong one. So the dead man is never absent or blank.
+    He is always present and wrongly put together: a body lying at rest that the answered prayers jolt
+    into poses out of their order before they cohere into a stride. That replaces the parent''s legible
+    stutter with something uncanny that the congregation cannot decode in ten minutes. It keeps the contradiction
+    the debate found strongest, that the words ask for rest while the eye sees a revenant get up. The
+    ending stays contingent, because he stops on whatever column the closing hour leaves under the brushes.
+    The build is shed-scale: tape, a solenoid, brass brushes, a stepper disc and a lamp.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The tape runs unbroken from the war diary's zero hour to its closing hour. The figure
+      exists only while the brushes read the moving tape. Nothing is recorded, and the run halts on whatever
+      column happens to be under the brushes and is never replayed.
+  - card: rca-mark-ii
+    interpretation: 'The actual mechanism: binary-coded punched paper tape whose holes let brushes make
+      contact, decoded 4 bits per column to select one of sixteen settings. Here it selects frames rather
+      than pitches. It is grown by punching the tape live, one bit at a time, upstream of the reader that
+      is reading it.'
+  - card: liturgy
+    interpretation: The Office of the Dead's call and response. The officiant calls a name, the congregation
+      answers 'Grant them eternal rest', and that spoken answer punches one bit.
+  usage:
+    input_tokens: 5671
+    output_tokens: 8112
+    cache_read_tokens: 5506
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: zoetrope
+  machine:
+    substrate: A microcontroller driving a solenoid paper-tape punch and a tape drive, reading four spring-brass
+      brushes on a grounded drum, and controlling a stepper-turned glass frame disc and lamp
+    states:
+    - state_name: idle
+      meaning: 'Before zero hour: tape still, lamp dark'
+    - state_name: assembling
+      meaning: 'Tape running with incomplete codes: the man lies flat, then convulses through misaddressed
+        poses'
+    - state_name: armed
+      meaning: A response has been heard; waiting for the scheduled bit's column to reach the punch while
+        still projecting
+    - state_name: walking
+      meaning: 'Every bit punched: the codes are correct and he walks cleanly'
+    - state_name: halted
+      meaning: 'Closing hour: drive stopped, frozen on whatever frame is under the brushes'
+    initial_state: idle
+    inputs:
+    - signal_name: zero_hour
+      meaning: Real-time clock reaches the war diary's zero hour
+    - signal_name: column_read
+      meaning: 'Optical sprocket sensor at the brushes: a new column is under the four brass brushes,
+        whose hole pattern gives the frame address'
+    - signal_name: response_heard
+      meaning: Microphone envelope detector hears the congregation's spoken response after a name
+    - signal_name: target_column_at_punch
+      meaning: Column counter at the punch head matches the column that holds the next scheduled bit
+    - signal_name: all_bits_punched
+      meaning: 'Controller''s bit counter reaches zero: every scheduled hole has been punched'
+    - signal_name: closing_hour
+      meaning: Real-time clock reaches the war diary's closing hour
+    outputs:
+    - signal_name: start_drive
+      meaning: Starts the tape drive motor
+    - signal_name: show_frame
+      meaning: Steps the glass frame disc to the 4-bit address read by the brushes and flashes the lantern
+        lamp
+    - signal_name: fire_punch
+      meaning: Fires the solenoid punch once, cutting one bit hole in the column at the punch head
+    - signal_name: stop_drive
+      meaning: Stops the tape drive motor
+    - signal_name: hold_frame
+      meaning: Leaves the lamp steadily lit on the last frame addressed
+    transitions:
+    - from_state: idle
+      on_input: zero_hour
+      to_state: assembling
+      emits:
+      - start_drive
+    - from_state: assembling
+      on_input: column_read
+      to_state: assembling
+      emits:
+      - show_frame
+    - from_state: assembling
+      on_input: response_heard
+      to_state: armed
+      emits: []
+    - from_state: armed
+      on_input: column_read
+      to_state: armed
+      emits:
+      - show_frame
+    - from_state: armed
+      on_input: target_column_at_punch
+      to_state: assembling
+      emits:
+      - fire_punch
+    - from_state: assembling
+      on_input: all_bits_punched
+      to_state: walking
+      emits: []
+    - from_state: walking
+      on_input: column_read
+      to_state: walking
+      emits:
+      - show_frame
+    - from_state: assembling
+      on_input: closing_hour
+      to_state: halted
+      emits:
+      - stop_drive
+      - hold_frame
+    - from_state: armed
+      on_input: closing_hour
+      to_state: halted
+      emits:
+      - stop_drive
+      - hold_frame
+    - from_state: walking
+      on_input: closing_hour
+      to_state: halted
+      emits:
+      - stop_drive
+      - hold_frame
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 2194
+      output_tokens: 21
+      cache_read_tokens: 2127
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 8
+  statement: A five-strip garden zoetrope whose drawn robin perches, sings, takes off, flies and lands
+    only when live dawn-chorus onsets and real birds arriving at and leaving the feeder pick his next
+    strip, because a zoetrope can only loop one cycle and real birds supply the branching sequence of
+    moves that makes him seem alive.
+  subject: A motor-driven zoetrope of five stacked behaviour strips beside a garden feeder, run only between
+    first light and sunrise
+  behavior: 'A 60 cm slotted drum on a bicycle-hub bearing stands beside a garden feeder. A geared motor
+    turns it at about one revolution per second. It holds five stacked 12-frame strips of one drawn robin:
+    perched, singing, taking off, flying and landing. Each strip has its own LED ring behind it, strobed
+    in time with an IR frame sensor on the rim, so only the selected strip is visible through the slits.
+    A hall sensor gives one pulse per revolution. When a photocell sees civil-dawn light, the motor starts
+    and the perched strip lights. A garden microphone feeds a 2 to 8 kHz envelope comparator. Each live
+    song onset switches the drawn bird to its singing strip for exactly one revolution, after which it
+    settles back to perched. In a thin early chorus he sings in isolated bursts. In a dense chorus the
+    onsets keep re-triggering him and he sings almost without pause. A load-cell perch on the feeder links
+    the drawn bird to the real one. When a real bird lifts off, the drawn bird plays its takeoff strip
+    for one revolution and then loops in flight. He stays airborne until a real bird lands, which plays
+    the landing strip for one revolution and returns him to perched. So the drawn bird''s day is assembled
+    live from the garden''s actual departures, arrivals and songs. It is never recorded. At full sunrise
+    light the motor cuts, the current strip switches to steady light, and the drum coasts to rest on whatever
+    pose faces the slits.'
+  rationale: 'A zoetrope can only loop one fixed cycle, while a bird''s life is a branching sequence of
+    moves. Stacking the strips and letting live events choose which strip comes next turns the drum into
+    a small behavioural automaton, and the garden itself drives it. The drawn robin becomes an uncanny
+    double rather than a symbol. He goes quiet when the garden is quiet, sings in bursts that thicken
+    with the chorus, and flies off the instant a real sparrow leaves the feeder, hanging airborne until
+    something lands. Nobody needs to decode anything, because the coupling is seen directly: the mechanical
+    bird answers the living ones. Each morning''s sequence is unrepeatable and is never recorded. A motor,
+    a microphone, a load cell and plywood mean one person can build it and leave it running unattended
+    in a garden.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The drawn bird's sequence of behaviours exists only as it is triggered by songs and
+      feeder visits happening now, between first light and sunrise, with no recording or replay.
+  - card: zoetrope
+    interpretation: 'The literal slotted drum of evenly spaced frames viewed through slits, grown into
+      five stacked strips: a strobe selects which strip is seen, and a once-per-revolution sensor lets
+      the transitional strips play as one-shots.'
+  - card: ornithology
+    interpretation: 'Real birds at a real feeder: dawn-chorus song onsets from a microphone, and landings
+      and departures from a load-cell perch.'
+  usage:
+    input_tokens: 14246
+    output_tokens: 10886
+    cache_read_tokens: 11012
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 14
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: liturgy
+  machine:
+    substrate: Arduino Nano with interrupt inputs from a photocell, an analogue song-onset comparator,
+      an HX711 load-cell perch, an IR rim frame sensor (used for strobe timing) and a hall revolution
+      sensor, driving five MOSFET-switched LED rings and a motor relay
+    states:
+    - state_name: night
+      meaning: 'Before dawn: drum still and dark'
+    - state_name: perched
+      meaning: Drawn bird perched and looping idle frames
+    - state_name: singing
+      meaning: Drawn bird singing for one revolution after a live song onset
+    - state_name: takeoff
+      meaning: Drawn bird plays its takeoff strip once, after a real bird leaves the feeder
+    - state_name: flying
+      meaning: Drawn bird looping in flight until a real bird lands
+    - state_name: landing
+      meaning: Drawn bird plays its landing strip once
+    - state_name: held
+      meaning: 'Sunrise: motor off, last strip in steady light as the drum coasts to rest'
+    initial_state: night
+    inputs:
+    - signal_name: dawn_light
+      meaning: Photocell crosses the civil-dawn light threshold
+    - signal_name: full_light
+      meaning: Photocell crosses the sunrise light threshold
+    - signal_name: song_onset
+      meaning: 'Garden microphone through a 2 to 8 kHz envelope comparator: one pulse per live birdsong
+        onset'
+    - signal_name: bird_lands
+      meaning: Load-cell feeder perch registers a bird arriving
+    - signal_name: bird_leaves
+      meaning: Load-cell feeder perch returns to empty as a bird departs
+    - signal_name: rev_index
+      meaning: 'Hall sensor on the drum: one pulse per full revolution, marking the end of a strip''s
+        cycle'
+    outputs:
+    - signal_name: motor_on
+      meaning: Starts the drum motor
+    - signal_name: motor_off
+      meaning: Cuts the drum motor so the drum coasts to rest
+    - signal_name: light_perch_strip
+      meaning: Selects the perched strip's LED ring for frame-synced strobing
+    - signal_name: light_song_strip
+      meaning: Selects the singing strip's LED ring
+    - signal_name: light_takeoff_strip
+      meaning: Selects the takeoff strip's LED ring
+    - signal_name: light_flight_strip
+      meaning: Selects the flight strip's LED ring
+    - signal_name: light_landing_strip
+      meaning: Selects the landing strip's LED ring
+    - signal_name: hold_steady
+      meaning: Switches the currently selected ring from strobe to steady light for the final held pose
+    transitions:
+    - from_state: night
+      on_input: dawn_light
+      to_state: perched
+      emits:
+      - motor_on
+      - light_perch_strip
+    - from_state: perched
+      on_input: song_onset
+      to_state: singing
+      emits:
+      - light_song_strip
+    - from_state: singing
+      on_input: rev_index
+      to_state: perched
+      emits:
+      - light_perch_strip
+    - from_state: perched
+      on_input: bird_leaves
+      to_state: takeoff
+      emits:
+      - light_takeoff_strip
+    - from_state: singing
+      on_input: bird_leaves
+      to_state: takeoff
+      emits:
+      - light_takeoff_strip
+    - from_state: takeoff
+      on_input: rev_index
+      to_state: flying
+      emits:
+      - light_flight_strip
+    - from_state: flying
+      on_input: bird_lands
+      to_state: landing
+      emits:
+      - light_landing_strip
+    - from_state: landing
+      on_input: rev_index
+      to_state: perched
+      emits:
+      - light_perch_strip
+    - from_state: perched
+      on_input: full_light
+      to_state: held
+      emits:
+      - motor_off
+      - hold_steady
+    - from_state: singing
+      on_input: full_light
+      to_state: held
+      emits:
+      - motor_off
+      - hold_steady
+    - from_state: takeoff
+      on_input: full_light
+      to_state: held
+      emits:
+      - motor_off
+      - hold_steady
+    - from_state: flying
+      on_input: full_light
+      to_state: held
+      emits:
+      - motor_off
+      - hold_steady
+    - from_state: landing
+      on_input: full_light
+      to_state: held
+      emits:
+      - motor_off
+      - hold_steady
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 4554
+      output_tokens: 131
+      cache_read_tokens: 4254
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 9
+  statement: A live microfilm-reader film that replays the town's flood night at 1:1 time, releasing the
+    local paper's reports onto the cinema screen only when an audience-dispatched Kriegsspiel courier
+    could have ridden back with them, because Kriegsspiel's founding lesson was that command lives on
+    late news, and the paper was that night's slowest courier.
+  subject: A live, unrecorded microfilm-reader screening in the town cinema that replays one flood night
+    from the local paper at 1:1 time, with the auditorium acting as a Kriegsspiel headquarters
+  behavior: The piece screens once, in the town cinema, starting at the hour the flood began on its anniversary
+    and ending at the hour the paper's next edition went to press. It is never paused or recorded. A secondhand
+    microfilm reader holds the local paper's reel for that week. A stepper motor drives the reel, and
+    a camera on the reader screen feeds the cinema projector live. Between reports the screen rests on
+    the masthead. Before the night I index every report by street district and by the time it gives in
+    its text. In the aisle stands a lectern with a district dial and a dispatch button. When an audience
+    member sends a rider, the machine works out the travel time from the cinema to that district at Kriegsspiel's
+    mounted-orderly pace, and the audience waits in real time. When the rider arrives, a hardware die
+    decides whether he gets through the water. If he does, the machine fixes that moment and starts the
+    return ride. When he is back, the reel winds to the latest report from that district timed before
+    his arrival. So a rider who left early brings back the calm paragraph, and one who left late brings
+    back the breach. A lost rider winds the reel to blank leader. Only one rider can be out at a time.
+    At the closing hour the reel runs on to the next morning's front page, the full overview the room
+    never had.
+  rationale: 'An archive is normally read from above: the morning-after overview, every street''s news
+    side by side. Kriegsspiel was built on the opposite fact, that a commander knows only what a courier
+    has carried back, and knows it late. Running the paper''s own reports through Kriegsspiel''s courier
+    delay at 1:1 time turns the archive back into fog. The room lives the flood as the town did, partially
+    and behind events, choosing where to look and paying in real minutes for each look. The images are
+    not solemn faces. What disturbs is the lag: the calm paragraph that arrives after the levee broke,
+    and the blank where a rider should have been. The machine makes this a one-person build. It is the
+    umpire, and the audience is the only commander needed.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The screening runs 1:1 against the clock of the historic night, starting at its first
+      reported hour and ending at the next edition's press hour, with every courier's ride lasting its
+      actual minutes and nothing paused, replayed or recorded.
+  - card: kriegsspiel
+    interpretation: 'Reisswitz''s actual machinery of command lag: orders and reports travel by mounted
+      orderly at a fixed pace over map distance, and the umpire''s die can lose a messenger. A machine
+      now does the umpire''s work, and the audience is the commander, deciding where to look.'
+  - card: local-newspaper-archives
+    interpretation: The local paper's microfilm reel for the flood week, its reports indexed by street
+      and by the times printed in their text, is the only footage and the only intelligence the cinema
+      receives.
+  usage:
+    input_tokens: 5593
+    output_tokens: 8693
+    cache_read_tokens: 5506
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: An Arduino with a real-time clock module and a hardware noise source drives a stepper motor
+      on the reel spindle of a secondhand microfilm reader. A frame-index table maps each district and
+      printed time to a reel position, and a distance table gives ride times at courier pace. A camera
+      on the reader screen feeds the cinema projector live.
+    states:
+    - state_name: hq_waiting
+      meaning: The cinema as headquarters with no rider out. The screen shows the masthead.
+    - state_name: rider_outbound
+      meaning: A rider is riding to the chosen district and the outbound minutes are passing.
+    - state_name: rider_returning
+      meaning: The rider got through and is riding back with what that district knew at his arrival.
+    - state_name: showing_report
+      meaning: The district's report from that moment is on screen.
+    - state_name: rider_lost
+      meaning: The rider never returned, and blank leader is on screen.
+    - state_name: night_over
+      meaning: The next edition is on screen and the machine no longer takes dispatches.
+    initial_state: hq_waiting
+    inputs:
+    - signal_name: dispatch_pressed
+      meaning: Audience member presses the brass button on the aisle lectern after choosing a district
+        on its rotary dial.
+    - signal_name: return_elapsed
+      meaning: Microcontroller timer fires when the return ride's travel time, computed from map distance
+        at courier pace, has elapsed on the real clock.
+    - signal_name: die_through
+      meaning: 'Hardware noise die rolled when the outbound ride time elapses: the rider got through to
+        the district.'
+    - signal_name: die_lost
+      meaning: 'Hardware noise die rolled when the outbound ride time elapses: the rider was lost in the
+        water.'
+    - signal_name: read_elapsed
+      meaning: Timer fires after a report or blank has held the screen for a fixed reading time.
+    - signal_name: closing_hour
+      meaning: Real-time clock module reaches the hour the next morning's edition went to press.
+    outputs:
+    - signal_name: ring_dispatch_bell
+      meaning: Lectern bell that sounds when a rider leaves.
+    - signal_name: latch_arrival_time
+      meaning: Stores the real clock time of the rider's arrival in the district, which selects the report
+        he can carry back.
+    - signal_name: wind_reel_to_clipping
+      meaning: Stepper winds the microfilm to the latest report from the chosen district whose printed
+        time precedes the latched arrival.
+    - signal_name: ring_return_bell
+      meaning: Lectern bell that sounds when a rider returns.
+    - signal_name: wind_reel_to_blank
+      meaning: Stepper winds the reel to blank leader, the on-screen record of a lost rider.
+    - signal_name: wind_reel_to_masthead
+      meaning: Stepper returns the reel to the paper's masthead frame, the resting image between reports.
+    - signal_name: wind_reel_to_next_day
+      meaning: Stepper runs the reel to the next morning's front page, the closing overview.
+    transitions:
+    - from_state: hq_waiting
+      on_input: dispatch_pressed
+      to_state: rider_outbound
+      emits:
+      - ring_dispatch_bell
+    - from_state: rider_outbound
+      on_input: die_through
+      to_state: rider_returning
+      emits:
+      - latch_arrival_time
+    - from_state: rider_outbound
+      on_input: die_lost
+      to_state: rider_lost
+      emits:
+      - wind_reel_to_blank
+    - from_state: rider_returning
+      on_input: return_elapsed
+      to_state: showing_report
+      emits:
+      - wind_reel_to_clipping
+      - ring_return_bell
+    - from_state: showing_report
+      on_input: read_elapsed
+      to_state: hq_waiting
+      emits:
+      - wind_reel_to_masthead
+    - from_state: rider_lost
+      on_input: read_elapsed
+      to_state: hq_waiting
+      emits:
+      - wind_reel_to_masthead
+    - from_state: hq_waiting
+      on_input: closing_hour
+      to_state: night_over
+      emits:
+      - wind_reel_to_next_day
+    - from_state: rider_outbound
+      on_input: closing_hour
+      to_state: night_over
+      emits:
+      - wind_reel_to_next_day
+    - from_state: rider_returning
+      on_input: closing_hour
+      to_state: night_over
+      emits:
+      - wind_reel_to_next_day
+    - from_state: showing_report
+      on_input: closing_hour
+      to_state: night_over
+      emits:
+      - wind_reel_to_next_day
+    - from_state: rider_lost
+      on_input: closing_hour
+      to_state: night_over
+      emits:
+      - wind_reel_to_next_day
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 2418
+      output_tokens: 21
+      cache_read_tokens: 2127
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 10
+  statement: A live, unrecorded cinema film that runs a town's strike day at 1:1 time on a Kriegsspiel
+    map, where two rival local papers' clippings fight for each district by the 1824 odds-ratio dice whenever
+    both reported the same street and hour, because the town's record was always a contest between partisan
+    papers, and the umpire's dice make that visible.
+  subject: A live, unrecorded, real-time cinema film of a town's strike day, in which two rival local
+    papers fight over the town map as Kriegsspiel commanders
+  behavior: A projector shows a period map of the town in its cinema, live and never recorded, for the
+    real hours of a disputed strike day, 1pm to 9pm. Two rival local papers act as the two commanders,
+    one owner-friendly and one labour. A Raspberry Pi holds an index of every item each paper printed
+    about that afternoon, keyed by district and by the time the report describes. When the real clock
+    reaches a time only one paper covered, that paper's clipping takes the district and tints it in that
+    paper's colour. When both papers described the same street in the same hour, the screen splits and
+    shows the two accounts. The Pi then applies the 1824 Reisswitz odds rule, using the ratio of the two
+    papers' column inches to pick which casualty die to use, and rolls it from a hardware noise source.
+    The winning account fills the district and the loser's clipping slides off the map. At 9pm the screen
+    freezes. The map tinted by the game is set against both papers' real next-morning front pages, and
+    a run that ends differently is never shown again.
+  rationale: A town's two partisan papers really were fighting over who would own the record of the strike,
+    and the archive now shelves their accounts side by side as neutral history. Running that contest through
+    Kriegsspiel's odds-ratio dice, which existed to settle clashing claims on a map, makes the record
+    visibly a battle won by column inches and luck. The machine is the umpire, so one builder needs no
+    cast. Because the clock runs live and nothing is recorded, every screening's version of the town is
+    as provisional as the one the papers printed.
+  card_readings:
+  - card: real-time-only
+    interpretation: The film runs on the real-time clock from the strike day's 1pm to 9pm. Each clipping
+      appears at the minute it describes. Nothing is paused or recorded, so each run's dice-made map exists
+      only once.
+  - card: kriegsspiel
+    interpretation: 'The 1824 Prussian wargame''s machinery: a town map, two opposed commanders, and the
+      umpire''s odds-ratio rule that picks a casualty die to decide each engagement. Here a program applies
+      the rule to column inches instead of troop strength.'
+  - card: local-newspaper-archives
+    interpretation: The newspaper morgue of two rival town papers that covered the same strike day. Their
+      dated, district-specific clippings are the troops, the engagements and the only footage.
+  usage:
+    input_tokens: 6599
+    output_tokens: 5269
+    cache_read_tokens: 5506
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: A Raspberry Pi with a real-time clock module and a hardware noise source drives the cinema
+      projector via HDMI. Its software holds the scanned clippings of both papers, indexed by district,
+      described time and column inches, plus the 1824 odds-to-die table.
+    states:
+    - state_name: quiet
+      meaning: The bare map with no report currently due.
+    - state_name: a_holds
+      meaning: The owner-friendly paper's version holds the current district on screen.
+    - state_name: b_holds
+      meaning: The labour paper's version holds the current district on screen.
+    - state_name: contested
+      meaning: Both accounts are on a split screen while the odds die is rolled.
+    - state_name: day_over
+      meaning: Press hour has passed, the final map is frozen and the machine stops taking items.
+    initial_state: quiet
+    inputs:
+    - signal_name: item_a_due
+      meaning: Real-time clock reaches the described time of an item that only the owner-friendly paper
+        printed.
+    - signal_name: item_b_due
+      meaning: Real-time clock reaches the described time of an item that only the labour paper printed.
+    - signal_name: clash_due
+      meaning: Real-time clock reaches a district and hour that both papers described differently.
+    - signal_name: die_a
+      meaning: Hardware noise die, rolled on the odds-ratio die chosen from the column inches, falls for
+        the owner-friendly paper.
+    - signal_name: die_b
+      meaning: Hardware noise die, rolled on the odds-ratio die chosen from the column inches, falls for
+        the labour paper.
+    - signal_name: press_hour
+      meaning: Real-time clock reaches 9pm, the hour the papers went to press.
+    outputs:
+    - signal_name: show_a_clipping
+      meaning: Fills the district with the owner-friendly paper's clipping and tints it that paper's colour.
+    - signal_name: show_b_clipping
+      meaning: Fills the district with the labour paper's clipping and tints it that paper's colour.
+    - signal_name: show_both_split
+      meaning: Splits the screen to show both papers' clashing accounts of the same street and hour.
+    - signal_name: roll_odds_die
+      meaning: Picks the casualty die from the column-inch odds ratio and triggers the noise-source roll.
+    - signal_name: show_final_map
+      meaning: Freezes the tinted map beside both papers' real next-morning front pages.
+    transitions:
+    - from_state: quiet
+      on_input: item_a_due
+      to_state: a_holds
+      emits:
+      - show_a_clipping
+    - from_state: quiet
+      on_input: item_b_due
+      to_state: b_holds
+      emits:
+      - show_b_clipping
+    - from_state: quiet
+      on_input: clash_due
+      to_state: contested
+      emits:
+      - show_both_split
+      - roll_odds_die
+    - from_state: a_holds
+      on_input: item_a_due
+      to_state: a_holds
+      emits:
+      - show_a_clipping
+    - from_state: a_holds
+      on_input: item_b_due
+      to_state: b_holds
+      emits:
+      - show_b_clipping
+    - from_state: a_holds
+      on_input: clash_due
+      to_state: contested
+      emits:
+      - show_both_split
+      - roll_odds_die
+    - from_state: b_holds
+      on_input: item_b_due
+      to_state: b_holds
+      emits:
+      - show_b_clipping
+    - from_state: b_holds
+      on_input: item_a_due
+      to_state: a_holds
+      emits:
+      - show_a_clipping
+    - from_state: b_holds
+      on_input: clash_due
+      to_state: contested
+      emits:
+      - show_both_split
+      - roll_odds_die
+    - from_state: contested
+      on_input: die_a
+      to_state: a_holds
+      emits:
+      - show_a_clipping
+    - from_state: contested
+      on_input: die_b
+      to_state: b_holds
+      emits:
+      - show_b_clipping
+    - from_state: quiet
+      on_input: press_hour
+      to_state: day_over
+      emits:
+      - show_final_map
+    - from_state: a_holds
+      on_input: press_hour
+      to_state: day_over
+      emits:
+      - show_final_map
+    - from_state: b_holds
+      on_input: press_hour
+      to_state: day_over
+      emits:
+      - show_final_map
+    - from_state: contested
+      on_input: press_hour
+      to_state: day_over
+      emits:
+      - show_final_map
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 2096
+      output_tokens: 21
+      cache_read_tokens: 2127
+      cache_write_tokens: 0
+      web_search_requests: 0
+- position: 11
+  statement: A foyer news screen of slack lycra in the town cinema shows the local paper from exactly
+    one hundred years ago today, only where a visitor presses in, with deeper pressure reaching deeper
+    pages, because the morgue lets us skim a century that the town had to live one day at a time.
+  subject: 'A century-delayed news screen in the town cinema foyer: a slack lycra sheet that shows the
+    local paper only where it is pressed in'
+  behavior: 'A slack lycra sheet hangs in the town cinema foyer. It shows nothing until a visitor pushes
+    into it. A depth camera behind the sheet measures how far the cloth is pressed in. A projector in
+    front lights only the pushed-in patch, filling it with the town paper''s issue from exactly one hundred
+    years ago today, taken from the morgue''s microfilm. How deep you push chooses the page. A light touch
+    shows the front page''s headlines. A firmer push goes through to the middle pages. Only a full-arm
+    push reaches the back page, with its notices, court reports and the cinema''s own listings for that
+    night. Releasing the cloth blanks it. Each night at midnight, while the doors are shut, the controller
+    loads the next day''s issue and deletes the old one from the device. There is no scrolling, searching
+    or going back: the town''s century-old paper arrives one day at a time, on its day, and can only be
+    read by pressing into it.'
+  rationale: 'A microfilm reader lets anyone skim a century in an afternoon, which hides how a town actually
+    received its news: one day at a time, with no idea what tomorrow''s paper would say. Locking the screen
+    to the date one hundred years back restores that ignorance. Visitors meet a strike, an election or
+    a death exactly as the town did, and must come back tomorrow to learn how it went. The depth bands
+    turn the paper''s own layout into effort. The headlines answer a light touch, while the small local
+    lives in the notices and court columns only come through when someone leans their whole weight into
+    the cloth. The single printed outcome stays unchangeable, as in the parent. The memorial slideshow
+    is gone: what the foyer shows is an ordinary day that hasn''t finished yet.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The screen holds only the issue dated exactly one hundred years before today. It advances
+      at midnight and deletes yesterday's, so the archive can only be read at the speed it was lived,
+      never browsed.
+  - card: lumigraph
+    interpretation: Fischinger's mechanism of an elastic membrane that shows only what a body presses
+      into the light, grown from his single plane into three depth bands. How far the cloth is pushed
+      selects which page lights.
+  - card: local-newspaper-archives
+    interpretation: The town paper's microfilm morgue supplies each day's issue, front, middle and back
+      pages, exactly one century late.
+  usage:
+    input_tokens: 12040
+    output_tokens: 10734
+    cache_read_tokens: 11012
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: kriegsspiel
+  machine:
+    substrate: A Raspberry Pi 5 with a real-time clock module and an Intel RealSense depth camera behind
+      the sheet. A Python program reduces each depth frame to a press band, runs this machine and drives
+      a short-throw projector, masking each page image to the pushed-in region.
+    states:
+    - state_name: closed
+      meaning: 'Foyer shut: projector off; the issue can change'
+    - state_name: resting
+      meaning: 'Open, with the cloth at rest: blank sheet'
+    - state_name: front_page
+      meaning: 'Light press: headlines visible in the pushed-in patch'
+    - state_name: middle_page
+      meaning: 'Firmer press: the middle pages show through'
+    - state_name: back_page
+      meaning: 'Full-arm press: the buried back page shows'
+    initial_state: closed
+    inputs:
+    - signal_name: doors_open
+      meaning: Clock on the controller reaches the cinema's opening time
+    - signal_name: doors_close
+      meaning: Clock reaches the cinema's closing time
+    - signal_name: midnight
+      meaning: Clock reaches midnight, when the day a century ago changes
+    - signal_name: press_shallow
+      meaning: Depth camera sees the cloth pushed 2 to 10 cm in
+    - signal_name: press_mid
+      meaning: Depth camera sees the cloth pushed 10 to 25 cm in
+    - signal_name: press_deep
+      meaning: Depth camera sees the cloth pushed more than 25 cm in, a full-arm push
+    - signal_name: release
+      meaning: Depth camera sees the cloth back at rest, less than 2 cm in
+    outputs:
+    - signal_name: show_front
+      meaning: Projects the current issue's front page, masked to the pushed-in patch
+    - signal_name: show_middle
+      meaning: Projects the current issue's middle pages, masked to the pushed-in patch
+    - signal_name: show_back
+      meaning: Projects the current issue's back page of notices, court reports and cinema listings, masked
+        to the pushed-in patch
+    - signal_name: blank
+      meaning: Projector outputs black, leaving the sheet blank
+    - signal_name: load_next_issue
+      meaning: Loads the next day's scanned issue and deletes the previous one from storage
+    transitions:
+    - from_state: closed
+      on_input: doors_open
+      to_state: resting
+      emits:
+      - blank
+    - from_state: closed
+      on_input: midnight
+      to_state: closed
+      emits:
+      - load_next_issue
+    - from_state: resting
+      on_input: press_shallow
+      to_state: front_page
+      emits:
+      - show_front
+    - from_state: resting
+      on_input: doors_close
+      to_state: closed
+      emits:
+      - blank
+    - from_state: front_page
+      on_input: press_mid
+      to_state: middle_page
+      emits:
+      - show_middle
+    - from_state: front_page
+      on_input: release
+      to_state: resting
+      emits:
+      - blank
+    - from_state: front_page
+      on_input: doors_close
+      to_state: closed
+      emits:
+      - blank
+    - from_state: middle_page
+      on_input: press_deep
+      to_state: back_page
+      emits:
+      - show_back
+    - from_state: middle_page
+      on_input: press_shallow
+      to_state: front_page
+      emits:
+      - show_front
+    - from_state: middle_page
+      on_input: release
+      to_state: resting
+      emits:
+      - blank
+    - from_state: middle_page
+      on_input: doors_close
+      to_state: closed
+      emits:
+      - blank
+    - from_state: back_page
+      on_input: press_mid
+      to_state: middle_page
+      emits:
+      - show_middle
+    - from_state: back_page
+      on_input: release
+      to_state: resting
+      emits:
+      - blank
+    - from_state: back_page
+      on_input: doors_close
+      to_state: closed
+      emits:
+      - blank
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 3590
+      output_tokens: 445
+      cache_read_tokens: 4254
+      cache_write_tokens: 0
+      web_search_requests: 0
+failures:
+- position: 12
+  reason: 'machine rejected after retry: artifact_as_subject: The subject is a live screening of a machine-resolved
+    Kriegsspiel, so the thing made is the 1824 wargame itself restaged with the umpire replaced by a circuit,
+    not a new thing that borrows one of its mechanisms.'
+  usage:
+    input_tokens: 13350
+    output_tokens: 11216
+    cache_read_tokens: 11012
+    cache_write_tokens: 0
+    web_search_requests: 0
+  machine_check:
+    machine_passed: false
+    machine_findings:
+    - fault: artifact_as_subject
+      finding: The subject is a live screening of a machine-resolved Kriegsspiel, so the thing made is
+        the 1824 wargame itself restaged with the umpire replaced by a circuit, not a new thing that borrows
+        one of its mechanisms.
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 4318
+      output_tokens: 327
+      cache_read_tokens: 4254
+      cache_write_tokens: 0
+      web_search_requests: 0
+usage:
+  input_tokens: 125948
+  output_tokens: 122959
+  cache_read_tokens: 102487
+  cache_write_tokens: 5506
+  web_search_requests: 0
+estimated_cost_usd: 2.901483
+mutation:
+  parent_run_path: debates/2026-11-30-round-6-literal.yaml
+  parent_run_digest: b31e2bb74d27b64699e86374a2d4d40c9a760edfd81d585124c432d787447b89
+  mutation_seed: 7
+  round: 7
+stop_reason: null
+check_role_digest: 3d582665e0e88cc299879d553c68bff7afe17ec332487742915cf337919fba71
+retired_parents:
+- 13
+- 14
+- 4

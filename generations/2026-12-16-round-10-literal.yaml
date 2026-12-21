@@ -1,0 +1,2881 @@
+# Generation record (schema/seeker.yaml). Inputs are pinned: the embedded draw
+# batch, reading, model, role-file digest and git commit. Rerunning with the same
+# output path resumes, filling in only the positions without an idea.
+draw_batch:
+  seed: 7
+  deck_set_digest: 41909d46fec8ea3d0f3062810e78fd25be91b737e18bab6a19577f9e915a3050
+  draws:
+  - position: 1
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mellotron
+    - ornithology
+  - position: 2
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mellotron
+    - ornithology
+  - position: 3
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - ben-day-dots
+    - ornithology
+  - position: 4
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mellotron
+    - tide-tables
+  - position: 5
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mad-fold-in
+    - liturgy
+  - position: 6
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mad-fold-in
+    - liturgy
+  - position: 7
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - lullian-wheels
+    - liturgy
+  - position: 8
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mad-fold-in
+    - cartography
+  - position: 9
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+  - position: 10
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+  - position: 11
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - screentone
+    - liturgy
+  - position: 12
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - weather-forecasting
+  - position: 13
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mellotron
+    - ornithology
+  - position: 14
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - mad-fold-in
+    - liturgy
+  - position: 15
+    axes:
+    - constraint
+    - historical-artifact
+    - domain
+    home_field: film
+    drawn_cards:
+    - real-time-only
+    - kriegsspiel
+    - liturgy
+reading: literal
+role_name: mutator
+model: claude-opus-5-5
+role_digest: f83ac7416fd0510ea3e023cd1978c9ddf1c0df5badbc9963c1f5e7e8bb6b2fa5
+git_commit: 3047a5566e93432690dd28d86e7fc48aad3c50f4
+generated_at: '2026-12-16T07:00:11.528073Z'
+ideas:
+- position: 1
+  statement: A kitchen-window cinema whose film of a sparrowhawk flying in is pulled forward on a Mellotron
+    capstan only while birds sit on a feeder's weighed perches (slower when several feed together) and
+    springs back when they leave, because a feeding bird's accumulating, resettable exposure to a hawk
+    is something it reckons every second and we never see.
+  subject: 'A one-winter-day, unrecorded window cinema. A peanut feeder with three load-cell perches hangs
+    outside a kitchen window. Indoors, beside the window, a small back-projection screen shows 16mm film
+    through a Mellotron-style transport: a capstan, a solenoid pinch roller, a constant-force return spring
+    and a sled carrying three strips. Each strip is one continuous 264-frame shot from perch height of
+    a different sparrowhawk (filmed with a falconer''s bird flown to the lens). The hawk starts as a speck
+    along the hedge and ends filling the frame with its wings thrown up. There is no text, title or sound.'
+  behavior: At sunrise the lamp comes on and the screen shows the far hedge with the hawk a speck in it.
+    When one tit lands on a perch, the roller closes and the capstan pulls the strip at 24 fps, so the
+    hawk comes in. If two or more perches are weighted, the capstan drops to 12 fps and the hawk comes
+    in at half speed. When the last bird leaves, the roller opens and the spring pulls the strip back,
+    so the hawk flies backwards into the hedge. A bird landing before the strip gets home catches it where
+    it is. If birds stay on long enough for the strip to reach its tail, the frame freezes on the hawk
+    at full size and stays there until the perches are empty. Then the strip unlatches and springs home,
+    and the sled shifts to the next hawk. At sunset the lamp cuts and nothing has been kept.
+  rationale: 'A Mellotron strip is a physical memory of how long a key has been held, and letting go resets
+    it. A feeding bird''s exposure to a predator works the same way. It builds up with every second spent
+    head-down on an open perch, and flying off clears it. Here the birds themselves hold the key with
+    their weight. The flock rule is real ornithology: with more eyes in a group, each bird can feed longer
+    for the same risk, so the hawk slows. Watchers at the window see the tits'' nervous little visits
+    and the flock''s long sessions turned into distance from a hawk. That quantity drives the birds''
+    behaviour, but nobody sees it. Nothing is labelled and the piece makes no lament. It reads as a threat
+    whose closeness depends on what is happening outside right now, so it only makes sense live, beside
+    the actual feeder, and it ends with the light.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The transport runs from sunrise to sunset on one day, driven only by the birds on
+      the perches at that moment. Nothing is logged or replayed, and the hawk's position means nothing
+      away from the live feeder.
+  - card: mellotron
+    interpretation: 'The instrument''s actual transport, rebuilt for film: a finite strip pulled by a
+      capstan while the key holds a pinch roller closed, a spring return on release that can be caught
+      mid-way, and a sled that shifts across parallel strips. I grow it with a speed dimension that perch
+      occupancy sets, and a tail latch that holds the end frame until release.'
+  - card: ornithology
+    interpretation: 'Winter feeder behaviour supplies the keys: the length of each perch visit, the trade-off
+      between feeding and vigilance, the many-eyes group-size effect, and sparrowhawk predation at garden
+      feeders.'
+  usage:
+    input_tokens: 10
+    output_tokens: 17550
+    cache_read_tokens: 8857
+    cache_write_tokens: 21386
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: 'An electromechanical 16mm transport in the Mellotron''s manner: a 24/12 fps switchable
+      capstan motor, a solenoid pinch roller, a constant-force spring motor on the supply spool damped
+      by an eddy brake, a microswitch latch at each strip''s tail, a home microswitch at the head, and
+      a stepper sled carrying three strips. An LED lamp and lens project onto a back-projection screen.
+      An ESP32 with three HX711 load-cell amplifiers reads the perches (a bird counts above 8 g) and has
+      an RTC with the sunrise and sunset times for the site. It switches the roller, capstan speed, sled,
+      latch and lamp.'
+    states:
+    - state_name: dark
+      meaning: 'Before sunrise: the lamp is off.'
+    - state_name: home
+      meaning: The strip is at its head and the hawk is a speck in the far hedge. The perches are empty.
+    - state_name: lone
+      meaning: Exactly one perch is weighted. The capstan pulls at 24 fps and the hawk comes in fast.
+    - state_name: flock
+      meaning: Two or more perches are weighted. The capstan pulls at 12 fps and the hawk comes in at
+        half speed.
+    - state_name: receding
+      meaning: The perches are empty, the roller is open and the spring pulls the strip back. The hawk
+        flies backwards toward the hedge.
+    - state_name: arrived
+      meaning: The strip has reached its tail latch and the full-frame hawk is frozen on screen until
+        the perches empty.
+    - state_name: ended
+      meaning: 'After sunset: the lamp is cut for good and nothing is kept.'
+    initial_state: dark
+    inputs:
+    - signal_name: sunrise
+      meaning: 'RTC: computed sunrise for the site.'
+    - signal_name: sunset
+      meaning: 'RTC: computed sunset for the site.'
+    - signal_name: perch_one
+      meaning: 'Load cells: the number of weighted perches becomes exactly one, from zero.'
+    - signal_name: perch_more
+      meaning: 'Load cells: the number of weighted perches becomes two or more.'
+    - signal_name: perch_fewer
+      meaning: 'Load cells: the number of weighted perches drops from two or more to one.'
+    - signal_name: perch_empty
+      meaning: 'Load cells: the number of weighted perches becomes zero.'
+    - signal_name: strip_home
+      meaning: 'Microswitch: the returning strip has reached its head stop.'
+    - signal_name: tail_reached
+      meaning: 'Microswitch: the strip''s tail has hit the latch, so the hawk''s last frame is in the
+        gate.'
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns on the gate lamp.
+    - signal_name: lamp_cut
+      meaning: Cuts the gate lamp for good.
+    - signal_name: engage_fast
+      meaning: Closes the pinch roller with the capstan at 24 fps.
+    - signal_name: engage_slow
+      meaning: Closes the pinch roller with the capstan at 12 fps.
+    - signal_name: release_capstan
+      meaning: Opens the pinch roller. The spring pulls the strip back unless the tail latch holds it.
+    - signal_name: unlatch_next
+      meaning: Releases the tail latch so the strip springs home, then steps the sled to the next hawk
+        strip, wrapping after the third.
+    transitions:
+    - from_state: dark
+      on_input: sunrise
+      to_state: home
+      emits:
+      - lamp_on
+    - from_state: home
+      on_input: perch_one
+      to_state: lone
+      emits:
+      - engage_fast
+    - from_state: home
+      on_input: perch_more
+      to_state: flock
+      emits:
+      - engage_slow
+    - from_state: lone
+      on_input: perch_more
+      to_state: flock
+      emits:
+      - engage_slow
+    - from_state: flock
+      on_input: perch_fewer
+      to_state: lone
+      emits:
+      - engage_fast
+    - from_state: lone
+      on_input: perch_empty
+      to_state: receding
+      emits:
+      - release_capstan
+    - from_state: flock
+      on_input: perch_empty
+      to_state: receding
+      emits:
+      - release_capstan
+    - from_state: receding
+      on_input: perch_one
+      to_state: lone
+      emits:
+      - engage_fast
+    - from_state: receding
+      on_input: perch_more
+      to_state: flock
+      emits:
+      - engage_slow
+    - from_state: receding
+      on_input: strip_home
+      to_state: home
+      emits: []
+    - from_state: lone
+      on_input: tail_reached
+      to_state: arrived
+      emits:
+      - release_capstan
+    - from_state: flock
+      on_input: tail_reached
+      to_state: arrived
+      emits:
+      - release_capstan
+    - from_state: arrived
+      on_input: perch_empty
+      to_state: home
+      emits:
+      - unlatch_next
+    - from_state: home
+      on_input: sunset
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: lone
+      on_input: sunset
+      to_state: ended
+      emits:
+      - release_capstan
+      - lamp_cut
+    - from_state: flock
+      on_input: sunset
+      to_state: ended
+      emits:
+      - release_capstan
+      - lamp_cut
+    - from_state: receding
+      on_input: sunset
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: arrived
+      on_input: sunset
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 418
+      cache_read_tokens: 5529
+      cache_write_tokens: 5906
+      web_search_requests: 0
+- position: 2
+  statement: A one-dusk heathland cinema whose Mellotron-style film transport pulls a 20-second daylight
+    push-in on a camouflaged roosting nightjar only while a live nightjar churrs unbroken, and springs
+    it back when the churr stops or changes gear, because the nightjar is the one bird whose song outlasts
+    a strip, and the only bird that can lose its own shot.
+  subject: 'A one-dusk, unrecorded heath-edge cinema. A sheet hangs from a birch at the edge of a lowland
+    heath that holds a nightjar territory. Behind it sits a 16mm transport built the Mellotron way: three
+    20-second strips (480 frames each) side by side on a sled. Each strip is one slow push-in, shot in
+    daylight on the same heath. It starts on wide heather and bracken and closes in on a nightjar roosting
+    along a branch, invisible until near the end, where it opens its eye at the lens.'
+  behavior: 'At sunset the lamp comes on and the sheet shows the first frame of the gated strip: wide
+    heath at noon. When the live nightjar starts churring, the pinch roller closes and the capstan pulls
+    the strip at 24 fps, so the daylight camera creeps in over the heather. When the churr stops, the
+    roller opens and a damped spring pulls the strip home, so the camera pulls back out and the bird dissolves
+    into the bracken again. If the churr starts again before the strip is home, the strip is caught and
+    runs on. A nightjar''s gear change (its jump between the two churr pitches) releases the gated strip,
+    steps the sled to the next strip and engages that one from its head. So the bird has to churr steadily
+    in one gear for 20 s to be found. Reaching the tail freezes the opened eye on the sheet for as long
+    as the churr holds. At nautical dusk the lamp cuts for good.'
+  rationale: A Mellotron strip runs out after a held key of a few seconds. A churring nightjar can hold
+    one note for minutes, longer than any strip, so this is the one transport the bird can actually play.
+    What breaks its playing is its own gear change, not a gap left by neighbours. That moves the piece
+    off the parent's chorus-as-census, which the critics read as a memorial progress bar. Nothing here
+    is lost or labelled. A living bird nobody sees by day shows itself in daylight footage only by singing
+    in a dark where it can't be seen. Its interruptions turn a push-in into a pull-out, and you watch
+    camouflage work in reverse. That reverse is something only a physical rewinding strip in a continuous-motion
+    gate can show. The churr happens only at dusk, only that evening, so the piece can only be live.
+  card_readings:
+  - card: real-time-only
+    interpretation: It runs once, live, from sunset to nautical dusk on one summer evening, driven by
+      the churr as it happens. Nothing is recorded, and an eye not reached that evening is never shown.
+  - card: mellotron
+    interpretation: 'Its actual mechanism is built in film: a finite strip pulled by a capstan and pinch
+      roller while the key is held, spring return on release that can be caught mid-return, and the M400''s
+      shift across three parallel tracks. I grow it so that a sound event (the gear change) does the shifting
+      mid-note and resets the shot.'
+  - card: ornithology
+    interpretation: 'Real nightjar behaviour supplies the keys: the churr, sustained for minutes, with
+      abrupt shifts between two pitches, sung at dusk, from a bird that roosts camouflaged along branches
+      by day.'
+  usage:
+    input_tokens: 12
+    output_tokens: 26699
+    cache_read_tokens: 17681
+    cache_write_tokens: 26233
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: An electromechanical 16mm transport in the Mellotron's manner. A continuous-motion prism
+      gate with an LED lamp projects onto the sheet. Three 480-frame strips sit on a stepper sled, each
+      with its own constant-force spring supply spool damped by an eddy brake, a home microswitch and
+      a tail stop with a microswitch. A 24 fps capstan and a solenoid pinch roller pull the gated strip.
+      A Raspberry Pi with RTC and GPS listens through a parabolic mic aimed at the territory. It detects
+      a churr as 1–2.5 kHz energy pulsed at 25–40 Hz and sustained over 1 s, and a gear change as a jump
+      in pulse rate and pitch within a churr. The Pi switches the roller, sled and lamp. All on battery.
+    states:
+    - state_name: dark
+      meaning: 'Before sunset: the lamp is off.'
+    - state_name: waiting
+      meaning: The lamp is on and the gated strip is at home, showing wide empty heath at noon. No churr.
+    - state_name: pulling
+      meaning: The nightjar is churring in one gear and the capstan pulls the push-in toward the hidden
+        bird.
+    - state_name: falling
+      meaning: The churr has stopped. The spring pulls the strip back and the camera retreats as the bird
+        dissolves into bracken. A new churr catches it.
+    - state_name: eye
+      meaning: The strip has hit its tail stop. The roosting bird's opened eye holds on the sheet while
+        the churr continues.
+    - state_name: ended
+      meaning: 'Nautical dusk: the lamp is cut for good.'
+    initial_state: dark
+    inputs:
+    - signal_name: sunset
+      meaning: 'Clock: computed sunset for the site.'
+    - signal_name: nautical_dusk
+      meaning: 'Clock: computed nautical dusk for the site.'
+    - signal_name: churr_on
+      meaning: 'Detector: a sustained churr begins.'
+    - signal_name: churr_off
+      meaning: 'Detector: the churr has stopped for 0.5 s.'
+    - signal_name: gear_change
+      meaning: 'Detector: the churr jumps between its two pitches without stopping.'
+    - signal_name: strip_end
+      meaning: 'Microswitch: the gated strip has reached its tail stop.'
+    - signal_name: strip_home
+      meaning: 'Microswitch: the falling strip has sprung back to its head.'
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns on the gate lamp.
+    - signal_name: lamp_cut
+      meaning: Cuts the gate lamp for good.
+    - signal_name: engage_capstan
+      meaning: Closes the pinch roller, so the gated strip is pulled forward at 24 fps.
+    - signal_name: release_capstan
+      meaning: Opens the pinch roller, so the spring pulls the gated strip back toward its head.
+    - signal_name: shift_next
+      meaning: Steps the sled to the next strip, wrapping after the third. The released strip keeps springing
+        home off-gate.
+    transitions:
+    - from_state: dark
+      on_input: sunset
+      to_state: waiting
+      emits:
+      - lamp_on
+    - from_state: waiting
+      on_input: churr_on
+      to_state: pulling
+      emits:
+      - engage_capstan
+    - from_state: pulling
+      on_input: churr_off
+      to_state: falling
+      emits:
+      - release_capstan
+    - from_state: pulling
+      on_input: gear_change
+      to_state: pulling
+      emits:
+      - release_capstan
+      - shift_next
+      - engage_capstan
+    - from_state: pulling
+      on_input: strip_end
+      to_state: eye
+      emits: []
+    - from_state: falling
+      on_input: churr_on
+      to_state: pulling
+      emits:
+      - engage_capstan
+    - from_state: falling
+      on_input: strip_home
+      to_state: waiting
+      emits: []
+    - from_state: eye
+      on_input: churr_off
+      to_state: falling
+      emits:
+      - release_capstan
+    - from_state: eye
+      on_input: gear_change
+      to_state: pulling
+      emits:
+      - release_capstan
+      - shift_next
+      - engage_capstan
+    - from_state: waiting
+      on_input: nautical_dusk
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: pulling
+      on_input: nautical_dusk
+      to_state: ended
+      emits:
+      - release_capstan
+      - lamp_cut
+    - from_state: falling
+      on_input: nautical_dusk
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: eye
+      on_input: nautical_dusk
+      to_state: ended
+      emits:
+      - release_capstan
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 643
+      cache_read_tokens: 7697
+      cache_write_tokens: 3637
+      web_search_requests: 0
+- position: 3
+  statement: A one-dawn hedgerow cinema that runs one unlabelled reel of the parish's lost breeding birds
+    from civil twilight to sunrise behind three hanging Ben-Day dot screens, lifting one screen for each
+    pitch band of the live chorus that is singing, because those birds now survive only as printed reproductions
+    and only a full mixed chorus clears the last dots.
+  subject: 'A one-dawn, unrecorded hedgerow cinema. A sheet hangs across a hedgerow gap on a farm''s west
+    side. A 16mm projector throws onto it one reel of unlabelled archival footage of the species that
+    bred in that 10 km atlas square in 1968–72 and are gone now. The reel is cut to the exact length of
+    that date''s civil twilight. Close in front of the sheet hang three roller blinds of clear polyester
+    film. Each is printed edge to edge with a true Ben-Day screen: black dots of one fixed size at one
+    fixed pitch (5 mm, about 40% coverage), set at the old Ben-Day angles of 15°, 75° and 45°. The blinds
+    sit 2 cm apart, so their shadows fall sharp on the sheet and you also see the dots themselves.'
+  behavior: 'At civil twilight a Raspberry Pi starts the projector and the reel begins. It runs once at
+    24 fps and never stops or rewinds. All three screens are down, so the light reaches the sheet through
+    three crossed dot grids. The lost birds go by as a dim, shimmering rosette, like a cheap printed plate
+    with something moving behind it. The Pi listens in three pitch bands. When a band that has been silent
+    gets a song, one screen rolls up. When an active band has been silent for 1.5 s, the last screen lifted
+    rolls back down. Screens lift in a fixed order: 15°, then 75°, leaving the 45° screen for last. So
+    one band singing gives a crawling two-screen moiré, and two bands give the bird as a plain moving
+    dot pattern, a comic-panel bird. Only when low, mid and high are all singing together (pigeon, blackbird
+    and wren overlapping) does the last screen go up and the lost bird show clean on the sheet. The footage
+    moves on regardless. A corn bunting that sings while the hedge is thin goes by as dots and is never
+    seen whole. At sunrise the lamp cuts and the reel ends. Nothing is named, recorded or shown again.'
+  rationale: 'A Ben-Day screen can''t vary its dots. It makes tone only by how many fixed screens are
+    laid over an area and at what angles. That makes it a stack of discrete states you can see, and a
+    hedge chorus can push it up and down. Each pitch band is a different guild of birds, so the chorus
+    clears the screens by being mixed, not by being loud. One loud blackbird lifts one screen. Only overlapping
+    layers of the surviving community lift all three. That is something you can see happen in the field
+    without being told. The parent''s lesson holds: the live birds are the only performers. But the progress
+    bar is gone. The film moves through real time whatever the hedge does, so the chorus doesn''t decide
+    whether a lost bird appears, only how fully. Most of them go by as a reproduction, the dot-screened
+    field-guide plate that is the only form many of these species have left in the parish. A whole one
+    shows only for the seconds the living chorus covers every band at once. The dawn happens once, the
+    reel is cut to its length, and what went by in dots stays in dots.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The reel is cut to that morning's twilight interval and runs once without stopping,
+      so each lost bird passes at one moment and is seen only as clearly as the chorus allowed right then.
+      Nothing is recorded or replayed.
+  - card: ben-day-dots
+    interpretation: 'The real process: screens of fixed-size, fixed-pitch dots that make tone only by
+      being laid over each other at set angles. I extend it into a stack of three physical screens, and
+      the live chorus decides how many of them sit in the beam.'
+  - card: ornithology
+    interpretation: 'Real dawn-chorus structure drives the piece: song bouts with gaps, and the separate
+      pitch bands of pigeons/doves, thrushes and small passerines. The 1968–72 atlas records of lost breeding
+      species decide what is on the reel.'
+  usage:
+    input_tokens: 8
+    output_tokens: 7252
+    cache_read_tokens: 11193
+    cache_write_tokens: 9755
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: mellotron
+  machine:
+    substrate: A battery-powered Raspberry Pi 4 with RTC and GPS works out civil twilight and sunrise
+      for the site. It runs a song detector on an omni microphone in a fur windshield, high-passed at
+      300 Hz and split into three bands (300–1000 Hz, 1–3 kHz, 3–8 kHz). The detector finds syllable onsets
+      above each band's own noise floor and tracks which bands have sung in the last 1.5 s. Through relays
+      the Pi switches a 16mm projector's motor and lamp, and three 12 V tubular roller-blind motors with
+      limit switches. Each motor raises or lowers one printed Ben-Day screen in front of the sheet, in
+      a fixed stack order.
+    states:
+    - state_name: dark
+      meaning: Before civil twilight. The projector is off and the birds have not started.
+    - state_name: dots_three
+      meaning: No band is singing. All three Ben-Day screens are down, and the reel shows as a dim three-angle
+        rosette.
+    - state_name: dots_two
+      meaning: One band is singing. The 15° screen is up, and the 75° and 45° screens make a crawling
+        moiré over the footage.
+    - state_name: dots_one
+      meaning: Two bands are singing. Only the 45° screen is down, and the lost bird moves as a plain
+        printed dot pattern.
+    - state_name: clear
+      meaning: Low, mid and high bands are all singing. Every screen is up and the lost bird shows clean
+        on the sheet.
+    - state_name: ended
+      meaning: Sunrise. The lamp and the reel stop for good. Whatever went by in dots stays unseen.
+    initial_state: dark
+    inputs:
+    - signal_name: civil_twilight
+      meaning: 'Clock: civil twilight for the site''s coordinates on that date.'
+    - signal_name: band_joined
+      meaning: 'Detector: a syllable onset in a pitch band that has had none for 1.5 s, so one more band
+        is singing.'
+    - signal_name: band_dropped
+      meaning: 'Detector: a band that was singing has had no syllable onset for 1.5 s, longer than the
+        gaps inside a song, so one fewer band is singing.'
+    - signal_name: sunrise
+      meaning: 'Clock: computed sunrise for the site, which is also where the reel ends.'
+    outputs:
+    - signal_name: start_reel
+      meaning: Starts the projector motor and lamp, running the reel once at 24 fps.
+    - signal_name: lift_screen
+      meaning: Rolls up the lowest-down screen still in the beam, in stack order 15°, 75°, 45°.
+    - signal_name: drop_screen
+      meaning: Rolls down the screen most recently lifted.
+    - signal_name: stop_reel
+      meaning: Cuts the projector lamp and motor for good.
+    transitions:
+    - from_state: dark
+      on_input: civil_twilight
+      to_state: dots_three
+      emits:
+      - start_reel
+    - from_state: dots_three
+      on_input: band_joined
+      to_state: dots_two
+      emits:
+      - lift_screen
+    - from_state: dots_two
+      on_input: band_joined
+      to_state: dots_one
+      emits:
+      - lift_screen
+    - from_state: dots_two
+      on_input: band_dropped
+      to_state: dots_three
+      emits:
+      - drop_screen
+    - from_state: dots_one
+      on_input: band_joined
+      to_state: clear
+      emits:
+      - lift_screen
+    - from_state: dots_one
+      on_input: band_dropped
+      to_state: dots_two
+      emits:
+      - drop_screen
+    - from_state: clear
+      on_input: band_dropped
+      to_state: dots_one
+      emits:
+      - drop_screen
+    - from_state: dots_three
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - stop_reel
+    - from_state: dots_two
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - stop_reel
+    - from_state: dots_one
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - stop_reel
+    - from_state: clear
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - stop_reel
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 491
+      cache_read_tokens: 7865
+      cache_write_tokens: 3653
+      web_search_requests: 0
+- position: 4
+  statement: A one-tide harbour-wall cinema that pulls spliced cine film of this slipway through a Mellotron-style
+    capstan only while the live sea stands above the tide table's predicted height, springing it back
+    in reverse when the water drops under, because the table predicts everything but the weather, so only
+    that night's surge can carry a shot to its end.
+  subject: 'A one-night, unrecorded harbour cinema: a sheet hung on the harbour wall above a public slipway,
+    lit by a rebuilt Steenbeck continuous-motion prism gate driven by a Mellotron-style film transport
+    in the harbour-master''s hut. Three spliced 16mm strips sit side by side on a sled, like the three
+    tracks of the M400. They are unlabelled amateur cine reels shot on this slipway between the 1950s
+    and 1980s, taken from the local film archive. Each shot was assigned to a strip by hindcasting the
+    tide table for the date on its can: one strip holds shots filmed on the flood, one shots filmed around
+    high water, and one shots filmed on the ebb. Every shot starts and ends in clear leader.'
+  behavior: The piece runs on one December night, picked so that a whole tide from low water to the next
+    low water falls in darkness. At the table's predicted low water a Raspberry Pi turns the lamp on and
+    the sheet shows white. The flood strip sits in the gate. Every second, the Pi works out the port's
+    predicted height from its published harmonic constants. It compares that with an ultrasonic range
+    sensor over open water at the pier end, which reads the unfiltered surface, swell included. When the
+    real sea rises above the table's line, the pinch roller closes and the capstan pulls the strip forward
+    at 24 fps. A launch comes up out of white and runs in, or a boy walks into the water. When the water
+    drops back under the line, the roller opens, and a constant-force spring pulls the strip back at about
+    36 fps. The launch backs out and the boy walks backwards out of the sea toward white. If the sea is
+    exactly on the table, each crest lifts it over the line for only a few seconds, so the image lurches
+    forward and slides back and never gets anywhere. If wind or low pressure is holding the sea up, it
+    stays above the line long enough for shots to run through their splices. A ratchet pawl drops behind
+    each splice, so a finished shot is gone for good and the next one begins. When the table reaches high
+    water minus one hour, and again at high water plus one hour, the roller is forced open whatever the
+    sea is doing. The strip sinks home and the sled steps to the next strip. A strip whose last shot is
+    through leaves the sheet white until the next turn. At the next predicted low water the lamp cuts.
+    Shots never pulled through are never shown. Nothing is named or dated.
+  rationale: A Mellotron only plays a sound to its end if the key is held longer than a note. A tide table
+    is a harmonic prediction exact enough that the astronomical tide alone can never get ahead of it,
+    so using it as the key's zero line leaves the weather as the only player. Swell on a calm night lets
+    the image surface and then pulls it back in reverse. The real surge, the residual no table can know
+    in advance, is the only thing that holds the key long enough for this slipway's past to finish a shot.
+    So the film is a live reading of how far that night's sea departs from its forecast, and it cannot
+    be rehearsed or repeated, because the residual exists only on that tide. The table also cuts the strips
+    over at the tide's turning points, so it makes the edits as well as setting the line. The spring return
+    is what makes this cinema rather than a meter. A sea that falls short doesn't just stop the film.
+    It drags people backwards out of the water they once walked into.
+  card_readings:
+  - card: real-time-only
+    interpretation: The piece runs once, live, over a single tide from predicted low water to the next
+      one, on one December night. Nothing is recorded, and shots the sea did not carry through are never
+      shown.
+  - card: mellotron
+    interpretation: 'Its actual mechanism is built physically in film: a finite strip pulled by a capstan
+      only while a pinch roller is held closed, a spring return that can be caught mid-rewind, and a three-track
+      sled. I grow it so that the sea, not a finger, holds the key, and a clock-driven table, not a selector
+      knob, steps the track.'
+  - card: tide-tables
+    interpretation: The port's harmonic tidal prediction is the live zero line the sea must beat to hold
+      the key. Its predicted low and high waters schedule the piece and step the tracks, and hindcast
+      tables for each reel's date sort the archive footage onto the flood, high-water and ebb strips.
+  usage:
+    input_tokens: 8
+    output_tokens: 9278
+    cache_read_tokens: 11522
+    cache_write_tokens: 10130
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: ornithology
+  machine:
+    substrate: An electromechanical film transport built in the Mellotron's manner. A Steenbeck continuous-motion
+      prism gate with an LED lamp throws the image onto the sheet. Three spliced 16mm strips sit on a
+      stepper-driven sled that shifts one strip into the gate. A 24 fps capstan and a solenoid pinch roller
+      pull the gated strip, and constant-force spring motors, eddy-braked to about 36 fps, pull it back
+      when the roller opens. A mechanical ratchet pawl drops behind each splice. Microswitches sense home-at-pawl
+      and the tail stop. A Raspberry Pi 4 with RTC computes predicted height from the port's harmonic
+      constants and compares it with an ultrasonic range sensor on a pier-end bracket over open water,
+      using 3 cm hysteresis. The Pi switches the solenoid, sled and lamp. All on battery.
+    states:
+    - state_name: dark
+      meaning: 'Before the table''s predicted low water: the sheet is dark.'
+    - state_name: waiting
+      meaning: The lamp is on, the sheet is white and the gated strip is home at its pawl. The sea is
+        under the table's line.
+    - state_name: running
+      meaning: The sea is above the predicted height, and the capstan is pulling footage forward out of
+        white.
+    - state_name: sinking
+      meaning: The sea has dropped under the line. The spring is pulling the strip back and the footage
+        runs in reverse toward white. The next crest above the line can catch it.
+    - state_name: turning
+      meaning: The table has reached a tide stage boundary. The roller is forced open and the strip sinks
+        home whatever the sea does.
+    - state_name: spent
+      meaning: The gated strip's last shot is through. The sheet stays white until the next stage boundary.
+    - state_name: ended
+      meaning: 'The next predicted low water: the lamp is cut for good.'
+    initial_state: dark
+    inputs:
+    - signal_name: low_water_start
+      meaning: 'RTC clock: the tide table''s predicted low water that opens the piece.'
+    - signal_name: sea_over
+      meaning: 'Pi comparator: the live sea surface from the ultrasonic sensor rises above the table''s
+        predicted height.'
+    - signal_name: sea_under
+      meaning: 'Pi comparator: the live sea surface falls back below the predicted height.'
+    - signal_name: strip_home
+      meaning: 'Microswitch: the sinking strip has sprung back against its pawl, showing clear leader.'
+    - signal_name: track_spent
+      meaning: 'Tail-stop microswitch: the gated strip''s last shot has passed its final splice.'
+    - signal_name: stage_turn
+      meaning: 'RTC clock: the table''s high water minus one hour, then high water plus one hour (fires
+        twice).'
+    - signal_name: low_water_end
+      meaning: 'RTC clock: the table''s next predicted low water.'
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns the gate lamp on, showing white.
+    - signal_name: engage_capstan
+      meaning: Closes the pinch roller, pulling the gated strip forward at 24 fps.
+    - signal_name: release_capstan
+      meaning: Opens the pinch roller. The spring pulls the strip back in reverse, or the pawl holds it.
+    - signal_name: shift_next
+      meaning: 'Steps the sled to the next strip: flood, then high water, then ebb.'
+    - signal_name: lamp_cut
+      meaning: Cuts the gate lamp for good.
+    transitions:
+    - from_state: dark
+      on_input: low_water_start
+      to_state: waiting
+      emits:
+      - lamp_on
+    - from_state: waiting
+      on_input: sea_over
+      to_state: running
+      emits:
+      - engage_capstan
+    - from_state: running
+      on_input: sea_under
+      to_state: sinking
+      emits:
+      - release_capstan
+    - from_state: sinking
+      on_input: sea_over
+      to_state: running
+      emits:
+      - engage_capstan
+    - from_state: sinking
+      on_input: strip_home
+      to_state: waiting
+      emits: []
+    - from_state: running
+      on_input: track_spent
+      to_state: spent
+      emits:
+      - release_capstan
+    - from_state: running
+      on_input: stage_turn
+      to_state: turning
+      emits:
+      - release_capstan
+    - from_state: sinking
+      on_input: stage_turn
+      to_state: turning
+      emits: []
+    - from_state: turning
+      on_input: strip_home
+      to_state: waiting
+      emits:
+      - shift_next
+    - from_state: waiting
+      on_input: stage_turn
+      to_state: waiting
+      emits:
+      - shift_next
+    - from_state: spent
+      on_input: stage_turn
+      to_state: waiting
+      emits:
+      - shift_next
+    - from_state: waiting
+      on_input: low_water_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: running
+      on_input: low_water_end
+      to_state: ended
+      emits:
+      - release_capstan
+      - lamp_cut
+    - from_state: sinking
+      on_input: low_water_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: turning
+      on_input: low_water_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: spent
+      on_input: low_water_end
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 567
+      cache_read_tokens: 8194
+      cache_write_tokens: 4058
+      web_search_requests: 0
+- position: 5
+  statement: A never-recorded live wedding film that folds the altar camera's view of the pews like a
+    Mad Fold-In whenever anyone but the officiant answers, hiding the aisle so the two families join into
+    one picture, because a wedding's spoken responses change what is true of the room, and a fold-in is
+    one sheet that shows both truths.
+  subject: A live projected film of a wedding that is never recorded. A camera on the chancel step faces
+    the pews and frames the centre aisle exactly as the middle band of a Jaffee fold-in. Jaffee's A and
+    B arrows are taped to the aisle ends of the two front pews. The feed is projected on a screen above
+    the chancel arch, so the congregation watches itself throughout the service.
+  behavior: 'While the officiant speaks, the live image is flat and open: the bride''s people on one side,
+    the groom''s on the other, and the aisle between them. When the couple or the congregation answers
+    (''I will'', ''We will'', ''Amen'', a hymn), a shader creases the live frame like a fold-in page,
+    in about 1.5 s. The middle band holds the aisle, and it tucks under. The outer bands slide together,
+    so whoever sat on the A mark and whoever sat on the B mark are fused into one face. The rows behind
+    them meet in perspective but out of step, staggered the way Jaffee''s lesser panels are. The fold
+    stays shut until the officiant speaks again, and then the page springs back open. Once the fold starts
+    it always finishes, so nobody can hold a response wrong or time it wrong. At the pronouncement, the
+    officiant presses a button on the ambo. The page folds and locks with the families joined, holds for
+    one minute of applause, and then the lamp cuts. Nothing is written to disk, so the only film of the
+    wedding is gone.'
+  rationale: 'The parent failed because its fold was something the room could get right or wrong, and
+    that turned grief into a rhythm game. Here the fold has no target. It starts when a response begins
+    and completes by itself, so nobody watches arrows and latency only delays the image. What the room
+    watches instead is how the rite works. A marriage is made by spoken answers: the questions leave two
+    sides of a room, and the answers make one family. A fold-in is one printed sheet that holds two pictures,
+    and the reader''s act decides which one shows. When the response itself performs the fold, the speech
+    act becomes visible on the faces of the people making it, and nobody has to act for a camera. Who
+    gets fused is decided by who chose to sit on the taped marks, often the two mothers, and the image
+    is funny and uncanny in the way Jaffee''s were. Wedding video is the most curated film genre. This
+    film is the opposite: everyone in the room sees it once and no one keeps it.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The wedding's only film is a live feed processed one frame at a time and never stored.
+      It ends with the lamp cutting one minute after the pronouncement.
+  - card: mad-fold-in
+    interpretation: Jaffee's actual mechanism is applied to a live camera frame. The crease hides the
+      middle band, which is the aisle, and joins the outer bands. The A and B marks are taped to real
+      pew ends, so whoever sits there is fused.
+  - card: liturgy
+    interpretation: 'The marriage rite''s call and response: each call from the officiant springs the
+      page open, and each answer from the couple or the congregation folds it shut.'
+  usage:
+    input_tokens: 8
+    output_tokens: 8834
+    cache_read_tokens: 10843
+    cache_write_tokens: 9022
+    web_search_requests: 0
+  lineage:
+    parent_position: 3
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: 'A Raspberry Pi 5 running this state machine. It also runs a GLSL fold shader on the live
+      frames from a camera module with a long lens on the chancel step, and drives a projector. A USB
+      audio interface takes two microphones: a lapel mic on the officiant and a cardioid at the chancel
+      aimed at the pews, and each feeds a band-energy voice gate. The filesystem is read-only and the
+      only output is HDMI. A momentary button sits on the ambo, and a one-shot key switch is at the verger''s
+      desk.'
+    states:
+    - state_name: dark
+      meaning: The screen is blank, before the processional or after the film has ended.
+    - state_name: open
+      meaning: The live frame is flat. The two families sit apart on either side of the visible aisle
+        while the officiant calls.
+    - state_name: folding
+      meaning: A response has begun. The live frame is creasing, the aisle band is tucking under, and
+        A is sliding toward B.
+    - state_name: joined
+      meaning: A has met B. The aisle is hidden and the front-pew sitters are fused into one live face,
+        held until the officiant speaks again.
+    - state_name: sealing
+      meaning: The pronouncement has been made. The frame folds to the join and ignores all voices.
+    - state_name: sealed
+      meaning: The fold is locked with the families joined, through the applause, until the lamp cuts.
+    initial_state: dark
+    inputs:
+    - signal_name: feed_on
+      meaning: The verger's one-shot key switch at the processional. It is removed after its single use.
+    - signal_name: response_heard
+      meaning: The pew-facing microphone's 150 to 800 Hz band energy rises above the silence floor for
+        0.3 s while the officiant's lapel gate is closed. The couple or the congregation is answering.
+    - signal_name: call_heard
+      meaning: The officiant's lapel mic gate stays open for 0.5 s. The officiant is speaking a call.
+    - signal_name: fold_complete
+      meaning: The shader's fold position reaches the point where A meets B.
+    - signal_name: pronounced
+      meaning: The officiant presses the ambo button at 'I now pronounce you'.
+    - signal_name: seal_timeout
+      meaning: A 60 s timer that starts when the fold locks.
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns on the projector and shows the live camera frame flat.
+    - signal_name: fold_in
+      meaning: Starts the 1.5 s crease of the live frame from its current position toward A meeting B.
+        Once started, it always runs to completion.
+    - signal_name: spring_open
+      meaning: Releases the fold, so the live frame springs back flat in 0.5 s.
+    - signal_name: lock_fold
+      meaning: Fixes the fold shut at A meeting B and starts the 60 s seal timer.
+    - signal_name: lamp_cut
+      meaning: Cuts the projector for good. No frame was ever stored.
+    transitions:
+    - from_state: dark
+      on_input: feed_on
+      to_state: open
+      emits:
+      - lamp_on
+    - from_state: open
+      on_input: response_heard
+      to_state: folding
+      emits:
+      - fold_in
+    - from_state: folding
+      on_input: fold_complete
+      to_state: joined
+      emits: []
+    - from_state: folding
+      on_input: call_heard
+      to_state: open
+      emits:
+      - spring_open
+    - from_state: joined
+      on_input: call_heard
+      to_state: open
+      emits:
+      - spring_open
+    - from_state: open
+      on_input: pronounced
+      to_state: sealing
+      emits:
+      - fold_in
+    - from_state: folding
+      on_input: pronounced
+      to_state: sealing
+      emits: []
+    - from_state: joined
+      on_input: pronounced
+      to_state: sealed
+      emits:
+      - lock_fold
+    - from_state: sealing
+      on_input: fold_complete
+      to_state: sealed
+      emits:
+      - lock_fold
+    - from_state: sealed
+      on_input: seal_timeout
+      to_state: dark
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 616
+      cache_read_tokens: 7515
+      cache_write_tokens: 3428
+      web_search_requests: 0
+- position: 6
+  statement: A Tenebrae projection that folds a filmed candle hearse one notch each time a real candle
+    on the hearse is snuffed, so that when the last candle is carried behind the altar the screen's two
+    outer half-flames join into one flame, because a fold-in trades many marks for one hidden image, and
+    that is what the rite itself does.
+  subject: A projected film for one Tenebrae office on the Wednesday of Holy Week in a parish church.
+    It is a one-minute loop of 16mm footage of a triangular candle hearse with fifteen flames, shot straight
+    on and laid out as a Jaffee fold-in. With the sheet open you see the whole lit hearse. When it is
+    folded, the centre band of candles tucks away and two cut half-flames at the outer edges meet into
+    a single whole flame.
+  behavior: 'The film is projected on a screen in the chancel, next to the real hearse. After each psalm,
+    the acolyte snuffs one real candle, as the rite prescribes. A photocell behind that candle sees it
+    go out, and the Pi folds the projected film one notch: the centre band creases inward and the outer
+    bands slide together. Each notch is a fourteenth of the way from open to A meeting B. When only the
+    last real candle is still burning, the film stands one notch from closed. When the acolyte carries
+    that candle behind the altar, its photocell goes dark and the film completes its fold. A meets B,
+    and the two half-flames become one flame, the only light in the nave. The strepitus, the loud noise
+    the rite makes in the dark, sets the joined flame guttering. When the real candle is brought back
+    and its photocell sees light, the projector cuts for good. Nothing is recorded, and the joined flame
+    is never shown again.'
+  rationale: 'The parent''s real weakness was that the room''s voice drove a target. The congregation
+    watched arrows and counted, and the Pi''s latency could be misread as their failure. Here the room
+    does nothing it doesn''t already do. The rite''s own discrete acts move the fold: a snuffed wick,
+    a candle carried away, a noise, a light returning. Nothing is judged, there is no stop window, and
+    a photocell edge has no latency worth noticing. The fold-in''s strange trade becomes the theology
+    of the office. The many lights are folded away, and the image they hid is the single flame, which
+    exists on screen only for as long as the real one is hidden. The screen keeps the light the church
+    has hidden, so the dark nave holds a picture of the absent candle and loses it the moment the candle
+    comes back. That is why it has to be live: the image is a placeholder for an object in the room, and
+    a recording would be a placeholder for nothing.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The fold exists only while the actual candles go out during this one office. The joined
+      flame is visible only during the minutes the real candle is hidden, and nothing is stored or replayed.
+  - card: mad-fold-in
+    interpretation: 'I use its mechanism: hide the middle band so the outer bands join into a new image.
+      It is grown into a fourteen-notch fold applied to every frame of a moving film, where each notch
+      is triggered by a different extinguished candle and the join is two half-flames becoming one.'
+  - card: liturgy
+    interpretation: 'Tenebrae''s order of service: a candle snuffed after each psalm, the last candle
+      hidden behind the altar, the strepitus, and the candle''s return. These are the only events that
+      move the machine.'
+  usage:
+    input_tokens: 10
+    output_tokens: 17333
+    cache_read_tokens: 14218
+    cache_write_tokens: 17310
+    web_search_requests: 0
+  lineage:
+    parent_position: 3
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: A Raspberry Pi 5 running this state machine and a GLSL fold shader over a looping 16mm-scanned
+      film, output to a projector. Fifteen phototransistors on small brass arms behind the hearse's candles
+      feed a comparator board, and a reading must drop below threshold for 2 s to count. The Pi derives
+      the count events. A chancel microphone feeds a peak detector. A one-shot key switch sits in the
+      sacristy. The filesystem is read-only and the only output is HDMI.
+    states:
+    - state_name: dark
+      meaning: Before the office. The screen is blank.
+    - state_name: lit
+      meaning: The film lies flat open beside the real hearse, and all fifteen candles burn in both.
+    - state_name: darkening
+      meaning: Psalms are being sung and candles snuffed. The film is partly folded, one notch per candle
+        out, and its centre band is sinking.
+    - state_name: last_light
+      meaning: Only the real top candle burns. The film stands one notch from closed, and the half-flames
+        almost touch.
+    - state_name: hidden
+      meaning: The real candle is behind the altar. The film is folded shut, and its joined flame is the
+        only light in the nave.
+    - state_name: shaken
+      meaning: The strepitus has sounded, and the joined flame gutters in the dark.
+    - state_name: ended
+      meaning: The real candle has returned. The projector is cut and the image is gone for good.
+    initial_state: dark
+    inputs:
+    - signal_name: office_begins
+      meaning: The sacristan turns the one-shot key switch as the office starts.
+    - signal_name: candle_out
+      meaning: 'Photocell board: one of the fourteen outer candle cells goes dark for 2 s, and it is not
+        the fourteenth to do so.'
+    - signal_name: last_one
+      meaning: 'Photocell board: the fourteenth outer candle cell goes dark, leaving only the top candle
+        lit. Fires instead of candle_out.'
+    - signal_name: candle_hidden
+      meaning: 'Photocell board: the top candle''s cell goes dark because the acolyte has carried it behind
+        the altar.'
+    - signal_name: strepitus
+      meaning: 'Chancel microphone: a peak above 95 dB SPL lasting at least 0.2 s, which is the rite''s
+        noise in the dark.'
+    - signal_name: candle_back
+      meaning: 'Photocell board: the top candle''s cell sees light again as the candle returns to the
+        hearse.'
+    outputs:
+    - signal_name: lamp_on
+      meaning: Starts the projector showing the film loop flat open, with all fifteen filmed flames.
+    - signal_name: fold_step
+      meaning: Advances the shader's fold by one fourteenth of the distance from open to A meeting B,
+        eased over 3 s.
+    - signal_name: join_fold
+      meaning: Completes the fold to A meeting B and locks it, so the two outer half-flames form one flame.
+    - signal_name: tremble
+      meaning: 'Sets the joined flame guttering: the shader jitters the fold seam by a few pixels for
+        the rest of the hiding.'
+    - signal_name: lamp_cut
+      meaning: Cuts the projector for good. No frame is stored.
+    transitions:
+    - from_state: dark
+      on_input: office_begins
+      to_state: lit
+      emits:
+      - lamp_on
+    - from_state: lit
+      on_input: candle_out
+      to_state: darkening
+      emits:
+      - fold_step
+    - from_state: darkening
+      on_input: candle_out
+      to_state: darkening
+      emits:
+      - fold_step
+    - from_state: darkening
+      on_input: last_one
+      to_state: last_light
+      emits:
+      - fold_step
+    - from_state: last_light
+      on_input: candle_hidden
+      to_state: hidden
+      emits:
+      - join_fold
+    - from_state: hidden
+      on_input: strepitus
+      to_state: shaken
+      emits:
+      - tremble
+    - from_state: hidden
+      on_input: candle_back
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: shaken
+      on_input: candle_back
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 911
+      cache_read_tokens: 7562
+      cache_write_tokens: 3770
+      web_search_requests: 0
+- position: 7
+  statement: A one-take projected Lullian volvelle for a Pals battalion's anniversary that turns its ring
+    of the dead only while the nave sings, and on each breath joins the name under the pointer to the
+    war diary's current minute, because the record holds minutes without names and the roll holds names
+    without minutes, and the dead outnumber the minutes.
+  subject: A projected live volvelle shown once in the nave of the parish that raised a Pals battalion,
+    on the anniversary of the battalion's worst day. It has two concentric rings. The outer ring holds
+    the roll of the men the battalion lost that day. The inner ring holds the war diary's minutes from
+    zero hour to the closing hour, with each minute's entry written in its own sector.
+  behavior: A Raspberry Pi steps the inner ring one sector each real minute, so the diary entry for this
+    minute, on this date, sits under the brass pointer. A bell marks each new minute as the call. The
+    congregation answers with 'Grant them eternal rest, O Lord, and let perpetual light shine upon them',
+    and while it sings, the outer ring of names turns, faster the fuller the sound. When the room breathes,
+    the ring stops dead. The name under the pointer is written into that minute's sector, leaves the outer
+    ring, and one bell tolls. The minute is then closed until the clock moves on. A minute the room leaves
+    unsung stays blank on the inner ring. Over the service the inner ring fills with names and the outer
+    ring shrinks. At the closing hour the lamp cuts, and the names still circling never get a minute.
+  rationale: 'The battalion''s dead mostly have no recorded time of death. The war diary has minutes but
+    no names, and the roll has names but no minutes. Llull''s wheel is a machine for joining two lists
+    by rotation. When the room''s breath picks the alignment, each man gets a minute of his day openly,
+    by an act of mourning, and nobody claims to know when he died. There is no target and nothing to get
+    right. The page listens, as the parent''s revision showed it should: it turns under song and halts
+    at breath, and no one can aim the wheel at a particular name, so nothing reads as a game. The stake
+    is a historical fact, not a penalty. There are more dead than there are diary minutes, so the closing
+    hour leaves men unpaired whatever the room does. The parent''s reverb-slope silence detector carries
+    over, so the stone tail does not keep the wheel turning, and so does its rule that the detector stays
+    deaf through the bell''s RT60 plus 2 s.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The inner ring is driven by the real clock through the diary's actual minutes on the
+      anniversary. Every pairing is made once, live, and stays; an unsung minute is gone for good, and
+      the closing hour ends the piece.
+  - card: lullian-wheels
+    interpretation: 'Its mechanism is concentric rings turned against each other so that a radius reads
+      a combination. I grow it in three ways: each ring has its own driver (the clock steps one, the voice
+      turns the other), a breath picks the alignment, and every combination used up removes a name from
+      one ring and fills a sector on the other, so the space of combinations shrinks.'
+  - card: liturgy
+    interpretation: 'Call and response from the Office of the Dead: the minute bell is the call, and the
+      congregation''s sung response is the only force that turns the ring of names.'
+  usage:
+    input_tokens: 10
+    output_tokens: 16686
+    cache_read_tokens: 14352
+    cache_write_tokens: 14992
+    web_search_requests: 0
+  lineage:
+    parent_position: 3
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: mad-fold-in
+  machine:
+    substrate: A Raspberry Pi with a real-time clock module runs this state machine and a software renderer
+      for the two-ring volvelle. It turns the outer ring at a rate proportional to sung band energy above
+      the silence floor. A reverb-slope voice detector runs on a chancel cardioid microphone aimed at
+      the pews, calibrated beforehand by a balloon pop in the empty nave. The Pi drives a video projector
+      and a bell sample through the church speakers.
+    states:
+    - state_name: dark
+      meaning: 'Before zero hour: screen dark, church quiet.'
+    - state_name: waiting
+      meaning: The current diary minute sits under the pointer, unclaimed, and the ring of names is still.
+        The volvelle waits for the room's response.
+    - state_name: turning
+      meaning: The room is singing, and the outer ring of names turns past the pointer, faster as the
+        sound fills out.
+    - state_name: sealed
+      meaning: The room has breathed, so a name is now written into this minute's sector and has left
+        the outer ring. The bell's tail is dying, the detector is deaf, and the minute is closed until
+        the clock moves on.
+    - state_name: ended
+      meaning: The lamp is cut. Names still on the outer ring never got a minute.
+    initial_state: dark
+    inputs:
+    - signal_name: zero_hour
+      meaning: The real-time clock reaches the war diary's recorded zero hour on the anniversary.
+    - signal_name: minute_tick
+      meaning: The real-time clock crosses into the next minute of the war diary.
+    - signal_name: voice_held
+      meaning: 'The microphone detector: 150 to 800 Hz band energy rises above the silence floor, or against
+        the measured reverb decay, for 0.3 s. The congregation is singing.'
+    - signal_name: voice_dropped
+      meaning: 'The microphone detector: band energy falls at or faster than the nave''s measured reverb
+        slope for 0.6 s. The congregation has breathed. The ring''s position is taken from 0.6 s earlier,
+        so the pairing lands where the voice actually stopped.'
+    - signal_name: roll_empty
+      meaning: Fires from the renderer when the last name has left the outer ring.
+    - signal_name: closing_hour
+      meaning: The real-time clock reaches the war diary's recorded closing hour.
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns the projector lamp on and shows the volvelle with the first diary minute under the
+        pointer.
+    - signal_name: advance_minute
+      meaning: Steps the inner ring one sector to the diary entry for the new minute, leaves an unclaimed
+        previous minute blank, strikes the soft minute bell as the call, and re-arms the voice detector.
+    - signal_name: turn_names
+      meaning: Starts the outer ring of names turning at a rate following the live sung band energy.
+    - signal_name: seal_pairing
+      meaning: Stops the outer ring and writes the name under the pointer, at its back-dated position,
+        into the current minute's sector. That name is removed from the outer ring for good.
+    - signal_name: toll
+      meaning: Strikes one deep bell and mutes the voice detector until the next minute_tick.
+    - signal_name: lamp_cut
+      meaning: Cuts the projector lamp for good.
+    transitions:
+    - from_state: dark
+      on_input: zero_hour
+      to_state: waiting
+      emits:
+      - lamp_on
+    - from_state: waiting
+      on_input: voice_held
+      to_state: turning
+      emits:
+      - turn_names
+    - from_state: waiting
+      on_input: minute_tick
+      to_state: waiting
+      emits:
+      - advance_minute
+    - from_state: turning
+      on_input: voice_dropped
+      to_state: sealed
+      emits:
+      - seal_pairing
+      - toll
+    - from_state: turning
+      on_input: minute_tick
+      to_state: turning
+      emits:
+      - advance_minute
+    - from_state: sealed
+      on_input: minute_tick
+      to_state: waiting
+      emits:
+      - advance_minute
+    - from_state: sealed
+      on_input: roll_empty
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: waiting
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: turning
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: sealed
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 503
+      cache_read_tokens: 7696
+      cache_write_tokens: 3496
+      web_search_requests: 0
+- position: 8
+  statement: A one-take, year-long projected fold-in of the Haweswater map that folds the reservoir away
+    as the live water level falls, scores a dated contour crease at every turn of the level, and joins
+    the shores into drowned Mardale Green only if drought really uncovers it, because the reservoir draws
+    its own map and no water year can be replayed.
+  subject: 'A one-take projected film that lasts one hydrological year, from 1 October to 30 September.
+    It is rear-projected on a screen in the village hall window at Bampton, the village nearest Haweswater,
+    the Lake District reservoir that drowned Mardale Green in 1935. The film is a single fold-in map card.
+    Open, it shows today''s Ordnance Survey sheet with Haweswater as a blue middle band, with Jaffee''s
+    A and B marks at the two shorelines. The outer bands carry interleaved strips of the 1898 County Series
+    1:2500 sheet of Mardale Green. Folded, the reservoir is hidden and those strips join into the village:
+    the church, the Dun Bull inn and the lanes.'
+  behavior: At the shore where the old Mardale road runs into the water, a vented pressure transducer
+    sits in a stilling tube and sends the reservoir level every 15 minutes to a Raspberry Pi in the hall.
+    The Pi renders the map as a 3D sheet whose fold follows the live level. The more the reservoir draws
+    down, the more the blue middle band creases inward and the further A slides toward B. When the level
+    is spilling at the brim, the sheet lies flat. Every time the level turns, from falling to rising or
+    rising to falling, the Pi scores a permanent crease across the map at the extreme level it reached.
+    The crease is labelled with that day's date, like a sounding, so through the year the reservoir draws
+    its own contour lines on the sheet. If the level drops below the height where Mardale's walls first
+    break the surface, taken from the 1930s survey levels, A meets B. The fold locks shut and the drowned
+    village reads whole, crossed by every contour the year has drawn. When the water climbs back over
+    the village, the sheet unlocks and scores one more crease, dated the day Mardale went under again.
+    Creases never heal. At midnight on 30 September the lamp cuts. In a wet year the village never appears,
+    and the year's only film is a map of near misses.
+  rationale: 'A fold-in hides one thing to show another, and a reservoir does exactly that with land.
+    Driving the fold from the real water level makes the trick literal: Mardale appears on the map only
+    when the drawdown actually brings it up, as it did in the droughts of 2018, 2022 and 2025. Nobody
+    performs and nothing is judged. That answers the parent''s rhythm-game objection at the root: the
+    only agent is the weather, and the only stake is the honest one. Some years the village comes back
+    and some years it doesn''t. The parent''s best discovery carries over. A crease is a record, not a
+    penalty, and here every crease is a true contour: a dated level the water reached and turned back
+    from. The scarred sheet becomes a real map of the year''s hydrology, laid over the village it drowned.
+    The parent''s latency objection disappears too. On a timescale of days, hysteresis and back-dating
+    each crease to the actual peak or trough mean the Pi''s delay never ends up drawn on the map. Real-time-only
+    is what gives the piece its weight. There is no archive, nothing is recorded, and a year can be neither
+    rehearsed nor redone.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The film runs once, live, through one water year. Only the current level drives it,
+      nothing is recorded, creases are the sole memory, and the lamp cuts at year end whether or not the
+      village ever appeared.
+  - card: mad-fold-in
+    interpretation: 'Its mechanism: folding so that A meets B hides the middle band and joins the outer
+      bands into a new image. I grow it so a live water level sets the fold depth, every reversal of the
+      level scores a dated crease, and the fold locks only when the real water drops past a surveyed height.'
+  - card: cartography
+    interpretation: 'Literal mapmaking: the card is an Ordnance Survey sheet whose outer bands hide the
+      1898 County Series survey of the drowned village, and each crease is a true contour line drawn by
+      the reservoir''s own turning levels.'
+  usage:
+    input_tokens: 10
+    output_tokens: 13027
+    cache_read_tokens: 20184
+    cache_write_tokens: 18811
+    web_search_requests: 0
+  lineage:
+    parent_position: 3
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: liturgy
+  machine:
+    substrate: A Raspberry Pi with a real-time clock and a LoRa receiver runs this state machine and a
+      3D page-fold renderer. While tracking, the renderer sets fold depth to (top water level minus current
+      level) divided by (top water level minus Mardale's emergence level), and it keeps a level history
+      so each crease can be back-dated to the true peak or trough. At the shore, an ESP32 LoRa node reads
+      a vented pressure transducer in a stilling tube every 15 minutes. Turn detection uses 5 cm hysteresis.
+      The Pi drives an LED projector behind a rear-projection screen in the hall window.
+    states:
+    - state_name: dark
+      meaning: 'Before the water year begins: the window is dark.'
+    - state_name: rising
+      meaning: The reservoir is refilling. The sheet relaxes toward open as the level climbs.
+    - state_name: falling
+      meaning: The reservoir is drawing down. The blue middle band creases inward and A slides toward
+        B as the level drops.
+    - state_name: brimming
+      meaning: The reservoir is at top water and spilling. The sheet lies flat with only today's map showing.
+    - state_name: emerged
+      meaning: The level is below Mardale's walls. A has met B, the fold is locked shut, and the drowned
+        village reads whole, crossed by every dated contour.
+    - state_name: ended
+      meaning: 'Midnight, 30 September: the lamp is cut and the year''s map is gone.'
+    initial_state: dark
+    inputs:
+    - signal_name: year_start
+      meaning: The real-time clock reaches 00:00 on 1 October, the start of the hydrological year.
+    - signal_name: level_falling
+      meaning: 'The shore pressure sensor: the level has dropped 5 cm below its latest peak.'
+    - signal_name: level_rising
+      meaning: 'The shore pressure sensor: the level has risen 5 cm above its latest trough.'
+    - signal_name: at_brim
+      meaning: 'The shore pressure sensor: the level has reached the dam''s top water level and is spilling.'
+    - signal_name: below_village
+      meaning: 'The shore pressure sensor: the level has fallen below the surveyed height where Mardale''s
+        walls break the surface.'
+    - signal_name: above_village
+      meaning: 'The shore pressure sensor: the level has risen back over that height and the village is
+        drowned again.'
+    - signal_name: year_end
+      meaning: The real-time clock reaches 24:00 on 30 September.
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns the projector on, showing the open map card.
+    - signal_name: track_level
+      meaning: Makes the renderer's fold depth follow the live water level.
+    - signal_name: score_contour
+      meaning: Draws a permanent crease across the sheet at the back-dated extreme level (or the emergence
+        line), labelled with that day's date.
+    - signal_name: lie_flat
+      meaning: Holds the sheet fully open while the reservoir spills, with every crease kept.
+    - signal_name: lock_fold
+      meaning: Locks the fold shut at A meeting B so the County Series strips join into Mardale Green.
+    - signal_name: lamp_cut
+      meaning: Cuts the projector for good.
+    transitions:
+    - from_state: dark
+      on_input: year_start
+      to_state: rising
+      emits:
+      - lamp_on
+      - track_level
+    - from_state: rising
+      on_input: level_falling
+      to_state: falling
+      emits:
+      - score_contour
+      - track_level
+    - from_state: rising
+      on_input: at_brim
+      to_state: brimming
+      emits:
+      - lie_flat
+    - from_state: falling
+      on_input: level_rising
+      to_state: rising
+      emits:
+      - score_contour
+      - track_level
+    - from_state: falling
+      on_input: below_village
+      to_state: emerged
+      emits:
+      - lock_fold
+    - from_state: brimming
+      on_input: level_falling
+      to_state: falling
+      emits:
+      - track_level
+    - from_state: emerged
+      on_input: above_village
+      to_state: rising
+      emits:
+      - score_contour
+      - track_level
+    - from_state: rising
+      on_input: year_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: falling
+      on_input: year_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: brimming
+      on_input: year_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: emerged
+      on_input: year_end
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 517
+      cache_read_tokens: 7912
+      cache_write_tokens: 3726
+      web_search_requests: 0
+- position: 10
+  statement: A Tenebrae sight-link that, at each extinguished candle, rolls a Kriegsspiel spotting die
+    against the hearse's measured light to show an overflow hall either the live choir or its own watchers,
+    because the umpire's darkness rule makes sight harder to win as the candles go out, and the hall learns
+    that rule by watching.
+  subject: 'A Tenebrae sight-link: two analog CCTV cameras, one on the choir and candle hearse and one
+    on the people in the parish hall next door, plus an analog video switch that sends one of them to
+    a projector in the hall. The church audio runs to the hall on a plain line the whole time. Nothing
+    in the chain stores a frame.'
+  behavior: In Holy Week the schola sings Tenebrae in the church. People who can't manage the church steps
+    sit in the hall and sing the responsories they hear over the audio line. After each psalm a candle
+    on the hearse is put out. A photocell at the hearse sees the light drop by one step, and that drop
+    is the umpire's turn. The box rolls a die against a threshold set by the current light band. While
+    the hearse is still well lit, sight of the choir is won on 3 to 6 and kept on 2 to 6. Once the photocell
+    reads the hearse as dim, sight is won only on a 6 and kept on 4 to 6. While sight is held, the hall's
+    screen shows the choir and candles live. When sight is lost, the screen switches to the hall's own
+    camera, so the watchers see themselves sitting in the dark, the way a Kriegsspiel player with no contact
+    sees only his own pieces. As the light falls, runs of sight get shorter and the hall sees itself more
+    often. When the last candle is carried behind the altar, the photocell reads nothing and the screen
+    goes black. When that candle is brought back, the light rises and the screen shows the choir camera's
+    view of the single flame, live, until the hall empties.
+  rationale: 'Real-time-only holds physically: composite video goes through a CD4066 switch to a projector,
+    and there is no frame store anywhere in the chain. The parent''s die failed because nothing the watchers
+    could perceive set its odds. Here something everyone can perceive sets them: the candlelight. The
+    hall watches it fall, and the photocell measures it. That is Kriegsspiel''s own visibility rule, where
+    darkness cuts spotting range, and it plays out inside the one liturgy built to put out light step
+    by step. Seeing yourselves when sight is lost turns fog of war into Tenebrae''s own subject: the companions
+    scatter and you are left with your own people in the dark. It needs no tower, optics or GPS. One person
+    can build it with two cameras, a cable run, a photocell and an Arduino.'
+  card_readings:
+  - card: real-time-only
+    interpretation: Analog video passes through a switch with no frame store to a projector, so the hall
+      can only ever see the present instant of the church or of itself.
+  - card: kriegsspiel
+    interpretation: 'The umpire''s spotting roll: its threshold depends on visibility, sight is hard to
+      win and easy to keep, and a player without contact sees only his own pieces.'
+  - card: liturgy
+    interpretation: 'Tenebrae: one candle put out per psalm, the last one hidden and then brought back,
+      and the hall singing the responsories back.'
+  usage:
+    input_tokens: 12
+    output_tokens: 20404
+    cache_read_tokens: 22731
+    cache_write_tokens: 17636
+    web_search_requests: 0
+  lineage:
+    parent_position: 5
+    mutation_kind: reworking
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: An Arduino Nano with a photocell at the candle hearse and a hardware noise source for the
+      die. It drives a CD4066 analog switch that selects the church camera, the hall camera or black.
+      It detects step-drops in light as candle-outs, rolls the die against the threshold for the current
+      state, and classifies the light level into lit, dim, none and returned.
+    states:
+    - state_name: seen_lit
+      meaning: 'The hearse is well lit and sight is held: the hall sees the choir and candles live'
+    - state_name: unseen_lit
+      meaning: 'The hearse is well lit and sight is lost: the hall sees itself live, and sight is won
+        back on 3 to 6'
+    - state_name: seen_dim
+      meaning: 'The hearse is dim and sight is held: the choir is on screen, and sight is kept only on
+        4 to 6'
+    - state_name: unseen_dim
+      meaning: 'The hearse is dim and sight is lost: the hall sees itself, and sight is won back only
+        on a 6'
+    - state_name: dark
+      meaning: The last candle is hidden and the screen is black
+    - state_name: returned
+      meaning: The hidden candle is back and the screen shows the single flame live until the end
+    initial_state: seen_lit
+    inputs:
+    - signal_name: candle_sighted
+      meaning: The photocell registers one candle going out and the noise die meets the threshold for
+        the current state
+    - signal_name: candle_unsighted
+      meaning: The photocell registers one candle going out and the noise die misses the threshold for
+        the current state
+    - signal_name: light_dim
+      meaning: The photocell's light level crosses down into the dim band
+    - signal_name: light_none
+      meaning: 'The photocell reads no light: the last candle has been taken behind the altar'
+    - signal_name: light_return
+      meaning: 'The photocell''s light level rises again: the hidden candle has been brought back'
+    outputs:
+    - signal_name: show_church
+      meaning: Switches the projector to the church camera on the choir and hearse
+    - signal_name: show_hall
+      meaning: Switches the projector to the hall camera on the watchers themselves
+    - signal_name: show_black
+      meaning: Switches the projector input to black
+    transitions:
+    - from_state: seen_lit
+      on_input: candle_sighted
+      to_state: seen_lit
+      emits: []
+    - from_state: seen_lit
+      on_input: candle_unsighted
+      to_state: unseen_lit
+      emits:
+      - show_hall
+    - from_state: unseen_lit
+      on_input: candle_sighted
+      to_state: seen_lit
+      emits:
+      - show_church
+    - from_state: unseen_lit
+      on_input: candle_unsighted
+      to_state: unseen_lit
+      emits: []
+    - from_state: seen_lit
+      on_input: light_dim
+      to_state: seen_dim
+      emits: []
+    - from_state: unseen_lit
+      on_input: light_dim
+      to_state: unseen_dim
+      emits: []
+    - from_state: seen_dim
+      on_input: candle_sighted
+      to_state: seen_dim
+      emits: []
+    - from_state: seen_dim
+      on_input: candle_unsighted
+      to_state: unseen_dim
+      emits:
+      - show_hall
+    - from_state: unseen_dim
+      on_input: candle_sighted
+      to_state: seen_dim
+      emits:
+      - show_church
+    - from_state: unseen_dim
+      on_input: candle_unsighted
+      to_state: unseen_dim
+      emits: []
+    - from_state: seen_dim
+      on_input: light_none
+      to_state: dark
+      emits:
+      - show_black
+    - from_state: unseen_dim
+      on_input: light_none
+      to_state: dark
+      emits:
+      - show_black
+    - from_state: dark
+      on_input: light_return
+      to_state: returned
+      emits:
+      - show_church
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 459
+      cache_read_tokens: 7352
+      cache_write_tokens: 3108
+      web_search_requests: 0
+- position: 11
+  statement: A Rogationtide tower camera obscura that winds graded screentone film across its live table
+    image, one dot-density step denser each time the stay-behinds miss a Litany response and one step
+    clearer each time they sing it, because silence then visibly turns the walking parish into printed
+    halftone, and a lost stretch of unrecordable lens-light never comes back.
+  subject: 'A Rogationtide tower lens room with a tint roll: a church-tower camera obscura whose live
+    image of the procession falls on a flat white table, with a long strip of printed screentone film
+    (clear, then 20%, 45% and 70% dot tints) wound across the table surface between two motorised rollers,
+    so the film lies in the image plane like Zip-A-Tone laid over a drawing.'
+  behavior: On Rogation Sunday the procession walks the parish bounds singing the Litany. A GPS unit on
+    the processional cross sends a fix over LoRa every couple of seconds, and the tower mirror turns continuously
+    to follow it, so the people who stayed behind see the cross and walkers moving live across the table.
+    The cantor presses a thumb button on the closing words of each petition. The tower shutter blinks
+    once, and that dark beat is the room's call. The stay-behinds then have four seconds to sing the response
+    ("We beseech thee to hear us, good Lord"), and a mic in the quiet room listens. If they answer, the
+    rollers wind the tint strip one step toward clear. If they stay silent, the rollers wind it one step
+    denser. Each step lays a heavier dot screen over the living fields, until the procession reads like
+    a printed comic panel and the walkers break up into halftone dots. Singing again winds the strip back,
+    one step per answered petition, so the picture clears again. When the cross enters the lychgate, the
+    shutter closes for good, and soon after the procession comes in at the door.
+  rationale: 'Screentone is the mark of reproduction: it is how a printed page fakes the grey of distance
+    and shadow. Lay it over pure lens-light and the room watches the live parish turn into print. Silence
+    doesn''t darken the picture. It turns the picture into a copy, and that is the one thing a camera
+    obscura can never truly be. In the Litany the people''s response is part of the prayer, not an extra.
+    Here the stay-behinds'' answer has a cost and a reward they can see, petition by petition. The image
+    can''t be buffered, so any stretch of bounds passed under heavy tint is lost to them. They keep the
+    bounds by keeping the responses. Stepping one notch at a time makes the tint easy to read: you can
+    see how many answers the room owes, and that fixes the parent''s problem, where the watchers could
+    not feel any rule behind the chance element.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The picture is only light focused on a table, so it can't be buffered or replayed.
+      Any stretch of bounds the room sees through heavy tint is gone for good.
+  - card: screentone
+    interpretation: 'The real Zip-A-Tone mechanism: transparent film printed with dot tints of fixed densities,
+      laid directly over an image to add mechanical tone. Here it is a motorised strip of graded tints
+      lying in the image plane, and the room''s singing chooses which way it steps.'
+  - card: liturgy
+    interpretation: The Rogation Litany's call and response. The cantor's thumb button blinks the shutter
+      as the call, and the stay-behinds' sung response, heard by the room mic, is what moves the tint.
+  usage:
+    input_tokens: 8
+    output_tokens: 6303
+    cache_read_tokens: 11061
+    cache_write_tokens: 9211
+    web_search_requests: 0
+  lineage:
+    parent_position: 5
+    mutation_kind: card_swap
+    swapped_axis: historical-artifact
+    replaced_card: kriegsspiel
+  machine:
+    substrate: An ESP32 in the tower. Over LoRa it receives GPS fixes, a lychgate geofence event and the
+      cantor's thumb-button presses from an ESP32 unit on the processional cross, and between fixes it
+      turns the head-mirror steppers to the cross's computed bearing. The same ESP32 drives a servo shutter
+      over the lens and a pair of stepper rollers that wind a 1.1 m wide acetate strip, printed in panels
+      of clear, 20%, 45% and 70% dot tint, across the flat white table to registered positions. A small
+      electret mic with an envelope detector in the tower room is sampled for four seconds after each
+      shutter blink. Sustained voice energy above a threshold yields response_heard, and anything less
+      yields response_silent.
+    states:
+    - state_name: clear
+      meaning: 'The clear panel lies on the table: pure live lens-light, with the cross and walkers sharp
+        in the fields'
+    - state_name: tint_light
+      meaning: 'The 20% dot panel lies over the image: the fields go grey and a fine screen sits over
+        the walkers'
+    - state_name: tint_heavy
+      meaning: 'The 45% dot panel: the procession reads like a printed comic panel and the figures start
+        to break into dots'
+    - state_name: tint_dense
+      meaning: 'The 70% dot panel: only the moving mass of the procession and the glint of the cross get
+        through the screen'
+    - state_name: ended
+      meaning: The cross has entered the lychgate, the shutter is closed for good, and the room waits
+        for the door
+    initial_state: clear
+    inputs:
+    - signal_name: petition_end
+      meaning: The cantor presses the thumb button on the cross unit at the closing words of a petition,
+        sent over LoRa
+    - signal_name: response_heard
+      meaning: 'The room mic''s envelope stays above the voice threshold during the four-second window
+        after a shutter blink: the stay-behinds sang the response'
+    - signal_name: response_silent
+      meaning: 'The room mic''s envelope does not stay above the threshold during the four-second window
+        after a blink: the response was missed'
+    - signal_name: enter_gate
+      meaning: The cross unit's GPS enters the churchyard lychgate geofence
+    outputs:
+    - signal_name: shutter_blink
+      meaning: 'Closes the lens shutter for one second and reopens it: the call, and the start of the
+        listening window'
+    - signal_name: wind_clear
+      meaning: Rollers wind the strip so the clear panel lies over the table
+    - signal_name: wind_light
+      meaning: Rollers wind the strip so the 20% dot panel lies over the table
+    - signal_name: wind_heavy
+      meaning: Rollers wind the strip so the 45% dot panel lies over the table
+    - signal_name: wind_dense
+      meaning: Rollers wind the strip so the 70% dot panel lies over the table
+    - signal_name: shutter_close
+      meaning: Closes the lens shutter for good, darkening the table
+    transitions:
+    - from_state: clear
+      on_input: petition_end
+      to_state: clear
+      emits:
+      - shutter_blink
+    - from_state: tint_light
+      on_input: petition_end
+      to_state: tint_light
+      emits:
+      - shutter_blink
+    - from_state: tint_heavy
+      on_input: petition_end
+      to_state: tint_heavy
+      emits:
+      - shutter_blink
+    - from_state: tint_dense
+      on_input: petition_end
+      to_state: tint_dense
+      emits:
+      - shutter_blink
+    - from_state: clear
+      on_input: response_heard
+      to_state: clear
+      emits: []
+    - from_state: tint_light
+      on_input: response_heard
+      to_state: clear
+      emits:
+      - wind_clear
+    - from_state: tint_heavy
+      on_input: response_heard
+      to_state: tint_light
+      emits:
+      - wind_light
+    - from_state: tint_dense
+      on_input: response_heard
+      to_state: tint_heavy
+      emits:
+      - wind_heavy
+    - from_state: clear
+      on_input: response_silent
+      to_state: tint_light
+      emits:
+      - wind_light
+    - from_state: tint_light
+      on_input: response_silent
+      to_state: tint_heavy
+      emits:
+      - wind_heavy
+    - from_state: tint_heavy
+      on_input: response_silent
+      to_state: tint_dense
+      emits:
+      - wind_dense
+    - from_state: tint_dense
+      on_input: response_silent
+      to_state: tint_dense
+      emits: []
+    - from_state: clear
+      on_input: enter_gate
+      to_state: ended
+      emits:
+      - shutter_close
+    - from_state: tint_light
+      on_input: enter_gate
+      to_state: ended
+      emits:
+      - shutter_close
+    - from_state: tint_heavy
+      on_input: enter_gate
+      to_state: ended
+      emits:
+      - shutter_close
+    - from_state: tint_dense
+      on_input: enter_gate
+      to_state: ended
+      emits:
+      - shutter_close
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 357
+      cache_read_tokens: 7733
+      cache_write_tokens: 3387
+      web_search_requests: 0
+- position: 12
+  statement: 'A hilltop camera obscura that tracks the day''s incoming showers by Kriegsspiel umpiring:
+    every five-minute radar frame it rolls a die, and the result either shows the true rain shaft or leaves
+    the mirror on the watchers'' own dead-reckoned forecast, because forecast error then becomes something
+    you watch arrive or fail to arrive, live and unrecordable.'
+  subject: 'A shower-watching camera obscura: a darkened rooftop room or hut on high ground. A motorised
+    pan-tilt mirror and long-focus lens throw a live image of the sky and land on a white table, for a
+    handful of people sitting through a showery afternoon.'
+  behavior: 'Most of the time the table shows the upwind horizon. When the public radar composite reports
+    a shower cell within range, the umpire gives one first report, and the mirror parks on that position.
+    From then on, each new radar frame (every five minutes) is a turn. The shutter blinks once to mark
+    it, and the tower rolls a spotting die.
+
+
+    While seeking, the mirror doesn''t get the truth. It steps to a dead-reckoned estimate: the last sighting
+    moved forward by its last known speed and heading. Each turn the frame jumps a step along the guessed
+    track. Sometimes a grey rain shaft is sitting in that frame, and the forecast held. Sometimes the
+    frame shows empty bright sky, because the cell turned, grew or died. Contact is won only on a 5 or
+    6. Once won, the mirror follows the cell''s real radar centroid, interpolated between frames, so the
+    table pans slowly with a moving curtain of rain. Contact holds on 2 to 6 and is lost on a 1, and the
+    mirror goes back to guessing from where the shower was last seen.
+
+
+    Some stretches of the track can''t be seen from the tower: below its horizon, or behind the ridge
+    where the rain shaft''s base is hidden. There the mirror waits on the notch where the track comes
+    back into view. If the shower rains out on radar, the engagement ends and the mirror returns to the
+    upwind horizon. If it reaches the hut, a rain plate on the roof closes the shutter. The table goes
+    dark and the watchers hear the shower they have been following arrive on the roof. When the roof dries,
+    the lens opens on the horizon again, ready for the next cell.'
+  rationale: 'Short-range forecasting (nowcasting) works the way a Kriegsspiel player does. You extrapolate
+    from a last observation, keep your estimate until fresh contact corrects it, and lose sight to terrain.
+    The umpire''s job is to hold the true map, here the radar, and ration it. Putting that rationing between
+    the radar and the mirror means the watchers spend most of the afternoon looking at a forecast rather
+    than a fact. Contact is hard to win and easy to keep, which gives long panning runs of truth and long
+    stretches of stepping guesses, so the two kinds of picture can be told apart. The moment contact is
+    won again, the mirror swings from the guessed frame to the real shower, and that swing is the forecast
+    error, drawn in light across the table. Because the image is pure optics, with only steering numbers
+    coming from the radar, the afternoon can''t be replayed. The ending is physical too: the forecast
+    is settled by rain on the roof above the people who were tracking it.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The picture is a camera obscura image, light focused on a table, so only the present
+      sky can be shown. Radar data steers the mirror but is never displayed or stored.
+  - card: kriegsspiel
+    interpretation: The umpire's mechanism. It holds the true map (radar), plays in fixed time turns (radar
+      frames), rolls a spotting die against sticky thresholds and imposes dead ground. When contact is
+      lost, the player's dead-reckoned estimate replaces the truth.
+  - card: weather-forecasting
+    interpretation: 'Nowcasting of a shower cell: track it on radar and extrapolate its last position
+      by its motion vector. The test is whether rain reaches the forecast point, here the roof.'
+  usage:
+    input_tokens: 10
+    output_tokens: 10947
+    cache_read_tokens: 20588
+    cache_write_tokens: 16762
+    web_search_requests: 0
+  lineage:
+    parent_position: 5
+    mutation_kind: card_swap
+    swapped_axis: domain
+    replaced_card: liturgy
+  machine:
+    substrate: 'A Raspberry Pi in the hut. It fetches the open national radar composite every five minutes,
+      runs a simple cell tracker (centroid plus motion vector), holds a viewshed map of the hut''s horizon
+      and a last-sighting dead-reckoning estimate, and rolls a die from a hardware noise source. Its thresholds
+      depend on the state: 5-6 to win contact, 2-6 to hold it. It drives pan-tilt steppers on the head
+      mirror and a servo shutter over the lens, and reads a conductive rain plate on the roof.'
+    states:
+    - state_name: idle
+      meaning: No shower engaged. The table shows a still, live view of the upwind horizon
+    - state_name: seeking
+      meaning: No contact. The mirror sits on the dead-reckoned estimate of the shower's position and
+        steps forward each turn, showing either the shower where it was guessed to be or empty sky
+    - state_name: in_contact
+      meaning: Contact held. The mirror follows the real radar centroid and the table pans with the moving
+        rain shaft
+    - state_name: dead_ground
+      meaning: The shower is on a stretch the hut cannot see. The mirror waits on the notch where its
+        track comes back into view
+    - state_name: overhead
+      meaning: The shower has reached the hut. The shutter is closed and the watchers hear rain on the
+        roof
+    initial_state: idle
+    inputs:
+    - signal_name: cell_in_range
+      meaning: The radar tracker finds a shower cell inside the engagement radius moving toward the hut,
+        and gives a first report of its position and motion
+    - signal_name: frame_contact
+      meaning: 'A new radar frame arrives (every five minutes) and the noise die makes contact: 5-6 while
+        seeking, 2-6 while in contact'
+    - signal_name: frame_no_contact
+      meaning: A new radar frame arrives and the noise die fails to win or hold contact
+    - signal_name: cell_hidden
+      meaning: The tracked cell's radar position enters a stretch the viewshed map marks as hidden from
+        the hut
+    - signal_name: cell_visible
+      meaning: The tracked cell's radar position comes back into the hut's line of sight
+    - signal_name: cell_dissipated
+      meaning: 'The tracked cell''s radar echo falls below the rain threshold: the shower has rained out'
+    - signal_name: rain_on_roof
+      meaning: The conductive rain plate on the roof goes wet
+    - signal_name: roof_dry
+      meaning: The rain plate has stayed dry for ten minutes
+    outputs:
+    - signal_name: park_upwind
+      meaning: Parks the mirror on the upwind horizon and holds it there
+    - signal_name: park_reckoned
+      meaning: Moves the mirror to the last sighting moved forward by its last known speed and heading
+        to the current time, then holds it there until the next turn
+    - signal_name: track_cell
+      meaning: Has the mirror follow the cell's real radar centroid, interpolated between frames, so the
+        image pans with the shower
+    - signal_name: park_reentry
+      meaning: Parks the mirror on the point where the cell's track leaves the current hidden stretch
+    - signal_name: shutter_blink
+      meaning: Closes the lens shutter for one second and reopens it, marking a turn
+    - signal_name: shutter_close
+      meaning: Closes the lens shutter, darkening the table
+    - signal_name: shutter_open
+      meaning: Opens the lens shutter
+    transitions:
+    - from_state: idle
+      on_input: cell_in_range
+      to_state: seeking
+      emits:
+      - park_reckoned
+    - from_state: seeking
+      on_input: frame_contact
+      to_state: in_contact
+      emits:
+      - shutter_blink
+      - track_cell
+    - from_state: seeking
+      on_input: frame_no_contact
+      to_state: seeking
+      emits:
+      - shutter_blink
+      - park_reckoned
+    - from_state: in_contact
+      on_input: frame_contact
+      to_state: in_contact
+      emits:
+      - shutter_blink
+    - from_state: in_contact
+      on_input: frame_no_contact
+      to_state: seeking
+      emits:
+      - shutter_blink
+      - park_reckoned
+    - from_state: seeking
+      on_input: cell_hidden
+      to_state: dead_ground
+      emits:
+      - park_reentry
+    - from_state: in_contact
+      on_input: cell_hidden
+      to_state: dead_ground
+      emits:
+      - park_reentry
+    - from_state: dead_ground
+      on_input: frame_contact
+      to_state: dead_ground
+      emits:
+      - shutter_blink
+    - from_state: dead_ground
+      on_input: frame_no_contact
+      to_state: dead_ground
+      emits:
+      - shutter_blink
+    - from_state: dead_ground
+      on_input: cell_visible
+      to_state: in_contact
+      emits:
+      - track_cell
+    - from_state: seeking
+      on_input: cell_dissipated
+      to_state: idle
+      emits:
+      - park_upwind
+    - from_state: in_contact
+      on_input: cell_dissipated
+      to_state: idle
+      emits:
+      - park_upwind
+    - from_state: dead_ground
+      on_input: cell_dissipated
+      to_state: idle
+      emits:
+      - park_upwind
+    - from_state: seeking
+      on_input: rain_on_roof
+      to_state: overhead
+      emits:
+      - shutter_close
+    - from_state: in_contact
+      on_input: rain_on_roof
+      to_state: overhead
+      emits:
+      - shutter_close
+    - from_state: dead_ground
+      on_input: rain_on_roof
+      to_state: overhead
+      emits:
+      - shutter_close
+    - from_state: overhead
+      on_input: roof_dry
+      to_state: idle
+      emits:
+      - park_upwind
+      - shutter_open
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 702
+      cache_read_tokens: 8127
+      cache_write_tokens: 4126
+      web_search_requests: 0
+- position: 13
+  statement: A one-dawn, unrecorded hedgerow cinema whose 11-second film strips of the parish's lost breeding
+    birds run only while surviving birds sing in the lost bird's pitch band, and spring back between songs,
+    because one song can never finish a strip, so the lost birds surface only where the remaining chorus
+    is dense enough to answer itself before the shot sinks.
+  subject: 'A one-dawn, unrecorded hedgerow cinema: a sheet strung across a hedgerow gap on a farm''s
+    west side, with a roll of archival shots of the species that bred in that 10 km atlas square in 1968–72
+    and are now gone. Each species has one 11-second strip, and the strips are filed on three tracks by
+    song pitch.'
+  behavior: At civil twilight a Raspberry Pi turns the projector lamp on and shows white. The first song
+    from the hedge in any band picks that band's track and loads the next shot waiting there. A wood pigeon's
+    coo calls up a dove shot, and a wren calls up a high-track shot. While birds keep singing in that
+    band, the strip runs at 24 fps and the lost bird appears out of white. When 1.5 s pass with no syllable
+    in the band, the strip rewinds at 36 fps and the shot fades back to white. A blackbird phrase or robin
+    song lasts 2 to 4 seconds, so one song leaves the shot well short of the end. If another song in the
+    same band starts before the strip gets home, the strip catches and runs on. That song can come from
+    a neighbouring territory answering, which is countersinging. Only a chain of answered songs carries
+    a strip to frame 264. There an intertitle shows the species' name and the last year it bred in the
+    square, held for 8 s while the detector ignores everything. The shot is then retired and the screen
+    goes white again. A strip that sinks all the way home goes back to the front of its track, and the
+    next song in any band can take the screen. At the computed sunrise the lamp cuts, and the shots never
+    reached are never shown. The morning light has been washing out the sheet anyway.
+  rationale: 'Dawn chorus density is how ornithologists census territories: more singers means songs overlap
+    and answer sooner. Using the Mellotron''s finite strip, longer than one note, turns that census into
+    the projector''s motor. A thin chorus leaves gaps longer than the 2-to-3-second catch window, so the
+    strips sink. A dense one hands each strip from bird to bird until it is fixed. So how many lost species
+    are seen before sunrise depends on how many singers that hedge still has, and the habitat loss that
+    removed those species is the same loss that keeps them off the screen. The parent''s acoustic problem
+    goes away outdoors: there is no stone reverb, and the 1.5 s gap rule fits real song bouts. The parent''s
+    legibility problem goes too, because birds don''t need to learn anything. The tracks tie each survivor
+    to its own pitch range, so doves raise the turtle dove and wrens raise the warblers and buntings,
+    and a band that has gone quiet leaves its own track unseen. The piece is real-time because the chorus
+    happens once, at that hour, and sunrise ends it whether or not the roll is finished.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The piece runs once, live, from civil twilight to computed sunrise on one morning.
+      Nothing is recorded or replayed, and shots not reached when the lamp cuts are never shown.
+  - card: mellotron
+    interpretation: 'Its mechanism: a finite strip runs while the key is held, springs back on release
+      and can be caught mid-return, and the M400''s head shifts across three parallel tracks. I grow it
+      so that the band of the opening song, not a fixed selector, picks the track, and each finished strip
+      is retired from it.'
+  - card: ornithology
+    interpretation: 'Real dawn-chorus behaviour supplies the keys: song bouts with gaps, countersinging
+      between neighbouring territories, and song pitch bands. The atlas records of lost breeding species
+      supply the roll.'
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 4
+    mutation_kind: carried
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: A Raspberry Pi 4 with a real-time clock and GPS for twilight and sunrise times. It runs
+      a software model of the tape strip (a 264-frame counter that runs at 24 fps or rewinds at 36 fps)
+      for each shot, and keeps three track queues. A song detector works on an omni microphone in a fur
+      windshield, high-passed at 300 Hz. It splits the sound into three bands (300–1000 Hz, 1–3 kHz, 3–8
+      kHz) and watches each for syllable onsets above that band's own noise floor. The Pi drives a battery-powered
+      projector.
+    states:
+    - state_name: dark
+      meaning: 'Before civil twilight: the sheet is dark and the birds have not started.'
+    - state_name: open
+      meaning: The sheet is white with no track selected. The next song in any band with shots left picks
+        the track.
+    - state_name: running
+      meaning: Birds are singing in the loaded shot's band, and the shot is developing frame by frame.
+    - state_name: sinking
+      meaning: The band has been silent for 1.5 s and the strip is rewinding. Another song in the same
+        band can still catch it.
+    - state_name: fixed
+      meaning: The shot is complete. The intertitle holds and the detector ignores input.
+    - state_name: ended
+      meaning: 'Sunrise or the end of the roll: the lamp is cut and any shots not reached are never shown.'
+    initial_state: dark
+    inputs:
+    - signal_name: civil_twilight
+      meaning: The clock reaches civil twilight for the site's coordinates on that date.
+    - signal_name: song_low
+      meaning: 'Detector: a song onset in 300–1000 Hz (wood pigeon, collared dove). Fires only if the
+        low track still has shots.'
+    - signal_name: song_mid
+      meaning: 'Detector: a song onset in 1–3 kHz (blackbird, song thrush). Fires only if the mid track
+        still has shots.'
+    - signal_name: song_high
+      meaning: 'Detector: a song onset in 3–8 kHz (wren, robin, dunnock). Fires only if the high track
+        still has shots.'
+    - signal_name: track_song
+      meaning: 'Detector: a syllable onset in the band of the strip now loaded, from any bird.'
+    - signal_name: track_silence
+      meaning: 'Detector: 1.5 s with no syllable onset in the loaded strip''s band, longer than the gaps
+        inside a song.'
+    - signal_name: strip_end
+      meaning: 'The frame counter reaches frame 264: the shot is complete.'
+    - signal_name: strip_home
+      meaning: 'The rewinding counter reaches frame 0: the sheet is white.'
+    - signal_name: dwell_done
+      meaning: An 8 s timer after the intertitle. Fires only if any track still has shots.
+    - signal_name: roll_end
+      meaning: Fires instead of dwell_done when the shot just completed was the last on all three tracks.
+    - signal_name: sunrise
+      meaning: The clock reaches computed sunrise for the site.
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns the projector lamp on, showing white.
+    - signal_name: load_low_strip
+      meaning: Loads the shot at the front of the low track at frame 0.
+    - signal_name: load_mid_strip
+      meaning: Loads the shot at the front of the mid track at frame 0.
+    - signal_name: load_high_strip
+      meaning: Loads the shot at the front of the high track at frame 0.
+    - signal_name: run_forward
+      meaning: Advances the strip at 24 fps, so the lost bird comes up out of white.
+    - signal_name: run_back
+      meaning: Rewinds the strip at 36 fps, so the shot fades back to white.
+    - signal_name: stop_strip
+      meaning: Holds the strip on its current frame.
+    - signal_name: show_title
+      meaning: Shows an intertitle with the species' name and the last year it bred in the square, and
+        makes the detector ignore all input.
+    - signal_name: retire_strip
+      meaning: Removes the completed shot from its track, shows white and re-arms the detector.
+    - signal_name: clear_card
+      meaning: Puts the shot that sank home back at the front of its track, shows white and re-arms all
+        three bands.
+    - signal_name: lamp_cut
+      meaning: Cuts the projector lamp for good.
+    transitions:
+    - from_state: dark
+      on_input: civil_twilight
+      to_state: open
+      emits:
+      - lamp_on
+    - from_state: open
+      on_input: song_low
+      to_state: running
+      emits:
+      - load_low_strip
+      - run_forward
+    - from_state: open
+      on_input: song_mid
+      to_state: running
+      emits:
+      - load_mid_strip
+      - run_forward
+    - from_state: open
+      on_input: song_high
+      to_state: running
+      emits:
+      - load_high_strip
+      - run_forward
+    - from_state: running
+      on_input: track_silence
+      to_state: sinking
+      emits:
+      - run_back
+    - from_state: running
+      on_input: strip_end
+      to_state: fixed
+      emits:
+      - stop_strip
+      - show_title
+    - from_state: sinking
+      on_input: track_song
+      to_state: running
+      emits:
+      - run_forward
+    - from_state: sinking
+      on_input: strip_home
+      to_state: open
+      emits:
+      - stop_strip
+      - clear_card
+    - from_state: fixed
+      on_input: dwell_done
+      to_state: open
+      emits:
+      - retire_strip
+    - from_state: fixed
+      on_input: roll_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: open
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: running
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - stop_strip
+      - lamp_cut
+    - from_state: sinking
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - stop_strip
+      - lamp_cut
+    - from_state: fixed
+      on_input: sunrise
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 437
+      cache_read_tokens: 8174
+      cache_write_tokens: 3908
+      web_search_requests: 0
+- position: 14
+  statement: A one-take nave requiem of projected fold-in cards, where the congregation's sung 'let perpetual
+    light shine upon them' folds each war-diary entry until its outer bands join into a dead Pal's name,
+    because the printed A and B marks show the room exactly where to stop singing, and every miss leaves
+    a permanent crease.
+  subject: A one-take projected fold-in requiem, shown once in the nave of the parish that raised a Pals
+    battalion, on the anniversary of the battalion's worst day. Each card is one man the battalion lost
+    that day. Open, the card shows the war diary's entry for that minute, with two bands of broken strokes
+    on either side. Folded, the diary line is hidden and the strokes join into his name.
+  behavior: 'A Raspberry Pi runs from the war diary''s zero hour to its closing hour. It projects one
+    open fold-in card at a time, with Al Jaffee''s printed fold marks: an A arrow at one edge of the diary
+    line and a B arrow at the other. When the congregation starts singing ''Grant them eternal rest, O
+    Lord, and let perpetual light shine upon them'', the page starts folding at a fixed rate. It is drawn
+    as a 3D paper fold: the middle band creases inward and the outer bands slide toward each other. The
+    fold runs only while the room sings. Each man''s diary line is a different width, so his fold needs
+    somewhere between 5 and 10 seconds of singing. The room has to watch A close on B and pace the response
+    so that the text ends exactly as the marks meet, within a window of 0.8 s of fold travel. If the room
+    ends on the marks, the half-letters lock into a clean name and one bell tolls through the speakers.
+    The detector stays deaf until the bell''s tail has died, then the next card loads. If the room falls
+    silent early, a sliver of diary text stays wedged in the name. If it is still singing after the window,
+    the right band slides over and covers half the letters. Either miss stops the fold, scores a crease
+    line across that card, and lets the page fall open again. A creased card stays creased for the rest
+    of the night, because the paper remembers. At the closing hour the lamp cuts, even mid-fold, and any
+    man not yet reached is never shown.'
+  rationale: 'A fold-in shows its own target. The A and B arrows tell the reader exactly where the paper
+    has to meet, and a misfold is obvious at a glance. That fixes the parent''s legibility problem without
+    anyone explaining anything. The room can see the gap closing and see itself undershoot or overshoot.
+    In the trade the image makes, the official record is folded away so that the man can appear, and only
+    the room''s voice can make the fold. Hitting a moving mark together is a skill the congregation actually
+    gains over the night. Card widths differ, so no fixed habit works. The image leads and the room answers,
+    and every miss leaves a permanent crease on that man''s card. What carries over from the parent''s
+    debate: silence is still detected by the nave''s measured reverb decay slope, so a stone tail is not
+    read as singing. The bell is still gated out by a dwell of RT60 plus 2 s. The fold runs 0.6 s behind
+    the microphone, so each verdict is based on what the room actually did, not on detector lag. How quickly
+    the room learns to land on the mark decides how many men are reached before the real closing hour,
+    so the unreached men belong to that room''s performance.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The piece runs once, live, from the diary's zero hour to its closing hour. Misfold
+      creases can never be undone, nothing is recorded, and names the lamp cut doesn't reach are never
+      shown.
+  - card: mad-fold-in
+    interpretation: 'Its mechanism: folding the page so that mark A meets mark B hides the middle band
+      and joins the two outer bands into a new image. I grow it in two ways: the fold is driven by a voice
+      and has to stop inside a window around A meeting B, and an undershoot or overshoot scores a lasting
+      crease.'
+  - card: liturgy
+    interpretation: The Office of the Dead response, sung in answer to each open card. Its duration is
+      the fold, and the room has to pace the text so that it ends on the marks.
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 3
+    mutation_kind: carried
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: A Raspberry Pi with a real-time clock module. It runs this state machine, a software 3D
+      page-fold renderer whose fold position advances at a fixed rate while the voice gate is open, and
+      a reverb-slope voice detector on a chancel cardioid microphone aimed at the pews. The fold renderer
+      runs 0.6 s behind the audio, matching the detector's window. The RT60 is measured beforehand with
+      a balloon pop in the empty nave. The Pi drives a video projector and a bell sample through the church
+      speakers.
+    states:
+    - state_name: dark
+      meaning: 'Before zero hour: screen dark, church quiet.'
+    - state_name: open
+      meaning: A man's card lies open. The war diary line sits between the A and B marks with broken strokes
+        on either side, and the card waits for the room's voice.
+    - state_name: folding
+      meaning: The room is singing. The middle band creases inward and the A mark moves toward the B mark.
+    - state_name: aligned
+      meaning: The marks have met and the fold is inside its 0.8 s window. If the room falls silent now,
+        the half-letters lock into the name.
+    - state_name: creased
+      meaning: 'A misfold: either diary text is wedged in the gap or the overfold covers letters. A crease
+        line has been scored on the card and the page is about to fall open again.'
+    - state_name: folded
+      meaning: The name reads clean. The bell tolls while its tail dies away, and the detector is deaf.
+    - state_name: ended
+      meaning: The lamp is cut. Unreached names are never shown.
+    initial_state: dark
+    inputs:
+    - signal_name: zero_hour
+      meaning: The real-time clock reaches the war diary's recorded zero hour on the anniversary.
+    - signal_name: voice_held
+      meaning: 'The microphone detector: energy in the 150 to 800 Hz band rises above the room''s silence
+        floor, or against the measured reverb decay, for 0.3 s. The congregation is singing.'
+    - signal_name: voice_dropped
+      meaning: 'The microphone detector: band energy falls at or faster than the nave''s measured reverb
+        slope for 0.6 s. The congregation has stopped singing, and a reverb tail alone does not count
+        as singing.'
+    - signal_name: marks_meet
+      meaning: The fold renderer's position reaches the start of the tolerance window, where A meets B.
+        The distance is set by the width of that man's diary line.
+    - signal_name: window_passed
+      meaning: The fold renderer's position passes the end of the 0.8 s window while the voice gate is
+        still open.
+    - signal_name: unfold_done
+      meaning: 'A 3 s timer after a crease: the page has finished falling open.'
+    - signal_name: dwell_done
+      meaning: A timer of the measured RT60 plus 2 s after the toll. It fires only if more names remain
+        on the roll.
+    - signal_name: roll_end
+      meaning: Fires instead of dwell_done when the folded name was the last on the roll.
+    - signal_name: closing_hour
+      meaning: The real-time clock reaches the war diary's recorded closing hour.
+    outputs:
+    - signal_name: lamp_on
+      meaning: Turns the projector lamp on.
+    - signal_name: load_next_card
+      meaning: Shows the next man's card open, in roll order, and re-arms the voice detector.
+    - signal_name: fold_in
+      meaning: Advances the 3D page fold at its fixed rate while the voice gate is open.
+    - signal_name: stop_fold
+      meaning: Freezes the fold at its current position.
+    - signal_name: score_crease
+      meaning: Draws a permanent crease line across this man's card at the misfold position. It stays
+        for every later attempt.
+    - signal_name: unfold
+      meaning: Animates the page falling open to its unfolded position, with its creases kept.
+    - signal_name: toll
+      meaning: Strikes one bell through the church speakers and mutes the voice detector until dwell_done
+        or roll_end.
+    - signal_name: lamp_cut
+      meaning: Cuts the projector lamp for good.
+    transitions:
+    - from_state: dark
+      on_input: zero_hour
+      to_state: open
+      emits:
+      - lamp_on
+      - load_next_card
+    - from_state: open
+      on_input: voice_held
+      to_state: folding
+      emits:
+      - fold_in
+    - from_state: folding
+      on_input: voice_dropped
+      to_state: creased
+      emits:
+      - stop_fold
+      - score_crease
+    - from_state: folding
+      on_input: marks_meet
+      to_state: aligned
+      emits: []
+    - from_state: aligned
+      on_input: voice_dropped
+      to_state: folded
+      emits:
+      - stop_fold
+      - toll
+    - from_state: aligned
+      on_input: window_passed
+      to_state: creased
+      emits:
+      - stop_fold
+      - score_crease
+    - from_state: creased
+      on_input: unfold_done
+      to_state: open
+      emits:
+      - unfold
+    - from_state: folded
+      on_input: dwell_done
+      to_state: open
+      emits:
+      - load_next_card
+    - from_state: folded
+      on_input: roll_end
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: open
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: folding
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - stop_fold
+      - lamp_cut
+    - from_state: aligned
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - stop_fold
+      - lamp_cut
+    - from_state: creased
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+    - from_state: folded
+      on_input: closing_hour
+      to_state: ended
+      emits:
+      - lamp_cut
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 609
+      cache_read_tokens: 8174
+      cache_write_tokens: 4080
+      web_search_requests: 0
+- position: 15
+  statement: A Rogationtide tower camera obscura that, at each sung petition's end, rolls a spotting die
+    to aim its mirror at the walking procession or at the empty road ahead, because a Kriegsspiel umpire's
+    turn-by-turn sighting lets the stay-behinds keep the Litany with the bounds in live lens-light that
+    nothing can record.
+  subject: 'A Rogationtide camera obscura: a dark room in a parish church tower whose motorised head mirror
+    throws a live lens-image of the parish bounds onto a white table, for the people who stay behind while
+    the procession walks the boundary'
+  behavior: 'On Rogation Sunday the procession sets out from the church to walk the parish boundary, singing
+    the Litany behind the processional cross. People who cannot walk the bounds (the old, the infirm,
+    some of the choir) sit around the obscura table in the dark tower room. The film they watch is nothing
+    but light let through a lens, so it cannot be buffered or recorded. A small unit on the cross shaft
+    carries GPS, a microphone and a LoRa radio. It reports which stretch of the bounds the procession
+    is in, and it reports when each sung petition ends. The tower controller treats every petition as
+    one Kriegsspiel turn and rolls a spotting die for it. On a hit, the head mirror swings to the procession''s
+    stretch and the table shows the procession live, small figures and the cross moving through the fields.
+    On a miss, the mirror shows the next stretch of road instead, live and empty: grass moving, a gate,
+    no one there yet. In the umpire''s terms, that is the road reported clear. Each petition''s end also
+    blinks the shutter, and the watchers take that dark beat as their cue to sing the response. That way
+    the litany reaches them as light, not sound. When the procession crosses into a new stretch, sight
+    is lost and has to be won again with the dice. When the cross comes back through the lychgate, the
+    shutter closes for good, and a moment later the procession walks in at the door they were watching
+    for.'
+  rationale: 'The parent''s weakness was that it was a telematic link with a random mute. This piece has
+    no link. The picture is optical, so ''real-time only'' is a physical fact, not a promise about latency,
+    and only control bits travel over the radio. The Kriegsspiel umpire is used for its real job: it holds
+    the true map, and each turn it gives the watching side either a sighting or a report that the road
+    ahead is clear. The empty road is a live presence, not an outage. The stay-behinds see the land the
+    Litany prays over (crops, weather, bounds) both with and without its people, and they learn where
+    the procession will be next by seeing that place empty first. Rogation exists so a parish can know
+    its own boundary. Here the people who can''t walk it know it as a scout knows ground: in turns, in
+    fragments, and only while it is happening.'
+  card_readings:
+  - card: real-time-only
+    interpretation: The film is a camera obscura image, light focused on a table, so the only possible
+      picture is the present moment, and only control signals cross the radio.
+  - card: kriegsspiel
+    interpretation: 'The umpire''s mechanism: it holds the true map (GPS), advances in turns, rolls a
+      spotting die each turn and reports either a true sighting or the road ahead as clear. Here the die
+      picks between two mirror bearings, and the sector picks which pair of bearings.'
+  - card: liturgy
+    interpretation: The Rogation Litany walked around the parish bounds. Each sung petition is one turn,
+      and the shutter blink carries the call to the tower so the watchers sing the response.
+  usage:
+    input_tokens: 0
+    output_tokens: 0
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+    web_search_requests: 0
+  lineage:
+    parent_position: 5
+    mutation_kind: carried
+    swapped_axis: null
+    replaced_card: null
+  machine:
+    substrate: An ESP32 in the tower with a hardware noise source, driving a stepper that turns the obscura's
+      head mirror between four fixed bearings and a servo shutter over the lens, and receiving over LoRa
+      from an ESP32 unit on the processional cross. The cross unit has GPS with geofenced boundary sectors
+      and a microphone with an end-of-phrase silence detector.
+    states:
+    - state_name: north_unseen
+      meaning: The procession is on the north stretch, but the table shows the east road empty ahead of
+        it
+    - state_name: north_seen
+      meaning: The table shows the procession live on the north stretch
+    - state_name: east_unseen
+      meaning: The procession is on the east stretch, and the table shows the south road empty
+    - state_name: east_seen
+      meaning: The table shows the procession live on the east stretch
+    - state_name: south_unseen
+      meaning: The procession is on the south stretch, and the table shows the empty lychgate
+    - state_name: south_seen
+      meaning: The table shows the procession live on the south stretch
+    - state_name: ended
+      meaning: The procession is back at the lychgate, the shutter is closed for good, and the watchers
+        wait for the door
+    initial_state: north_unseen
+    inputs:
+    - signal_name: petition_hit
+      meaning: The cross unit's mic detects the end of a sung petition, and the tower's noise die rolls
+        4-6
+    - signal_name: petition_miss
+      meaning: The cross unit's mic detects the end of a sung petition, and the tower's noise die rolls
+        1-3
+    - signal_name: enter_east
+      meaning: The cross unit's GPS crosses the geofence from the north stretch into the east stretch
+    - signal_name: enter_south
+      meaning: The cross unit's GPS crosses the geofence from the east stretch into the south stretch
+    - signal_name: enter_gate
+      meaning: The cross unit's GPS enters the churchyard lychgate geofence
+    outputs:
+    - signal_name: aim_north
+      meaning: Turns the head mirror to the north-stretch bearing
+    - signal_name: aim_east
+      meaning: Turns the head mirror to the east-stretch bearing
+    - signal_name: aim_south
+      meaning: Turns the head mirror to the south-stretch bearing
+    - signal_name: aim_gate
+      meaning: Turns the head mirror to the lychgate bearing
+    - signal_name: shutter_blink
+      meaning: Closes the lens shutter for one second and reopens it, the watchers' cue to sing the response
+    - signal_name: shutter_close
+      meaning: Closes the lens shutter for good, darkening the table
+    transitions:
+    - from_state: north_unseen
+      on_input: petition_hit
+      to_state: north_seen
+      emits:
+      - shutter_blink
+      - aim_north
+    - from_state: north_unseen
+      on_input: petition_miss
+      to_state: north_unseen
+      emits:
+      - shutter_blink
+      - aim_east
+    - from_state: north_seen
+      on_input: petition_hit
+      to_state: north_seen
+      emits:
+      - shutter_blink
+      - aim_north
+    - from_state: north_seen
+      on_input: petition_miss
+      to_state: north_unseen
+      emits:
+      - shutter_blink
+      - aim_east
+    - from_state: north_unseen
+      on_input: enter_east
+      to_state: east_unseen
+      emits:
+      - aim_south
+    - from_state: north_seen
+      on_input: enter_east
+      to_state: east_unseen
+      emits:
+      - aim_south
+    - from_state: east_unseen
+      on_input: petition_hit
+      to_state: east_seen
+      emits:
+      - shutter_blink
+      - aim_east
+    - from_state: east_unseen
+      on_input: petition_miss
+      to_state: east_unseen
+      emits:
+      - shutter_blink
+      - aim_south
+    - from_state: east_seen
+      on_input: petition_hit
+      to_state: east_seen
+      emits:
+      - shutter_blink
+      - aim_east
+    - from_state: east_seen
+      on_input: petition_miss
+      to_state: east_unseen
+      emits:
+      - shutter_blink
+      - aim_south
+    - from_state: east_unseen
+      on_input: enter_south
+      to_state: south_unseen
+      emits:
+      - aim_gate
+    - from_state: east_seen
+      on_input: enter_south
+      to_state: south_unseen
+      emits:
+      - aim_gate
+    - from_state: south_unseen
+      on_input: petition_hit
+      to_state: south_seen
+      emits:
+      - shutter_blink
+      - aim_south
+    - from_state: south_unseen
+      on_input: petition_miss
+      to_state: south_unseen
+      emits:
+      - shutter_blink
+      - aim_gate
+    - from_state: south_seen
+      on_input: petition_hit
+      to_state: south_seen
+      emits:
+      - shutter_blink
+      - aim_south
+    - from_state: south_seen
+      on_input: petition_miss
+      to_state: south_unseen
+      emits:
+      - shutter_blink
+      - aim_gate
+    - from_state: south_unseen
+      on_input: enter_gate
+      to_state: ended
+      emits:
+      - shutter_close
+    - from_state: south_seen
+      on_input: enter_gate
+      to_state: ended
+      emits:
+      - shutter_close
+  machine_check:
+    machine_passed: true
+    machine_findings: []
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 764
+      cache_read_tokens: 7781
+      cache_write_tokens: 3842
+      web_search_requests: 0
+failures:
+- position: 9
+  reason: 'invalid after retry: statement: must be at most 60 words, but has 69'
+  usage:
+    input_tokens: 10
+    output_tokens: 15396
+    cache_read_tokens: 14152
+    cache_write_tokens: 17793
+    web_search_requests: 0
+  machine_check:
+    machine_passed: false
+    machine_findings:
+    - fault: reskin
+      finding: 'The machine is Kriegsspiel''s spotting ladder with the labels swapped: unseen, unidentified
+        and identified become dark, glass_darkly and face_to_face. A die modified by strength and range
+        moves it one step up or down per turn, which is the source rule. The dismissal override and its
+        terminal state are the only additions, and they don''t add a new dimension of states or let an
+        input choose among transitions.'
+    model: claude-sonnet-5-5
+    usage:
+      input_tokens: 6
+      output_tokens: 946
+      cache_read_tokens: 7496
+      cache_write_tokens: 3600
+      web_search_requests: 0
+usage:
+  input_tokens: 116
+  output_tokens: 169709
+  cache_read_tokens: 177382
+  cache_write_tokens: 189041
+  web_search_requests: 0
+estimated_cost_usd: 4.180076
+mutation:
+  parent_run_path: debates/2026-12-12-round-9-literal.yaml
+  parent_run_digest: fb519bae61f4a326249d8e40eab90d4ebacd4af74b27b5fb448e0578374930b1
+  mutation_seed: 7
+  round: 10
+stop_reason: null
+check_role_digest: 3d582665e0e88cc299879d553c68bff7afe17ec332487742915cf337919fba71
+retired_parents: []
