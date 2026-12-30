@@ -211,3 +211,47 @@ def test_older_run_marks_every_survivor_as_without_a_machine(round_one) -> None:
     run, generation = round_one
     text = SurvivorReport(run, generation, DECKS, CONFIG.prices).render()
     assert text.count("- **Machine:** none (recorded before ideas had machines)") == len(run.tournament.survivors)
+
+
+def test_fresh_and_passed_over_entrants_are_marked(tmp_path: Path) -> None:
+    from seeker.debate.elo import Families, FamilyMember, Survivors
+    from seeker.ontology import Rating
+    from tests.mutation_fixtures import mutated_generation
+
+    generation = Generation.model_validate(yaml.safe_load(mutated_generation(tmp_path / "r2.yaml").read_text()))
+    parent = DebateRun.model_validate(yaml.safe_load(RUN.read_text()))
+    # Two fresh ideas at 16 and 17: copies of ideas 1 and 2 with no lineage, as a fresh draw would be.
+    fresh = tuple(
+        generation.idea_at(p).model_copy(update={"position": 15 + p, "lineage": None, "founder": None}) for p in (1, 2)
+    )
+    draws = (*generation.draw_batch.draws, *(d.model_copy(update={"position": 15 + d.position}) for d in generation.draw_batch.draws[:2]))
+    generation = generation.model_copy(update={
+        "ideas": (*generation.ideas, *fresh),
+        "draw_batch": generation.draw_batch.model_copy(update={"draws": draws}),
+    })
+    debates = []
+    for idea in generation.ideas:
+        source_position = idea.lineage.parent_position if idea.lineage is not None else 10
+        debates.append(parent.debate_at(source_position).model_copy(update={"position": idea.position, "carried_from": None}))
+    # Promise order: 1, 2, 3 (all of founder round 1 #10), then fresh 16, fresh 17, then the rest.
+    order = (1, 2, 3, 16, 17, *(p for p in range(4, 16)))
+    ratings = tuple(
+        Rating(position=p, axis_name=axis, rating=1700.0 - 10 * rank, wins=0, losses=0)
+        for rank, p in enumerate(order)
+        for axis in ScoreAxis
+    )
+    families = Families(members=tuple(
+        FamilyMember(position=i.position, founder=generation.family_of(i)) for i in generation.ideas
+    ))
+    survivors = Survivors.pick(ratings, families, 1)
+    assert survivors == (1, 16, 17)
+    tournament = parent.tournament.model_copy(update={
+        "entrants": tuple(range(1, 18)), "comparisons": (), "ratings": ratings,
+        "survivors": survivors, "both_orders": True, "max_survivors_per_family": 1,
+    })
+    run = parent.model_copy(update={"debates": tuple(debates), "tournament": tournament})
+    text = SurvivorReport(run, generation, DECKS, CONFIG.prices).render()
+    assert text.count("- **Lineage:** fresh draw") == 2
+    assert "passed over: family of round 1 #10 already survives" in text
+    rows = [line for line in text.splitlines() if line.startswith("| ") and "passed over" in line]
+    assert [row.split(" | ")[0] for row in rows] == ["| 2", "| 3"]

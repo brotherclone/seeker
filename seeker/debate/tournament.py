@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from seeker.debate.debater import Feedback
-from seeker.debate.elo import Ratings, Survivors
+from seeker.debate.elo import Families, FamilyMember, Ratings, Survivors
 from seeker.debate.judging import Entrant, JudgePrompt, JudgmentDraft
 from seeker.debate.meter import CostMeter
 from seeker.debate.record import DebateResumeMismatch, DebateSink
@@ -30,6 +30,7 @@ class TournamentRunner:
         meter: CostMeter,
         max_comparisons: int,
         both_orders: bool = False,
+        max_survivors_per_family: int | None = None,
     ) -> None:
         self.judge = judge
         self.model = model
@@ -37,6 +38,7 @@ class TournamentRunner:
         self.meter = meter
         self.max_comparisons = max_comparisons
         self.both_orders = both_orders
+        self.max_survivors_per_family = max_survivors_per_family
 
     @staticmethod
     def entrants(run: DebateRun, generation: Generation) -> tuple[Entrant, ...]:
@@ -48,6 +50,19 @@ class TournamentRunner:
         """Whether this run judges both orders: its recorded choice on resume, else this runner's."""
         return run.tournament.both_orders if run.tournament is not None else self.both_orders
 
+    def cap(self, run: DebateRun) -> int | None:
+        """The family cap: the run's recorded cap on resume, else this runner's."""
+        return run.tournament.max_survivors_per_family if run.tournament is not None else self.max_survivors_per_family
+
+    @staticmethod
+    def families(entrants: tuple[Entrant, ...], generation: Generation) -> Families:
+        """Each entrant's family: its recorded founder, or the entrant itself when it has none."""
+        return Families(
+            members=tuple(
+                FamilyMember(position=e.idea.position, founder=generation.family_of(e.idea)) for e in entrants
+            )
+        )
+
     def schedule(self, run: DebateRun, generation: Generation) -> Schedule:
         positions = tuple(e.position for e in self.entrants(run, generation))
         return Schedule.build(positions, run.tournament_seed, self.max_comparisons, self.orders(run))
@@ -56,19 +71,23 @@ class TournamentRunner:
         entrants = self.entrants(run, generation)
         positions = tuple(e.position for e in entrants)
         both = self.orders(run)
+        cap = self.cap(run)
         if len(positions) < 2:
-            skipped = self._tournament(positions, (), skipped=True, both_orders=both)
+            skipped = self._tournament(positions, (), skipped=True, both_orders=both, cap=cap)
             return self._save(run, skipped, StopReason.FINISHED, sink)
         schedule = Schedule.build(positions, run.tournament_seed, self.max_comparisons, both)
         done = self._played(run, schedule, positions)
         system = SystemPrompt(self.judge.role, self.reading).render()
         for pairing in schedule.pairings[len(done) :]:
             if self.meter.reached(run):
-                return self._save(run, self._tournament(positions, done, both_orders=both), StopReason.BUDGET, sink)
+                return self._save(
+                    run, self._tournament(positions, done, both_orders=both, cap=cap), StopReason.BUDGET, sink
+                )
             done += (self._judge(pairing, entrants, run.tournament_seed, system),)
-            run = self._save(run, self._tournament(positions, done, both_orders=both), None, sink)
-        final = self._tournament(positions, done, both_orders=both)
-        final = final.model_copy(update={"survivors": Survivors.pick(final.ratings)})
+            run = self._save(run, self._tournament(positions, done, both_orders=both, cap=cap), None, sink)
+        final = self._tournament(positions, done, both_orders=both, cap=cap)
+        survivors = Survivors.pick(final.ratings, self.families(entrants, generation), cap)
+        final = final.model_copy(update={"survivors": survivors})
         return self._save(run, Tournament.model_validate(final.model_dump()), StopReason.FINISHED, sink)
 
     # -- internals -------------------------------------------------------------------
@@ -123,6 +142,7 @@ class TournamentRunner:
         comparisons: tuple[Comparison, ...],
         skipped: bool = False,
         both_orders: bool = False,
+        cap: int | None = None,
     ) -> Tournament:
         return Tournament(
             k_factor=K_FACTOR,
@@ -134,6 +154,7 @@ class TournamentRunner:
             survivors=(),
             skipped=skipped,
             both_orders=both_orders,
+            max_survivors_per_family=cap,
         )
 
     def _save(self, run: DebateRun, tournament: Tournament, stop: StopReason | None, sink: DebateSink | None) -> DebateRun:

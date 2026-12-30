@@ -12,7 +12,7 @@ from seeker.config import ConfigError, SeekerConfig
 from seeker.debate.cli import EXIT_BUDGET
 from seeker.decks import DeckValidationFailed
 from seeker.generate.generator import GenerationError
-from seeker.generate.prompt import SystemPrompt
+from seeker.generate.prompt import DrawPrompt, SystemPrompt
 from seeker.generate.record import GenerationFile
 from seeker.generate.cli import GenerateCommand
 from seeker.generate.machinist import MachinistRoleError
@@ -61,7 +61,7 @@ class MutateCommand:
             job = MutationJob(config, args.run, seed=args.seed)
             plan = job.plan
             if args.dry_run:
-                return self._dry_run(plan, job.role, job.check_role, job.deck_set, job.reading)
+                return self._dry_run(plan, job.role, job.check_role, job.deck_set, job.reading, job.generator_role)
             model = self.model or config.language_model()
             budget = args.budget if args.budget is not None else config.budget_usd
             sink = GenerationFile(args.out or self._scratch(config, job.parent.label, plan))
@@ -94,7 +94,12 @@ class MutateCommand:
 
     @staticmethod
     def _dry_run(
-        plan: MutationPlan, role: LoadedRole, check_role: LoadedRole, deck_set: DeckSet, reading: Reading
+        plan: MutationPlan,
+        role: LoadedRole,
+        check_role: LoadedRole,
+        deck_set: DeckSet,
+        reading: Reading,
+        generator: LoadedRole | None = None,
     ) -> int:
         print(f"=== system ({role.role.model}, {reading.value}, role {role.digest[:12]}) ===")
         print(SystemPrompt(role.role, reading).render())
@@ -109,16 +114,25 @@ class MutateCommand:
             print(f"\n=== {entry.position}: carried #{entry.parent.position}, no call: {entry.parent.debate.final_statement}")
         for position in plan.retired:
             print(f"\n=== retired #{position}: no machine, so not carried; its children are made above")
+        if plan.fresh and generator is not None:
+            print(f"\n=== fresh system ({generator.role.model}, {reading.value}, role {generator.digest[:12]}) ===")
+            print(SystemPrompt(generator.role, reading).render())
+        for entry in plan.fresh:
+            print(f"\n=== fresh {entry.position}: new draw, founds its own family ===")
+            print(DrawPrompt(entry.draw, deck_set).render())
         survivors = len(plan.carried) + len(plan.retired)
         print(
             f"\ndry run: round {plan.origin.round}, {len(plan.children)} children from {survivors} survivors, "
-            f"{len(plan.carried)} carried, {len(plan.retired)} retired, seed {plan.origin.mutation_seed}; no API calls"
+            f"{len(plan.carried)} carried, {len(plan.retired)} retired, {len(plan.fresh)} fresh, "
+            f"seed {plan.origin.mutation_seed}; no API calls"
         )
         return 0
 
     @staticmethod
     def _kind(entry: PlannedIdea) -> str:
         lineage = entry.lineage
+        if lineage is None:
+            return "fresh"
         if lineage.mutation_kind is MutationKind.CARD_SWAP:
             return f"card swap of #{lineage.parent_position} ({lineage.swapped_axis}: {lineage.replaced_card} -> {entry.new_card})"
         if lineage.mutation_kind is MutationKind.REWORKING:

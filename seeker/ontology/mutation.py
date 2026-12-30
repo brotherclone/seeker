@@ -1,5 +1,5 @@
-"""The mutation classes from schema/seeker.yaml: ``Lineage`` and
-``MutationOrigin``, and the ``MutationKind`` enum."""
+"""The mutation classes from schema/seeker.yaml: ``Lineage``, ``MutationOrigin``,
+``Founder`` and ``FreshOrigin``, and the ``MutationKind`` enum."""
 
 from __future__ import annotations
 
@@ -7,7 +7,8 @@ from pydantic import ConfigDict, Field, model_validator
 from pydantic_core import PydanticCustomError
 
 from seeker.ontology.base import DescribedStrEnum, SeekerModel
-from seeker.ontology.types import AxisId, CardId, Sha256Digest
+from seeker.ontology.reading import RoleName
+from seeker.ontology.types import AxisId, CardId, ModelId, Sha256Digest
 
 
 class MutationKind(DescribedStrEnum):
@@ -108,3 +109,60 @@ class MutationOrigin(SeekerModel):
         examples=[2],
         json_schema_extra={"slot_uri": "seeker:round"},
     )
+
+
+class Founder(SeekerModel):
+    """The idea a family descends from: a round-1 idea, or a fresh idea of a
+    later round, named by its generation's round and its position there."""
+
+    model_config = ConfigDict(title="Founder", json_schema_extra={"class_uri": "seeker:Founder"}, frozen=True)
+
+    founder_round: int = Field(
+        title="founder_round",
+        ge=1,
+        description="The round of the generation that holds the founding idea.",
+        examples=[1],
+        json_schema_extra={"slot_uri": "seeker:founderRound"},
+    )
+    founder_position: int = Field(
+        title="founder_position",
+        ge=1,
+        description="The founding idea's position in its generation.",
+        examples=[10],
+        json_schema_extra={"slot_uri": "seeker:founderPosition"},
+    )
+
+    def __str__(self) -> str:
+        return f"round {self.founder_round} #{self.founder_position}"
+
+
+class FreshOrigin(SeekerModel):
+    """The role that wrote a mutated generation's fresh ideas from new draws:
+    the generator, pinned by model and role digest."""
+
+    model_config = ConfigDict(title="FreshOrigin", json_schema_extra={"class_uri": "seeker:FreshOrigin"})
+
+    role_name: RoleName = Field(
+        title="role_name",
+        description="Which role in the pipeline this is.",
+        examples=["generator"],
+        json_schema_extra={"slot_uri": "seeker:roleName"},
+    )
+    model: ModelId = Field(
+        title="model",
+        description="The Claude model the role runs on.",
+        examples=["claude-opus-5-5"],
+        json_schema_extra={"slot_uri": "seeker:model"},
+    )
+    role_digest: Sha256Digest = Field(
+        title="role_digest",
+        description="SHA-256 of the role file's bytes, so any prompt edit is visible.",
+        examples=[Sha256Digest.EXAMPLES[0]],
+        json_schema_extra={"slot_uri": "seeker:roleDigest"},
+    )
+
+    @model_validator(mode="after")
+    def _is_the_generator(self) -> FreshOrigin:
+        if self.role_name is not RoleName.GENERATOR:
+            raise PydanticCustomError("fresh_origin", "fresh ideas are written by the generator")
+        return self

@@ -39,7 +39,8 @@ def config(tmp_path: Path) -> Path:
     return path
 
 
-def children_script(plan_size: int = 12, start: int = 0) -> ScriptedModel:
+def children_script(plan_size: int = 14, start: int = 0) -> ScriptedModel:
+    """Replies for the plan's model calls in order: its 12 children, then its 2 fresh ideas."""
     from seeker.config import SeekerConfig
     from seeker.debate.runner import GenerationInput
     from seeker.decks import DeckDirectory
@@ -47,8 +48,10 @@ def children_script(plan_size: int = 12, start: int = 0) -> ScriptedModel:
 
     decks = DeckDirectory(SeekerConfig.load(ROOT / "seeker.yaml").paths.decks).load()
     parent = RunInput.read(RUN, ROOT)
-    plan = MutationPlan.build(parent, GenerationInput.read(ROOT / parent.run.generation_path, ROOT), decks, 7, 2)
-    return ScriptedModel(tuple(answer(e.draw) for e in plan.children[start:plan_size]))
+    source = GenerationInput.read(ROOT / parent.run.generation_path, ROOT)
+    plan = MutationPlan.build(parent, source, decks, 7, 2, fresh_ideas=2)
+    called = (*plan.children, *plan.fresh)
+    return ScriptedModel(tuple(answer(e.draw) for e in called[start:plan_size]))
 
 
 def test_dry_run_needs_no_key(config: Path, tmp_path: Path, capsys) -> None:
@@ -57,7 +60,8 @@ def test_dry_run_needs_no_key(config: Path, tmp_path: Path, capsys) -> None:
     out = capsys.readouterr().out
     assert out.count("=== child ") == 12 and out.count(", no call: ") == 0
     assert out.count("no machine, so not carried") == 3 and "=== machinist system (claude-sonnet-5-5" in out
-    assert "round 2, 12 children from 3 survivors, 0 carried, 3 retired" in out and model.requests == []
+    assert out.count("=== fresh 1") == 2 and "=== fresh system (" in out
+    assert "round 2, 12 children from 3 survivors, 0 carried, 3 retired, 2 fresh" in out and model.requests == []
 
 
 def test_out_writes_a_mutated_generation(config: Path, tmp_path: Path, capsys) -> None:
@@ -66,10 +70,16 @@ def test_out_writes_a_mutated_generation(config: Path, tmp_path: Path, capsys) -
     assert MutateCommand(model, MachinistModel()).run([str(tmp_path / "debates" / RUN.name), "--out", str(out), "--config", str(config)]) == 0
     record = GenerationFile(out).read()
     assert record.mutation.parent_run_path == f"debates/{RUN.name}" and record.round == 2
-    assert MutationKind.CARRIED not in [i.lineage.mutation_kind for i in record.ideas]
+    assert MutationKind.CARRIED not in [i.lineage.mutation_kind for i in record.ideas if i.lineage is not None]
     assert record.retired_parents == (10, 6, 3)
+    fresh = [i for i in record.ideas if i.lineage is None]
+    assert [i.position for i in fresh] == [13, 14] and all(i.founder is None for i in fresh)
+    assert record.fresh_origin is not None and record.fresh_origin.role_name.value == "generator"
+    children = [i for i in record.ideas if i.lineage is not None]
+    assert {(i.founder.founder_round, i.founder.founder_position) for i in children} == {(1, 10), (1, 6), (1, 3)}
     printed = capsys.readouterr().out
-    assert "card swap of #10" in printed and "round 2 · 12 ideas" in printed and model.remaining == 0
+    assert "card swap of #10" in printed and "round 2 · 14 ideas" in printed and "fresh" in printed
+    assert model.remaining == 0
 
 
 def test_scratch_lands_in_ignored_folder(config: Path, tmp_path: Path) -> None:
@@ -112,5 +122,5 @@ def test_budget_stop_exits_three_and_resumes(config: Path, tmp_path: Path, capsy
     assert GenerationFile(out).read().stop_reason.value == "budget"
     second = children_script(start=3)
     status = MutateCommand(second, MachinistModel()).run([run, "--out", str(out), "--budget", "1", "--config", str(config)])
-    assert status == 0 and second.remaining == 0 and len(second.requests) == 9
+    assert status == 0 and second.remaining == 0 and len(second.requests) == 11
     assert GenerationFile(out).read().stop_reason is None

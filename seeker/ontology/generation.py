@@ -11,7 +11,7 @@ from pydantic_core import PydanticCustomError
 from seeker.ontology.base import SeekerModel
 from seeker.ontology.draw import DrawBatch
 from seeker.ontology.machine import MachineFinding, StateMachine
-from seeker.ontology.mutation import Lineage, MutationOrigin
+from seeker.ontology.mutation import Founder, FreshOrigin, Lineage, MutationOrigin
 from seeker.ontology.reading import Reading, RoleName
 from seeker.ontology.stop import StopReason
 from seeker.ontology.types import CardId, GitCommit, ModelId, Sha256Digest
@@ -245,6 +245,17 @@ class Idea(SeekerModel):
         description="The machinist's check of the machine.",
         json_schema_extra={"slot_uri": "seeker:machineCheck"},
     )
+    founder: Founder | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+        title="founder",
+        description=(
+            "The founder of the family this idea belongs to. Absent on a founder itself (a round-1 "
+            "idea or a fresh idea) and on ideas recorded before families, whose founder mutation "
+            "traces through their lineage."
+        ),
+        json_schema_extra={"slot_uri": "seeker:founder"},
+    )
 
     @property
     def cards(self) -> tuple[CardId, ...]:
@@ -403,6 +414,16 @@ class Generation(SeekerModel):
         examples=[[13, 14, 4]],
         json_schema_extra={"slot_uri": "seeker:retiredParents"},
     )
+    fresh_origin: FreshOrigin | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+        title="fresh_origin",
+        description=(
+            "The generator role that wrote a mutated generation's fresh ideas. Absent when the "
+            "generation has none."
+        ),
+        json_schema_extra={"slot_uri": "seeker:freshOrigin"},
+    )
 
     @model_validator(mode="after")
     def _consistent(self) -> Generation:
@@ -424,16 +445,28 @@ class Generation(SeekerModel):
         if self.retired_parents and self.mutation is None:
             raise PydanticCustomError("retired_parents", "only a mutated generation retires parents")
         mutated = self.mutation is not None
-        if any((idea.lineage is not None) != mutated for idea in self.ideas):
+        if self.fresh_origin is not None and not mutated:
+            raise PydanticCustomError("fresh_origin", "only a mutated generation has fresh ideas")
+        if not mutated and any(idea.lineage is not None for idea in self.ideas):
+            raise PydanticCustomError("lineage", "ideas of a drawn generation carry no lineage")
+        if mutated and self.fresh_origin is None and any(idea.lineage is None for idea in self.ideas):
             raise PydanticCustomError(
-                "lineage", "ideas carry a lineage exactly when the generation is mutated"
+                "lineage", "an idea without a lineage in a mutated generation must be a fresh idea"
             )
+        if any(idea.founder is not None and idea.lineage is None for idea in self.ideas):
+            raise PydanticCustomError("founder", "a founder records no founder of its own")
         return self
 
     @property
     def round(self) -> int:
         """1 for a generation drawn from a batch; a mutated generation's recorded round."""
         return self.mutation.round if self.mutation is not None else 1
+
+    def family_of(self, idea: Idea) -> Founder:
+        """The founder of ``idea``'s family: its recorded founder, or the idea itself when it has
+        none. An inherited idea recorded before families has no founder and counts as its own
+        family here; mutation traces such ideas before breeding from them."""
+        return idea.founder or Founder(founder_round=self.round, founder_position=idea.position)
 
     @property
     def covered_positions(self) -> frozenset[int]:

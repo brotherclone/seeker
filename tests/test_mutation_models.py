@@ -45,10 +45,10 @@ def test_mutator_is_a_role_name() -> None:
 def test_mutated_generation_needs_lineage_on_every_idea() -> None:
     plain = generation((idea(1), idea(2)))
     assert plain.round == 1
-    with pytest.raises(ValidationError, match="lineage exactly when"):
+    with pytest.raises(ValidationError, match="must be a fresh idea"):
         Generation.model_validate({**plain.model_dump(), "mutation": origin().model_dump()})
     child = idea(1).model_copy(update={"lineage": Lineage(parent_position=4, mutation_kind="reworking")})
-    with pytest.raises(ValidationError, match="lineage exactly when"):
+    with pytest.raises(ValidationError, match="carry no lineage"):
         generation((child, idea(2)))
     both = (child, idea(2).model_copy(update={"lineage": Lineage(parent_position=4, mutation_kind="carried")}))
     record = {**plain.model_dump(), "ideas": [i.model_dump() for i in both], "mutation": origin().model_dump()}

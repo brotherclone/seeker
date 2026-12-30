@@ -27,6 +27,9 @@ def workspace(tmp_path: Path, rounds: int = 3, extra_config: str = "") -> Path:
     for folder in ("decks", "prompts"):
         text = text.replace(f"{folder}: {folder}", f"{folder}: {ROOT / folder}")
     text = text.replace("  vault: null", f"  vault: {tmp_path / 'vault'}")
+    # these fixtures script children and debates only; fresh ideas are covered by the mutation tests
+    assert "  fresh_ideas: 2" in text
+    text = text.replace("  fresh_ideas: 2", "  fresh_ideas: 0")
     path = tmp_path / "seeker.yaml"
     path.write_text(text + extra_config)
     return path

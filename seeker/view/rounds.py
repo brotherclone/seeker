@@ -8,7 +8,7 @@ from pathlib import Path
 from seeker.config import SeekerConfig
 from seeker.debate.carried import CarriedDebates
 from seeker.debate.runner import GenerationInput
-from seeker.mutate.plan import MutationError, MutationPlan, RunInput
+from seeker.mutate.plan import FounderTrace, MutationError, MutationPlan, RunInput
 from seeker.ontology import (
     AxisRank,
     ChildYield,
@@ -37,6 +37,7 @@ class RoundBuilder:
         self.decks = decks
         self.sign_offs = sign_offs
         self.root = config.root.resolve()
+        self.trace = FounderTrace(self.root)  # shared by every replayed plan, so each ancestor is read once
 
     def label(self, path: Path) -> str:
         resolved = path.resolve()
@@ -132,7 +133,12 @@ class RoundBuilder:
         found: list[FailureEntry] = []
         for failure in failures:
             entry = plan.entry_at(failure.position) if plan is not None else None
-            link = LineageLink.of(entry.lineage, records.round_number - 1) if entry is not None else None
+            # a fresh idea has no lineage, and the replay leaves fresh positions out, so neither has a link
+            link = (
+                LineageLink.of(entry.lineage, records.round_number - 1)
+                if entry is not None and entry.lineage is not None
+                else None
+            )
             found.append(FailureEntry(position=failure.position, reason=failure.reason, lineage_link=link))
         return tuple(found)
 
@@ -146,7 +152,7 @@ class RoundBuilder:
             parent = RunInput.read(CarriedDebates.parent_path(origin, self.root), self.root)
             source = GenerationInput.read(self.root / parent.run.generation_path, self.root)
             return MutationPlan.build(
-                parent, source, self.decks, origin.mutation_seed, self.config.mutation.reworkings
+                parent, source, self.decks, origin.mutation_seed, self.config.mutation.reworkings, trace=self.trace
             )
         except (MutationError, OSError, ValueError):
             return None

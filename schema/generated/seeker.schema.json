@@ -936,6 +936,61 @@
             "title": "FailureEntry",
             "type": "object"
         },
+        "Founder": {
+            "additionalProperties": false,
+            "description": "The idea a family descends from: a round-1 idea, or a fresh idea of a later round, named by its generation's round and its position there.",
+            "properties": {
+                "founder_position": {
+                    "description": "The founding idea's position in its generation.",
+                    "examples": [
+                        10
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "founder_round": {
+                    "description": "The round of the generation that holds the founding idea.",
+                    "examples": [
+                        1
+                    ],
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "founder_round",
+                "founder_position"
+            ],
+            "title": "Founder",
+            "type": "object"
+        },
+        "FreshOrigin": {
+            "additionalProperties": false,
+            "description": "The role that wrote a mutated generation's fresh ideas from new draws: the generator, pinned by model and role digest.",
+            "properties": {
+                "model": {
+                    "description": "The Claude model the role runs on.",
+                    "pattern": "^claude-[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "role_digest": {
+                    "description": "SHA-256 of the role file's bytes, so any prompt edit is visible.",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                },
+                "role_name": {
+                    "$ref": "#/$defs/RoleName",
+                    "description": "Which role in the pipeline this is."
+                }
+            },
+            "required": [
+                "role_name",
+                "model",
+                "role_digest"
+            ],
+            "title": "FreshOrigin",
+            "type": "object"
+        },
         "Generation": {
             "additionalProperties": false,
             "description": "One generator pass over a draw batch: the ideas and failures it produced, every input pinned (batch, reading, model, role digest, commit), and its token usage and estimated cost.",
@@ -966,6 +1021,17 @@
                         "array",
                         "null"
                     ]
+                },
+                "fresh_origin": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/FreshOrigin"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The generator role that wrote a mutated generation's fresh ideas. Absent when the generation has none."
                 },
                 "generated_at": {
                     "description": "When the generation started.",
@@ -1111,6 +1177,17 @@
                     "maxItems": 3,
                     "minItems": 3,
                     "type": "array"
+                },
+                "founder": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Founder"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The founder of the family this idea belongs to. Absent on a founder itself (a round-1 idea or a fresh idea) and on ideas recorded before families, whose founder mutation traces through their lineage."
                 },
                 "lineage": {
                     "anyOf": [
@@ -1298,7 +1375,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "The round-1 idea this idea descends from."
+                    "description": "The founder this idea descends from: a round-1 idea, or a fresh idea of a later round. A founder is its own root."
                 },
                 "survivor_rank": {
                     "description": "The idea's place among the round's survivors, when it survived.",
@@ -2775,6 +2852,17 @@
                     "description": "The most comparisons the tournament may schedule.",
                     "minimum": 1,
                     "type": "integer"
+                },
+                "max_survivors_per_family": {
+                    "description": "The most survivors one family may hold. Absent means no cap, as in tournaments recorded before families.",
+                    "examples": [
+                        1
+                    ],
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
                 },
                 "ratings": {
                     "description": "One rating per entrant per axis, recomputable from the comparisons.",

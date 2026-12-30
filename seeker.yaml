@@ -62,14 +62,19 @@ claude_cli:
 
 # Debate tournament: the most judge calls one run schedules. With both_orders,
 # every pair is judged twice (A/B, then B/A), so 132 = round robin for 12.
+# Survivors are the top three by promise, at most max_survivors_per_family from
+# the descendants of one founder (null: no cap); empty slots go to the next best.
 tournament:
   max_comparisons: 132
   both_orders: true
+  max_survivors_per_family: 1
 
 # Mutation: per survivor, this many reworkings on the same cards, plus one card
-# swap per non-constraint card.
+# swap per non-constraint card. Then fresh_ideas new ideas from fresh draws that
+# share no card with the rest of the round; each starts its own family (0: none).
 mutation:
   reworkings: 2
+  fresh_ideas: 2
 
 # Scheduled run (seeker-schedule): launchd fires daily at `hour`; a trigger
 # advances one round only once the last round advanced cadence_days ago (less

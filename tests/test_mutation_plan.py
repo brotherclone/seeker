@@ -33,7 +33,7 @@ def source(parent: RunInput) -> GenerationInput:
 
 
 def build(parent: RunInput, source: GenerationInput, decks: DeckSet, seed: int = 7, reworkings: int = 2) -> MutationPlan:
-    return MutationPlan.build(parent, source, decks, seed, reworkings)
+    return MutationPlan.build(parent, source, decks, seed, reworkings, root=ROOT)
 
 
 def test_default_plan_shape(parent: RunInput, source: GenerationInput, decks: DeckSet) -> None:
@@ -180,3 +180,64 @@ def test_a_revised_survivor_is_decided_by_its_revisions_machine(parent: RunInput
     run = parent.run.model_copy(update={"debates": tuple(stripped if d.position == 10 else d for d in parent.run.debates)})
     plan = build(parent.model_copy(update={"run": run}), source, decks)
     assert plan.retired == (10,) and [e.parent.position for e in plan.carried] == [6, 3]
+
+
+# --- diversify-lineage 4 and 5.2: founders and fresh ideas -------------------------------
+
+ROUND_TEN = ROOT / "debates" / "2026-12-16-round-10-literal.yaml"
+
+
+def round_ten(root: Path = ROOT) -> tuple[RunInput, GenerationInput]:
+    parent = RunInput.read(root / "debates" / ROUND_TEN.name, root)
+    return parent, GenerationInput.read(root / parent.run.generation_path, root)
+
+
+def test_fresh_ideas_follow_the_carried_parents(parent: RunInput, source: GenerationInput, decks: DeckSet) -> None:
+    plan = MutationPlan.build(parent, source, decks, 7, 2, fresh_ideas=2, root=ROOT)
+    assert [e.position for e in plan.children] == list(range(1, 13))
+    assert [e.position for e in plan.carried] == [13, 14, 15]
+    assert [e.position for e in plan.fresh] == [16, 17]
+    assert all(e.lineage is None and e.parent is None and e.founder is None for e in plan.fresh)
+    others = {card for e in plan.entries if not e.is_fresh for card in e.draw.drawn_cards}
+    fresh_cards = [card for e in plan.fresh for card in e.draw.drawn_cards]
+    assert len(fresh_cards) == len(set(fresh_cards)) and not set(fresh_cards) & others
+    again = MutationPlan.build(parent, source, decks, 7, 2, fresh_ideas=2, root=ROOT)
+    assert again.batch == plan.batch
+
+
+def test_no_fresh_ideas_is_todays_plan(parent: RunInput, source: GenerationInput, decks: DeckSet) -> None:
+    assert MutationPlan.build(parent, source, decks, 7, 2, fresh_ideas=0, root=ROOT) == build(parent, source, decks)
+
+
+def test_children_of_round_one_name_their_parent_as_founder(parent: RunInput, source: GenerationInput, decks: DeckSet) -> None:
+    plan = build(parent, source, decks)
+    for entry in (*plan.children, *plan.carried):
+        assert (entry.founder.founder_round, entry.founder.founder_position) == (1, entry.parent.position)
+
+
+def test_a_parent_recorded_before_families_is_traced(decks: DeckSet) -> None:
+    run, source = round_ten()
+    plan = MutationPlan.build(run, source, decks, 7, 2, fresh_ideas=2, root=ROOT)
+    founders = {(e.founder.founder_round, e.founder.founder_position) for e in (*plan.children, *plan.carried)}
+    assert founders == {(1, 10)}
+
+
+def test_tracing_without_a_root_is_refused(decks: DeckSet) -> None:
+    from seeker.mutate.plan import FounderNotFound
+
+    run, source = round_ten()
+    with pytest.raises(FounderNotFound, match="no repository root"):
+        MutationPlan.build(run, source, decks, 7, 2)
+
+
+def test_a_missing_ancestor_is_refused(decks: DeckSet, tmp_path: Path) -> None:
+    import shutil
+
+    from seeker.mutate.plan import FounderNotFound
+
+    for folder in ("debates", "generations"):
+        shutil.copytree(ROOT / folder, tmp_path / folder, ignore=shutil.ignore_patterns("scratch"))
+    (tmp_path / "debates" / "2026-11-28-round-5-literal.yaml").unlink()
+    run, source = round_ten(tmp_path)
+    with pytest.raises(FounderNotFound, match="2026-11-28-round-5-literal.yaml is missing"):
+        MutationPlan.build(run, source, decks, 7, 2, root=tmp_path)

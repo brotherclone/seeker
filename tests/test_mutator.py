@@ -46,7 +46,7 @@ def role() -> LoadedRole:
 def make_plan(decks: DeckSet, run_path: Path, root: Path = ROOT) -> MutationPlan:
     parent = RunInput.read(run_path, root)
     source = GenerationInput.read(ROOT / parent.run.generation_path, ROOT)
-    return MutationPlan.build(parent, source, decks, 7, 2)
+    return MutationPlan.build(parent, source, decks, 7, 2, root=ROOT)
 
 
 def replies(plan: MutationPlan, positions: range | tuple[int, ...] | None = None) -> tuple:
@@ -90,8 +90,9 @@ def test_carried_ideas_equal_their_parents(role, decks, config, machined) -> Non
         idea = record.idea_at(entry.position)
         assert idea.lineage.mutation_kind is MutationKind.CARRIED
         assert idea.lineage.parent_position == entry.parent.position
-        same = idea.model_dump(exclude={"position", "lineage", "usage"})
-        assert same == entry.parent.idea.model_dump(exclude={"position", "lineage", "usage"})
+        same = idea.model_dump(exclude={"position", "lineage", "usage", "founder"})
+        assert same == entry.parent.idea.model_dump(exclude={"position", "lineage", "usage", "founder"})
+        assert idea.founder == entry.parent.founder
         assert idea.usage == Usage.zero()
 
 
@@ -236,3 +237,82 @@ def test_a_reskinned_child_is_retried_with_the_finding(role, decks, config, mach
     record = made.mutate(plan, Reading.LITERAL)
     assert "reskin: The parent's machine with new meanings." in model.requests[1].retry.feedback
     assert record.idea_at(1).machine_check.machine_passed and [d.position for d in made.rejected] == [1]
+
+
+# --- diversify-lineage 5.3: fresh ideas through the generator ----------------------------
+
+
+@pytest.fixture(scope="module")
+def generator() -> LoadedRole:
+    return LoadedRole.load(ROOT / "prompts" / "generator.yaml")
+
+
+def fresh_plan(decks: DeckSet, run_path: Path) -> MutationPlan:
+    parent = RunInput.read(run_path, ROOT)
+    source = GenerationInput.read(ROOT / parent.run.generation_path, ROOT)
+    return MutationPlan.build(parent, source, decks, 7, 2, fresh_ideas=2, root=ROOT)
+
+
+def fresh_replies(plan: MutationPlan) -> tuple:
+    return tuple(answer(e.draw, statement=f"A fresh {e.position} that hums because paper is a speaker.") for e in plan.fresh)
+
+
+def with_generator(
+    role: LoadedRole, generator: LoadedRole, model: ScriptedModel, decks: DeckSet, config: SeekerConfig,
+    budget_usd: float | None = None,
+) -> IdeaMutator:
+    return IdeaMutator(
+        role, model, decks, config.prices, machinist(decks, config), budget_usd=budget_usd, generator=generator
+    )
+
+
+def test_fresh_ideas_are_written_by_the_generator(role, generator, decks, config, machined) -> None:
+    from seeker.generate.prompt import DrawPrompt, SystemPrompt
+
+    plan = fresh_plan(decks, machined)
+    model = ScriptedModel((*replies(plan), *fresh_replies(plan)))
+    record = with_generator(role, generator, model, decks, config).mutate(plan, Reading.LITERAL)
+    assert model.remaining == 0 and len(model.requests) == 14
+    assert [i.position for i in record.ideas] == list(range(1, 18))
+    assert record.fresh_origin.role_digest == generator.digest and record.fresh_origin.role_name is RoleName.GENERATOR
+    for entry, request in zip(plan.fresh, model.requests[12:]):
+        idea = record.idea_at(entry.position)
+        assert idea.lineage is None and idea.founder is None
+        assert request.prompt == DrawPrompt(entry.draw, decks).render()
+        assert request.system == SystemPrompt(generator.role, Reading.LITERAL).render()
+    assert all(record.idea_at(e.position).founder is not None for e in (*plan.children, *plan.carried))
+    assert Generation.model_validate(record.model_dump(mode="json")) == record
+
+
+def test_a_fresh_idea_that_fails_twice_is_recorded(role, generator, decks, config, machined) -> None:
+    from seeker.models import ModelReply
+
+    plan = fresh_plan(decks, machined)
+    bad = ModelReply(output_json="{}", usage=CALL)
+    model = ScriptedModel((*replies(plan), bad, bad, fresh_replies(plan)[1]))
+    record = with_generator(role, generator, model, decks, config).mutate(plan, Reading.LITERAL)
+    assert record.idea_at(16) is None and [f.position for f in record.failures] == [16]
+    assert record.idea_at(17) is not None
+
+
+def test_budget_is_checked_before_the_fresh_ideas(role, generator, decks, config, machined) -> None:
+    plan = fresh_plan(decks, machined)
+    children_only = make_plan(decks, machined)
+    spent = mutator(role, ScriptedModel(replies(children_only)), decks, config).mutate(children_only, Reading.LITERAL)
+    model = ScriptedModel((*replies(plan), *fresh_replies(plan)))
+    budget = spent.estimated_cost_usd
+    record = with_generator(role, generator, model, decks, config, budget_usd=budget).mutate(plan, Reading.LITERAL)
+    assert record.stop_reason is StopReason.BUDGET and len(model.requests) == 12
+    assert [i.position for i in record.ideas] == list(range(1, 16))
+
+
+def test_a_changed_generator_is_refused_on_resume(role, generator, decks, config, machined, tmp_path: Path) -> None:
+    plan = fresh_plan(decks, machined)
+    sink = GenerationFile(tmp_path / "round-2.yaml")
+    with pytest.raises(Exception, match="no scripted reply"):
+        with_generator(role, generator, ScriptedModel(replies(plan)), decks, config).mutate(plan, Reading.LITERAL, sink=sink)
+    edited = tmp_path / "generator.yaml"
+    edited.write_text((ROOT / "prompts" / "generator.yaml").read_text() + "\n# edited\n")
+    changed = LoadedRole.load(edited)
+    with pytest.raises(ResumeMismatch, match="fresh role_digest"):
+        with_generator(role, changed, ScriptedModel(()), decks, config).mutate(plan, Reading.LITERAL, record=sink.read())

@@ -26,7 +26,7 @@ def plan(decks: DeckSet, tmp_path_factory: pytest.TempPathFactory) -> MutationPl
     run = machined_run(tmp_path_factory.mktemp("machined") / "2026-11-14-round-1-literal.yaml")
     parent = RunInput.read(run, ROOT)
     source = GenerationInput.read(ROOT / parent.run.generation_path, ROOT)
-    return MutationPlan.build(parent, source, decks, 7, 2)
+    return MutationPlan.build(parent, source, decks, 7, 2, root=ROOT)
 
 
 def test_reworking_prompt_shows_the_revised_parent_and_its_debate(plan: MutationPlan, decks: DeckSet) -> None:

@@ -150,3 +150,54 @@ def test_budget_stop_between_a_pair_and_its_reverse(tmp_path: Path) -> None:
     first, reverse = done.tournament.comparisons[:2]
     assert (reverse.first, reverse.second) == (first.second, first.first)
     assert len(done.tournament.comparisons) == 6 and model.remaining == 0
+
+
+# --- diversify-lineage 3.2: one survivor per family ----------------------------------
+
+
+def capped(model: ScriptedModel, cap: int | None, budget: float = 100.0) -> TournamentRunner:
+    runner_ = tournament(model, budget)
+    runner_.max_survivors_per_family = cap
+    return runner_
+
+
+def test_round_one_run_with_a_cap_keeps_the_top_three(tmp_path: Path) -> None:
+    run, generation = debated(tmp_path, 4)
+    uncapped = tournament(ScriptedModel(tuple(judgment() for _ in range(6)))).play(run, generation)
+    done = capped(ScriptedModel(tuple(judgment() for _ in range(6))), 1).play(run, generation)
+    assert done.tournament.max_survivors_per_family == 1
+    assert done.tournament.survivors == uncapped.tournament.survivors
+
+
+def test_families_come_from_founders(tmp_path: Path) -> None:
+    from seeker.debate.judging import Entrant
+    from seeker.ontology import Founder
+
+    run, generation = debated(tmp_path, 3)
+    shared = Founder(founder_round=1, founder_position=10)
+    ideas = (
+        generation.ideas[0].model_copy(update={"founder": shared}),
+        generation.ideas[1].model_copy(update={"founder": shared}),
+        generation.ideas[2],
+    )
+    generation = generation.model_copy(update={"ideas": ideas})
+    entrants = tuple(Entrant(idea=i, debate=d) for i, d in zip(ideas, run.debates))
+    families = TournamentRunner.families(entrants, generation)
+    assert families.of(1) == families.of(2) == shared
+    assert families.of(3) == Founder(founder_round=1, founder_position=3)
+
+
+def test_resumed_run_keeps_its_recorded_cap(tmp_path: Path) -> None:
+    run, generation = debated(tmp_path, 4)
+    model = ScriptedModel(tuple(judgment() for _ in range(6)))
+    stopped = capped(model, 1, budget=run.estimated_cost_usd + 0.000001).play(run, generation)
+    assert stopped.stop_reason is StopReason.BUDGET and stopped.tournament.max_survivors_per_family == 1
+    done = capped(ScriptedModel(tuple(judgment() for _ in range(5))), 2).play(stopped, generation)
+    assert done.tournament.max_survivors_per_family == 1
+
+
+def test_uncapped_tournament_records_no_cap(tmp_path: Path) -> None:
+    run, generation = debated(tmp_path, 3)
+    done = tournament(ScriptedModel(tuple(judgment() for _ in range(3)))).play(run, generation)
+    assert done.tournament.max_survivors_per_family is None
+    assert "max_survivors_per_family" not in done.model_dump(mode="json", exclude_none=True)["tournament"]

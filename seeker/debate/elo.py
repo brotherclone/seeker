@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from seeker.ontology import Comparison, Rating, ScoreAxis
+from pydantic import ConfigDict, Field
+
+from seeker.ontology import Comparison, Founder, Rating, ScoreAxis, SeekerModel
 
 
 class Ladder:
@@ -61,13 +63,73 @@ class Ratings:
         return tuple(rating for ladder in ladders for rating in ladder.records())
 
 
+class FamilyMember(SeekerModel):
+    """One entrant and the founder of its family."""
+
+    model_config = ConfigDict(title="FamilyMember")
+
+    position: int = Field(ge=1, description="The entrant's position.")
+    founder: Founder = Field(description="The founder of the entrant's family.")
+
+
+class Families(SeekerModel):
+    """Which family each entrant of a tournament belongs to."""
+
+    model_config = ConfigDict(title="Families")
+
+    members: tuple[FamilyMember, ...] = Field(default=(), description="One per entrant.")
+
+    def of(self, position: int) -> Founder:
+        member = next((m for m in self.members if m.position == position), None)
+        if member is None:
+            raise KeyError(f"entrant {position} has no family")
+        return member.founder
+
+
 class Survivors:
-    """The top entrants by promise: highest rating, then most promise wins, then lowest position."""
+    """The top entrants by promise: highest rating, then most promise wins, then lowest position,
+    taking at most ``cap`` from one family. Slots the cap leaves empty go to the best skipped
+    entrants. With no cap, or no families, the top three."""
 
     COUNT: ClassVar[int] = 3
 
     @classmethod
-    def pick(cls, ratings: tuple[Rating, ...]) -> tuple[int, ...]:
+    def ranked(cls, ratings: tuple[Rating, ...]) -> tuple[int, ...]:
         promise = [r for r in ratings if r.axis_name is ScoreAxis.PROMISE]
-        ranked = sorted(promise, key=lambda r: (-r.rating, -r.wins, r.position))
-        return tuple(r.position for r in ranked[: cls.COUNT])
+        return tuple(r.position for r in sorted(promise, key=lambda r: (-r.rating, -r.wins, r.position)))
+
+    @classmethod
+    def pick(
+        cls, ratings: tuple[Rating, ...], families: Families | None = None, cap: int | None = None
+    ) -> tuple[int, ...]:
+        ranked = cls.ranked(ratings)
+        if cap is None or families is None:
+            return ranked[: cls.COUNT]
+        taken: list[int] = []
+        skipped: list[int] = []
+        held: list[Founder] = []  # one entry per survivor taken, so a family's count is held.count(family)
+        for position in ranked:
+            if len(taken) == cls.COUNT:
+                break
+            family = families.of(position)
+            if held.count(family) < cap:
+                taken.append(position)
+                held.append(family)
+            else:
+                skipped.append(position)
+        for position in skipped:
+            if len(taken) == cls.COUNT:
+                break
+            taken.append(position)
+        chosen = set(taken)
+        return tuple(position for position in ranked if position in chosen)
+
+    @classmethod
+    def passed_over(cls, ratings: tuple[Rating, ...], survivors: tuple[int, ...]) -> tuple[int, ...]:
+        """Entrants ranked above the lowest survivor that did not survive: skipped for a full family."""
+        ranked = cls.ranked(ratings)
+        chosen = set(survivors)
+        if not chosen:
+            return ()
+        last = max(ranked.index(p) for p in chosen)
+        return tuple(p for p in ranked[:last] if p not in chosen)
