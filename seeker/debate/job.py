@@ -87,6 +87,7 @@ class DebateJob:
                 meter,
                 self.config.tournament.max_comparisons,
                 self.config.tournament.both_orders,
+                self.config.tournament.max_survivors_per_family,
             )
             current = ranker.play(current, self.source.generation, sink)
         return progress.model_copy(update={"run": current})

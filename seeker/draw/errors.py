@@ -45,3 +45,10 @@ class ReplayMismatch(DrawError):
             f"replay differs from the record at draw {position} although the decks are unchanged; "
             "the draw algorithm has changed"
         )
+
+
+class AxisExhausted(DrawError):
+    def __init__(self, position: int, axis: str) -> None:
+        self.position = position
+        self.axis = axis
+        super().__init__(f"draw {position} needs a {axis} card, but every {axis} card is already used")

@@ -236,6 +236,17 @@ class Tournament(SeekerModel):
         examples=[True],
         json_schema_extra={"slot_uri": "seeker:bothOrders"},
     )
+    max_survivors_per_family: int | None = Field(
+        default=None,
+        title="max_survivors_per_family",
+        ge=1,
+        description=(
+            "The most survivors one family may hold. Absent means no cap, as in tournaments recorded "
+            "before families."
+        ),
+        examples=[1],
+        json_schema_extra={"slot_uri": "seeker:maxSurvivorsPerFamily"},
+    )
 
     SURVIVOR_COUNT: ClassVar[int] = 3
 

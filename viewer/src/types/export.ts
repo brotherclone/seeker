@@ -115,6 +115,11 @@ export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
  */
 export type MutationKind = "reworking" | "card_swap" | "carried";
 /**
+ * Which role in the pipeline this is.
+ */
+export type RoleName4 =
+  "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
+/**
  * How the idea was made from its parent.
  */
 export type MutationKind1 = "reworking" | "card_swap" | "carried";
@@ -125,7 +130,7 @@ export type Reading = "literal" | "loose" | "metaphorical";
 /**
  * Which role in the pipeline this is.
  */
-export type RoleName4 =
+export type RoleName5 =
   "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * The creative fields Seeker draws ideas from. A card belongs to every field it lists; a card listing none is cross-cutting and applies to all fields. Cards spanning several fields are the bridges between literatures that literature-based discovery looks for.
@@ -137,7 +142,7 @@ export type CreativeField2 = "music" | "visual-art" | "film" | "electronics" | "
  * This interface was referenced by `Seeker`'s JSON-Schema
  * via the `definition` "RoleName".
  */
-export type RoleName5 =
+export type RoleName6 =
   "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * What the advocate did with the idea.
@@ -146,7 +151,7 @@ export type DefenseOutcome2 = "defended" | "revised" | "withdrawn";
 /**
  * The agent roles in Seeker's pipeline. Each role is defined by a YAML file in prompts/. The generator states ideas; the critics, advocate and judge debate and rank them; the mutator breeds new ideas from the survivors.
  */
-export type RoleName6 =
+export type RoleName7 =
   "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * How badly the critic says the idea fails.
@@ -193,7 +198,7 @@ export type Effort1 = "low" | "medium" | "high" | "xhigh" | "max";
 /**
  * The agent roles in Seeker's pipeline. Each role is defined by a YAML file in prompts/. The generator states ideas; the critics, advocate and judge debate and rank them; the mutator breeds new ideas from the survivors.
  */
-export type RoleName7 =
+export type RoleName8 =
   "generator" | "prosecutor" | "skeptic" | "taste_critic" | "advocate" | "judge" | "mutator" | "machinist";
 /**
  * Which version of the web search tool a role is offered. The version decides whether the model reads results directly or through code it writes.
@@ -1322,6 +1327,10 @@ export interface Tournament {
    */
   max_comparisons: number;
   /**
+   * The most survivors one family may hold. Absent means no cap, as in tournaments recorded before families.
+   */
+  max_survivors_per_family?: number | null;
+  /**
    * One rating per entrant per axis, recomputable from the comparisons.
    */
   ratings?: Rating[] | null;
@@ -1542,6 +1551,39 @@ export interface LineageLink {
   swapped_axis?: string | null;
 }
 /**
+ * The idea a family descends from: a round-1 idea, or a fresh idea of a later round, named by its generation's round and its position there.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "Founder".
+ */
+export interface Founder {
+  /**
+   * The founding idea's position in its generation.
+   */
+  founder_position: number;
+  /**
+   * The round of the generation that holds the founding idea.
+   */
+  founder_round: number;
+}
+/**
+ * The role that wrote a mutated generation's fresh ideas from new draws: the generator, pinned by model and role digest.
+ *
+ * This interface was referenced by `Seeker`'s JSON-Schema
+ * via the `definition` "FreshOrigin".
+ */
+export interface FreshOrigin {
+  /**
+   * The Claude model the role runs on.
+   */
+  model: string;
+  /**
+   * SHA-256 of the role file's bytes, so any prompt edit is visible.
+   */
+  role_digest: string;
+  role_name: RoleName4;
+}
+/**
  * One generator pass over a draw batch: the ideas and failures it produced, every input pinned (batch, reading, model, role digest, commit), and its token usage and estimated cost.
  *
  * This interface was referenced by `Seeker`'s JSON-Schema
@@ -1561,6 +1603,10 @@ export interface Generation {
    * Draws that produced no valid idea, in position order.
    */
   failures?: GenerationFailure[] | null;
+  /**
+   * The generator role that wrote a mutated generation's fresh ideas. Absent when the generation has none.
+   */
+  fresh_origin?: FreshOrigin | null;
   /**
    * When the generation started.
    */
@@ -1590,7 +1636,7 @@ export interface Generation {
    * SHA-256 of the role file's bytes, so any prompt edit is visible.
    */
   role_digest: string;
-  role_name: RoleName4;
+  role_name: RoleName5;
   /**
    * Why the run or mutation last stopped early or finished; absent while it is running, and on a generation that finished.
    */
@@ -1680,6 +1726,10 @@ export interface Idea {
    * @maxItems 3
    */
   card_readings: [CardReading, CardReading, CardReading];
+  /**
+   * The founder of the family this idea belongs to. Absent on a founder itself (a round-1 idea or a fresh idea) and on ideas recorded before families, whose founder mutation traces through their lineage.
+   */
+  founder?: Founder | null;
   /**
    * Where the idea came from, when it belongs to a mutated generation. Absent for ideas generated straight from a draw.
    */
@@ -1841,7 +1891,7 @@ export interface IdeaEntry {
   /**
    * The critics that gave no valid critique of this idea.
    */
-  missing_roles?: RoleName5[] | null;
+  missing_roles?: RoleName6[] | null;
   /**
    * The draw's 1-based position within its batch.
    */
@@ -1851,7 +1901,7 @@ export interface IdeaEntry {
    */
   ratings?: Rating[] | null;
   /**
-   * The round-1 idea this idea descends from.
+   * The founder this idea descends from: a round-1 idea, or a fresh idea of a later round. A founder is its own root.
    */
   root_ancestor?: RoundPosition | null;
   /**
@@ -1890,6 +1940,10 @@ export interface Idea1 {
    * @maxItems 3
    */
   card_readings: [CardReading, CardReading, CardReading];
+  /**
+   * The founder of the family this idea belongs to. Absent on a founder itself (a round-1 idea or a fresh idea) and on ideas recorded before families, whose founder mutation traces through their lineage.
+   */
+  founder?: Founder | null;
   /**
    * Where the idea came from, when it belongs to a mutated generation. Absent for ideas generated straight from a draw.
    */
@@ -1996,7 +2050,7 @@ export interface SeverityCount {
    * How many there were.
    */
   count: number;
-  critic: RoleName6;
+  critic: RoleName7;
   severity: Severity1;
 }
 /**
@@ -2175,7 +2229,7 @@ export interface Role {
    * @maxItems 3
    */
   reading_guidance: [ReadingGuidance, ReadingGuidance, ReadingGuidance];
-  role_name: RoleName7;
+  role_name: RoleName8;
   /**
    * Which web search tool version the role is offered. Set exactly when max_searches is above zero, so a role digest pins the tool version.
    */

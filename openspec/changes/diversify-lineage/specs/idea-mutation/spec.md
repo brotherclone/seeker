@@ -26,6 +26,13 @@ The system SHALL provide a `seeker-mutate` command. It takes a finished `DebateR
 - **WHEN** `seeker-debate` is run on the mutated generation the command wrote with `mutation.fresh_ideas` 2
 - **THEN** it debates the 12 children and the 2 fresh ideas, and ranks all 17 entrants
 
+### Requirement: Parents with a machine are carried
+After the children, the mutated generation SHALL hold each parent that has a `StateMachine` as an `Idea` identical to its parent-generation `Idea`, except for its new position, a `Lineage` of kind `carried`, its family's `founder`, and zero usage, since its cost was spent in the parent round. Parents take the positions after the children, in survivor order, and their draws are copied unchanged. Carrying a parent SHALL make no model call.
+
+#### Scenario: Carried parents
+- **WHEN** a mutated generation is made from three survivors that all have machines
+- **THEN** positions 13 to 15 hold the three parents in survivor order, each with lineage kind `carried`, and no model call was made for them
+
 ## ADDED Requirements
 
 ### Requirement: A mutated generation adds fresh ideas

@@ -236,6 +236,14 @@ class TournamentConfig(SeekerModel):
         default=True,
         description="Judge every pair twice, as A/B and then as B/A, so position bias cancels out.",
     )
+    max_survivors_per_family: int | None = Field(
+        default=1,
+        ge=1,
+        description=(
+            "The most survivors one family (the descendants of one founder) may hold; null means no "
+            "cap. Empty slots go to the best remaining entrants by promise."
+        ),
+    )
 
 
 class MutationConfig(SeekerModel):
@@ -247,6 +255,14 @@ class MutationConfig(SeekerModel):
         default=2,
         ge=1,
         description="Children per survivor that keep its cards and rework the idea after its debate.",
+    )
+    fresh_ideas: int = Field(
+        default=2,
+        ge=0,
+        description=(
+            "Ideas written by the generator from new draws, sharing no card with the rest of the "
+            "generation, added after the carried parents. Each founds a family."
+        ),
     )
 
 

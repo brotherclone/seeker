@@ -37,7 +37,7 @@ from seeker.ontology.machine import (
     StateMachine,
     Transition,
 )
-from seeker.ontology.mutation import Lineage, MutationKind, MutationOrigin
+from seeker.ontology.mutation import Founder, FreshOrigin, Lineage, MutationKind, MutationOrigin
 from seeker.ontology.reading import Effort, Reading, RoleName
 from seeker.ontology.role import ReadingGuidance, Role, SearchTool
 from seeker.ontology.run import DebateRun, RoleDigest
@@ -108,6 +108,8 @@ __all__ = [
     "IdeaEntry",
     "IdeaRevision",
     "JudgeHealth",
+    "Founder",
+    "FreshOrigin",
     "Lineage",
     "LineageExport",
     "LineageLink",

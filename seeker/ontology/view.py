@@ -312,7 +312,7 @@ class IdeaEntry(SeekerModel):
     root_ancestor: RoundPosition | None = Field(
         default=None,
         title="root_ancestor",
-        description='The round-1 idea this idea descends from.',
+        description='The founder this idea descends from: a round-1 idea, or a fresh idea of a later round. A founder is its own root.',
         json_schema_extra={"slot_uri": "seeker:rootAncestor"},
     )
     held_since: RoundPosition | None = Field(

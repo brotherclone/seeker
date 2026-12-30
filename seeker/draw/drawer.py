@@ -13,18 +13,18 @@ goes through one DrawStream in a fixed order:
 from __future__ import annotations
 
 from seeker.decks import DeckSetDigest
-from seeker.draw.errors import DecksChanged, ReplayMismatch, SizeOutOfRange, UnsatisfiableHomeField
+from seeker.draw.errors import AxisExhausted, DecksChanged, ReplayMismatch, SizeOutOfRange, UnsatisfiableHomeField
 from seeker.draw.shapes import DrawCapacity, DrawShape
 from seeker.draw.stream import DrawStream
-from seeker.ontology import AxisId, Card, CreativeField, Deck, DeckSet, Draw, DrawBatch
+from seeker.ontology import AxisId, Card, CardId, CreativeField, Deck, DeckSet, Draw, DrawBatch
 
 
 class AxisPool:
     """The cards of one deck not yet used in the batch being drawn, in deck order."""
 
-    def __init__(self, deck: Deck) -> None:
+    def __init__(self, deck: Deck, excluded: frozenset[CardId] = frozenset()) -> None:
         self.axis: AxisId = deck.axis
-        self.cards: list[Card] = list(deck.cards)
+        self.cards: list[Card] = [card for card in deck.cards if card.id not in excluded]
 
     def listing(self, field: CreativeField) -> list[Card]:
         """Unused cards that explicitly list ``field`` (cross-cutting cards don't)."""
@@ -47,17 +47,27 @@ class BatchDrawer:
         """A balanced batch of ``size`` draws for ``seed``."""
         if not 1 <= size <= self.capacity.largest:
             raise SizeOutOfRange(size, self.capacity.largest, self.capacity.limiting_axis)
-        stream = DrawStream(seed)
+        draws = self.draw_from(DrawStream(seed), size)
+        return DrawBatch(seed=seed, deck_set_digest=self.digest, draws=draws)
+
+    def draw_from(
+        self,
+        stream: DrawStream,
+        size: int,
+        first_position: int = 1,
+        excluded: frozenset[CardId] = frozenset(),
+    ) -> tuple[Draw, ...]:
+        """``size`` draws from ``stream``, made as a batch's are, at positions from ``first_position``,
+        using no card in ``excluded`` and no card twice. A mutated generation's fresh draws come from
+        here, with the generation's other cards excluded."""
         schedule = self._shape_schedule(stream, size)
         fields = tuple(CreativeField)
         offset = stream.below(len(fields))
-        pools = tuple(AxisPool(deck) for deck in self.deck_set.decks)
-
-        draws = tuple(
-            self._draw_one(stream, pools, position, shape, fields[(offset + position - 1) % len(fields)])
-            for position, shape in enumerate(schedule, start=1)
+        pools = tuple(AxisPool(deck, excluded) for deck in self.deck_set.decks)
+        return tuple(
+            self._draw_one(stream, pools, position, shape, fields[(offset + index) % len(fields)])
+            for index, (position, shape) in enumerate(enumerate(schedule, start=first_position))
         )
-        return DrawBatch(seed=seed, deck_set_digest=self.digest, draws=draws)
 
     def replay(self, record: DrawBatch) -> DrawBatch:
         """Redraw ``record`` and check it is unchanged; raise if the decks changed."""
@@ -96,6 +106,8 @@ class BatchDrawer:
         chosen = {supplier.axis: supplier.take(candidates[stream.below(len(candidates))])}
         for pool in shape_pools:
             if pool is not supplier:
+                if not pool.cards:
+                    raise AxisExhausted(position, pool.axis)
                 chosen[pool.axis] = pool.take(pool.cards[stream.below(len(pool.cards))])
         return Draw(
             position=position,

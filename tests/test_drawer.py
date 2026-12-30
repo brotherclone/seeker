@@ -155,3 +155,28 @@ def test_replay_after_editing_a_card(tmp_path: Path, drawer: BatchDrawer) -> Non
         edited.replay(record)
     assert record.deck_set_digest.short in str(exc.value)
     assert edited.digest.short in str(exc.value)
+
+
+# --- diversify-lineage 5.1: fresh draws ------------------------------------------------
+
+
+def test_fresh_draws_exclude_cards_and_replay(seeded: DeckSet, drawer: BatchDrawer) -> None:
+    from seeker.debate.schedule import TournamentStream
+
+    used = drawer.draw(7, 15).draws
+    excluded = frozenset(card for draw in used for card in draw.drawn_cards)
+    fresh = drawer.draw_from(TournamentStream(7, "fresh"), 2, first_position=16, excluded=excluded)
+    again = drawer.draw_from(TournamentStream(7, "fresh"), 2, first_position=16, excluded=excluded)
+    assert fresh == again
+    assert [d.position for d in fresh] == [16, 17]
+    cards = [card for draw in fresh for card in draw.drawn_cards]
+    assert len(cards) == len(set(cards)) and not set(cards) & excluded
+    for draw in fresh:
+        assert draw.axes in SHAPES
+        assert any(seeded.card(card).lists_field(draw.home_field) for card in draw.drawn_cards)
+
+
+def test_draw_from_position_one_matches_a_batch(drawer: BatchDrawer) -> None:
+    from seeker.draw.stream import DrawStream
+
+    assert drawer.draw_from(DrawStream(11), 6) == drawer.draw(11, 6).draws

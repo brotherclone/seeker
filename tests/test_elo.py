@@ -2,8 +2,8 @@
 
 import pytest
 
-from seeker.debate.elo import Ratings, Survivors
-from seeker.ontology import AxisVerdict, Comparison, Rating, ScoreAxis, Usage
+from seeker.debate.elo import Families, FamilyMember, Ratings, Survivors
+from seeker.ontology import AxisVerdict, Comparison, Founder, Rating, ScoreAxis, Usage
 
 USAGE = Usage(input_tokens=1, output_tokens=1, cache_read_tokens=0, cache_write_tokens=0)
 
@@ -54,3 +54,47 @@ def test_survivor_tie_breaks() -> None:
     ratings = (promise(5, 1520, 2), promise(2, 1520, 3), promise(9, 1500, 1), promise(1, 1500, 1), promise(4, 1400, 0))
     assert Survivors.pick(ratings) == (2, 5, 1)
     assert Survivors.pick(ratings[:2]) == (2, 5)
+
+
+def _promise_ladder(*positions: int) -> tuple[Rating, ...]:
+    """Promise ratings in the given order, best first."""
+    return tuple(
+        Rating(position=p, axis_name=ScoreAxis.PROMISE, rating=1700.0 - 10 * rank, wins=0, losses=0)
+        for rank, p in enumerate(positions)
+    )
+
+
+def _families(*groups: tuple[tuple[int, int], tuple[int, ...]]) -> Families:
+    return Families(
+        members=tuple(
+            FamilyMember(position=p, founder=Founder(founder_round=r, founder_position=f))
+            for (r, f), positions in groups
+            for p in positions
+        )
+    )
+
+
+def test_no_cap_gives_the_top_three() -> None:
+    ratings = _promise_ladder(4, 7, 2, 16, 9)
+    families = _families(((1, 10), (4, 7, 2, 9)), ((13, 16), (16,)))
+    assert Survivors.pick(ratings, families, None) == Survivors.pick(ratings) == (4, 7, 2)
+
+
+def test_one_family_is_capped() -> None:
+    ratings = _promise_ladder(1, 2, 3, 4, 5, 16, 6, 7, 17, 8)
+    families = _families(((1, 10), (1, 2, 3, 4, 5, 6, 7, 8)), ((13, 16), (16,)), ((13, 17), (17,)))
+    survivors = Survivors.pick(ratings, families, 1)
+    assert survivors == (1, 16, 17)
+    assert Survivors.passed_over(ratings, survivors) == (2, 3, 4, 5, 6, 7)
+
+
+def test_too_few_families_fill_from_the_skipped() -> None:
+    ratings = _promise_ladder(1, 2, 16, 3)
+    families = _families(((1, 10), (1, 2, 3)), ((13, 16), (16,)))
+    assert Survivors.pick(ratings, families, 1) == (1, 2, 16)
+
+
+def test_a_cap_of_two() -> None:
+    ratings = _promise_ladder(1, 2, 3, 16)
+    families = _families(((1, 10), (1, 2, 3)), ((13, 16), (16,)))
+    assert Survivors.pick(ratings, families, 2) == (1, 2, 16)

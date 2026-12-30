@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from seeker.config import PriceTable
+from seeker.debate.elo import Survivors
 from seeker.debate.health import JudgeHealth
 from seeker.ontology import (
     Critique,
@@ -268,10 +269,26 @@ class SurvivorReport:
         return self.ideas[position]
 
     def lineage_tag(self, position: int) -> str | None:
-        """How an idea of a mutated generation relates to its parent: ↑, ↓ or = against the parent's promise."""
+        """How an idea of a mutated generation relates to its parent: ↑, ↓ or = against the parent's promise.
+        A fresh idea reads ``fresh draw``; an entrant skipped because its family was full says so."""
+        tag = self._kinship(position)
+        if tag is not None and position in self.passed_over:
+            founder = self.generation.family_of(self.ideas[position])
+            tag += f", passed over: family of {founder} already survives"
+        return tag
+
+    @property
+    def passed_over(self) -> tuple[int, ...]:
+        """Entrants rated above the lowest survivor but skipped for a full family; none without a cap."""
+        tournament = self.run.tournament
+        if tournament is None or tournament.skipped or tournament.max_survivors_per_family is None:
+            return ()
+        return Survivors.passed_over(tournament.ratings, tuple(tournament.survivors))
+
+    def _kinship(self, position: int) -> str | None:
         lineage = self.ideas[position].lineage
         if lineage is None:
-            return None
+            return "fresh draw" if self.generation.mutation is not None else None
         if lineage.mutation_kind is MutationKind.CARRIED:
             debate = self.run.debate_at(position)
             again = ", debated again" if debate is not None and debate.carried_from is None else ""

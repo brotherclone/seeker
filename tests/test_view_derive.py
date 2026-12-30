@@ -252,3 +252,49 @@ def test_review_points_and_sign_offs_are_marked(tmp_path) -> None:
     config.paths.reviews.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "reviews/2026-11-23-round-3-literal.yaml", config.paths.reviews)
     assert at(LineageExporter(config).rounds(), 3).signed_off
+
+
+# -- diversify-lineage 6.2: a fresh idea is its own root -----------------------------------
+
+
+def test_a_fresh_idea_is_its_own_root(config, rounds) -> None:
+    from seeker.ontology import FreshOrigin
+
+    (round_three, round_four) = LineageWalk(config).rounds()[2:4]
+    generation = round_four.generation
+    survivor = round_four.run.tournament.survivors[0]
+    fresh = tuple(
+        idea.model_copy(update={"lineage": None, "founder": None}) if idea.position == survivor else idea
+        for idea in generation.ideas
+    )
+    origin = FreshOrigin(role_name=RoleName.GENERATOR, model=generation.model, role_digest=generation.role_digest)
+    edited = round_four.model_copy(update={
+        "generation": generation.model_copy(update={"ideas": fresh, "fresh_origin": origin}),
+    })
+    builder = RoundBuilder(config, DeckDirectory(config.paths.decks).load())
+    exported = builder.build(edited, at(rounds, 3))
+    entry = exported.idea_at(survivor)
+    assert entry.lineage_link is None
+    assert (entry.root_ancestor.round_number, entry.root_ancestor.position) == (4, survivor)
+    others = [i for i in exported.round_ideas if i.position != survivor]
+    assert {(i.root_ancestor.round_number, i.root_ancestor.position) for i in others} == {(1, 10)}
+
+
+def test_a_failed_fresh_idea_has_no_lineage_link(config) -> None:
+    from seeker.ontology import FreshOrigin, GenerationFailure, Usage
+
+    round_four = LineageWalk(config).rounds()[3]
+    generation = round_four.generation
+    batch = generation.draw_batch
+    extra = tuple(d.model_copy(update={"position": batch.size + i}) for i, d in enumerate(batch.draws[:2], start=1))
+    failure = GenerationFailure(position=batch.size + 1, reason="invalid after retry: statement", usage=Usage.zero())
+    origin = FreshOrigin(role_name=RoleName.GENERATOR, model=generation.model, role_digest=generation.role_digest)
+    edited = round_four.model_copy(update={"generation": generation.model_copy(update={
+        "draw_batch": batch.model_copy(update={"draws": (*batch.draws, *extra)}),
+        "failures": (*generation.failures, failure),
+        "fresh_origin": origin,
+    })})
+    builder = RoundBuilder(config, DeckDirectory(config.paths.decks).load())
+    failures = {f.position: f for f in builder._failures(edited)}
+    assert failures[batch.size + 1].lineage_link is None
+    assert failures[7].lineage_link.mutation_kind is MutationKind.CARD_SWAP  # the child failure keeps its link

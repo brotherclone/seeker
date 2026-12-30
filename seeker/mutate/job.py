@@ -20,6 +20,7 @@ from seeker.ontology import DeckSet, Generation, Reading
 
 ROLE_FILE = "mutator.yaml"
 MACHINIST_FILE = "machinist.yaml"
+GENERATOR_FILE = "generator.yaml"
 
 
 class MutationJob:
@@ -33,9 +34,20 @@ class MutationJob:
         self.parent = RunInput.read(run_path, config.root)
         self.source = GenerationInput.read(config.root / self.parent.run.generation_path, config.root)
         self.seed = seed if seed is not None else self.parent.run.tournament_seed
-        self.plan = MutationPlan.build(self.parent, self.source, self.deck_set, self.seed, config.mutation.reworkings)
+        self.plan = MutationPlan.build(
+            self.parent,
+            self.source,
+            self.deck_set,
+            self.seed,
+            config.mutation.reworkings,
+            fresh_ideas=config.mutation.fresh_ideas,
+            root=config.root,
+        )
         self.role = LoadedRole.load(config.paths.prompts / ROLE_FILE)
         self.check_role = LoadedRole.load(config.paths.prompts / MACHINIST_FILE)
+        self.generator_role = (
+            LoadedRole.load(config.paths.prompts / GENERATOR_FILE) if self.plan.fresh else None
+        )
 
     @property
     def reading(self) -> Reading:
@@ -50,7 +62,15 @@ class MutationJob:
     ) -> IdeaMutator:
         """The mutator; ``machinist_model`` lets tests script the machinist apart (default: ``model``)."""
         machinist = Machinist(self.check_role, machinist_model or model, self.deck_set, self.config.prices)
-        return IdeaMutator(self.role, model, self.deck_set, self.config.prices, machinist, budget_usd=budget_usd)
+        return IdeaMutator(
+            self.role,
+            model,
+            self.deck_set,
+            self.config.prices,
+            machinist,
+            budget_usd=budget_usd,
+            generator=self.generator_role,
+        )
 
     def run(
         self,

@@ -1467,7 +1467,9 @@ slots:
     range: RoundPosition
     inlined: true
     slot_uri: seeker:rootAncestor
-    description: The round-1 idea this idea descends from.
+    description: >-
+      The founder this idea descends from: a round-1 idea, or a fresh idea of a
+      later round. A founder is its own root.
   held_since:
     range: RoundPosition
     inlined: true
@@ -1847,6 +1849,46 @@ slots:
     description: >-
       Positions, in the parent debate run, of survivors not carried because
       they have no machine. Their children are still made.
+  founder_round:
+    range: integer
+    required: true
+    minimum_value: 1
+    slot_uri: seeker:founderRound
+    description: The round of the generation that holds the founding idea.
+    examples:
+      - value: "1"
+  founder_position:
+    range: integer
+    required: true
+    minimum_value: 1
+    slot_uri: seeker:founderPosition
+    description: The founding idea's position in its generation.
+    examples:
+      - value: "10"
+  founder:
+    range: Founder
+    inlined: true
+    slot_uri: seeker:founder
+    description: >-
+      The founder of the family this idea belongs to. Absent on a founder
+      itself (a round-1 idea or a fresh idea) and on ideas recorded before
+      families, whose founder mutation traces through their lineage.
+  fresh_origin:
+    range: FreshOrigin
+    inlined: true
+    slot_uri: seeker:freshOrigin
+    description: >-
+      The generator role that wrote a mutated generation's fresh ideas.
+      Absent when the generation has none.
+  max_survivors_per_family:
+    range: integer
+    minimum_value: 1
+    slot_uri: seeker:maxSurvivorsPerFamily
+    description: >-
+      The most survivors one family may hold. Absent means no cap, as in
+      tournaments recorded before families.
+    examples:
+      - value: "1"
 
 classes:
   Card:
@@ -1941,6 +1983,7 @@ classes:
       - lineage
       - machine
       - machine_check
+      - founder
   GenerationFailure:
     class_uri: seeker:GenerationFailure
     description: >-
@@ -1994,6 +2037,7 @@ classes:
       - stop_reason
       - check_role_digest
       - retired_parents
+      - fresh_origin
   Citation:
     class_uri: seeker:Citation
     description: >-
@@ -2119,6 +2163,7 @@ classes:
       - survivors
       - skipped
       - both_orders
+      - max_survivors_per_family
   RoleDigest:
     class_uri: seeker:RoleDigest
     description: The digest of one role file a run used.
@@ -2165,6 +2210,25 @@ classes:
       - parent_run_digest
       - mutation_seed
       - round
+  Founder:
+    class_uri: seeker:Founder
+    description: >-
+      The idea a family descends from: a round-1 idea, or a fresh idea of a
+      later round, named by its generation's round and its position there.
+    aliases:
+      - family
+    slots:
+      - founder_round
+      - founder_position
+  FreshOrigin:
+    class_uri: seeker:FreshOrigin
+    description: >-
+      The role that wrote a mutated generation's fresh ideas from new draws:
+      the generator, pinned by model and role digest.
+    slots:
+      - role_name
+      - model
+      - role_digest
   SearchReport:
     class_uri: seeker:SearchReport
     description: >-
